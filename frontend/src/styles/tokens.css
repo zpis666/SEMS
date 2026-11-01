@@ -1,0 +1,194 @@
+/* 设计令牌（视觉规范第 1、2、7 节）：全项目唯一允许出现十六进制色值与 rgb()/rgba() 的文件 */
+
+:root {
+  /* 只做浅色（视觉规范首段）；告诉浏览器表单控件也用浅色绘制 */
+  color-scheme: light;
+
+  /* ---- 颜色 ---- */
+  --sems-color-primary: #0F766E;
+  --sems-color-primary-dark: #0C5E58;
+  --sems-color-primary-soft: #E7F1F0;
+  --sems-color-success: #15803D;
+  --sems-color-warning: #B45309;
+  --sems-color-danger: #DC2626;
+  --sems-color-info: #52655F;
+  --sems-bg-page: #F4F7F6;
+  --sems-bg-card: #FFFFFF;
+  --sems-border: #DDE5E3;
+  --sems-text-primary: #1F2D2A;
+  --sems-text-regular: #3F4F4B;
+  --sems-text-secondary: #52655F;
+  --sems-text-placeholder: #8A9A96;
+
+  /* 派生浅底：失败行、告警条；组件只引用这些变量，不自行混色 */
+  --sems-color-danger-soft: color-mix(in srgb, var(--sems-color-danger) 8%, #FFFFFF);
+  --sems-color-success-soft: color-mix(in srgb, var(--sems-color-success) 10%, #FFFFFF);
+  --sems-color-warning-soft: color-mix(in srgb, var(--sems-color-warning) 10%, #FFFFFF);
+
+  /* ---- 图表系列色（视觉规范第 7 节）：主色取 --sems-color-primary ---- */
+  --sems-chart-2: #0EA5E9;
+  --sems-chart-3: #B45309;
+  --sems-chart-4: #7C3AED;
+  --sems-chart-5: #64748B;
+
+  /* ---- 圆角、阴影、间距 ---- */
+  --sems-radius-sm: 4px;
+  --sems-radius-md: 8px;
+  --sems-radius-lg: 12px;
+  --sems-shadow-card: 0 1px 2px rgba(15, 46, 42, 0.06);
+  --sems-space-1: 4px;
+  --sems-space-2: 8px;
+  --sems-space-3: 12px;
+  --sems-space-4: 16px;
+  --sems-space-5: 24px;
+  --sems-space-6: 32px;
+
+  /* ---- 字体 ---- */
+  --sems-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --sems-font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  /* ---- 布局尺寸 ---- */
+  --sems-header-height: 56px;
+  --sems-aside-width: 220px;
+  --sems-aside-width-collapsed: 64px;
+  --sems-tabbar-height: 56px;
+  --sems-table-row-height: 48px;
+
+  /* ---- Element Plus 变量覆盖（只覆盖 2.x 真实存在的变量，见视觉规范第 1 节） ---- */
+  --el-color-primary: var(--sems-color-primary);
+  --el-color-primary-light-3: color-mix(in srgb, var(--sems-color-primary) 70%, #FFFFFF);
+  --el-color-primary-light-5: color-mix(in srgb, var(--sems-color-primary) 50%, #FFFFFF);
+  --el-color-primary-light-7: color-mix(in srgb, var(--sems-color-primary) 30%, #FFFFFF);
+  --el-color-primary-light-8: color-mix(in srgb, var(--sems-color-primary) 20%, #FFFFFF);
+  --el-color-primary-light-9: color-mix(in srgb, var(--sems-color-primary) 10%, #FFFFFF);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--sems-color-primary) 80%, #000000);
+
+  --el-color-success: var(--sems-color-success);
+  --el-color-success-light-3: color-mix(in srgb, var(--sems-color-success) 70%, #FFFFFF);
+  --el-color-success-light-5: color-mix(in srgb, var(--sems-color-success) 50%, #FFFFFF);
+  --el-color-success-light-7: color-mix(in srgb, var(--sems-color-success) 30%, #FFFFFF);
+  --el-color-success-light-8: color-mix(in srgb, var(--sems-color-success) 20%, #FFFFFF);
+  --el-color-success-light-9: color-mix(in srgb, var(--sems-color-success) 10%, #FFFFFF);
+  --el-color-success-dark-2: color-mix(in srgb, var(--sems-color-success) 80%, #000000);
+
+  --el-color-warning: var(--sems-color-warning);
+  --el-color-warning-light-3: color-mix(in srgb, var(--sems-color-warning) 70%, #FFFFFF);
+  --el-color-warning-light-5: color-mix(in srgb, var(--sems-color-warning) 50%, #FFFFFF);
+  --el-color-warning-light-7: color-mix(in srgb, var(--sems-color-warning) 30%, #FFFFFF);
+  --el-color-warning-light-8: color-mix(in srgb, var(--sems-color-warning) 20%, #FFFFFF);
+  --el-color-warning-light-9: color-mix(in srgb, var(--sems-color-warning) 10%, #FFFFFF);
+  --el-color-warning-dark-2: color-mix(in srgb, var(--sems-color-warning) 80%, #000000);
+
+  --el-color-danger: var(--sems-color-danger);
+  --el-color-danger-light-3: color-mix(in srgb, var(--sems-color-danger) 70%, #FFFFFF);
+  --el-color-danger-light-5: color-mix(in srgb, var(--sems-color-danger) 50%, #FFFFFF);
+  --el-color-danger-light-7: color-mix(in srgb, var(--sems-color-danger) 30%, #FFFFFF);
+  --el-color-danger-light-8: color-mix(in srgb, var(--sems-color-danger) 20%, #FFFFFF);
+  --el-color-danger-light-9: color-mix(in srgb, var(--sems-color-danger) 10%, #FFFFFF);
+  --el-color-danger-dark-2: color-mix(in srgb, var(--sems-color-danger) 80%, #000000);
+
+  --el-color-info: var(--sems-color-info);
+  --el-color-info-light-3: color-mix(in srgb, var(--sems-color-info) 70%, #FFFFFF);
+  --el-color-info-light-5: color-mix(in srgb, var(--sems-color-info) 50%, #FFFFFF);
+  --el-color-info-light-7: color-mix(in srgb, var(--sems-color-info) 30%, #FFFFFF);
+  --el-color-info-light-8: color-mix(in srgb, var(--sems-color-info) 20%, #FFFFFF);
+  --el-color-info-light-9: color-mix(in srgb, var(--sems-color-info) 10%, #FFFFFF);
+  --el-color-info-dark-2: color-mix(in srgb, var(--sems-color-info) 80%, #000000);
+
+  --el-bg-color: var(--sems-bg-card);
+  --el-bg-color-page: var(--sems-bg-page);
+  --el-border-color: var(--sems-border);
+  --el-border-color-light: var(--sems-border);
+  --el-border-color-lighter: var(--sems-border);
+  --el-text-color-primary: var(--sems-text-primary);
+  --el-text-color-regular: var(--sems-text-regular);
+  --el-text-color-secondary: var(--sems-text-secondary);
+  --el-text-color-placeholder: var(--sems-text-placeholder);
+  --el-border-radius-base: var(--sems-radius-md);
+  --el-border-radius-small: var(--sems-radius-sm);
+  --el-font-family: var(--sems-font-sans);
+
+  /* 表格、菜单等组件的底色（无对应的基础变量时在 element-override.css 中补充选择器） */
+  --el-table-header-bg-color: var(--sems-bg-page);
+  --el-table-row-hover-bg-color: var(--sems-color-primary-soft);
+  --el-table-border-color: var(--sems-border);
+  --el-menu-active-color: var(--sems-color-primary);
+  --el-menu-hover-bg-color: var(--sems-color-primary-soft);
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--sems-font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--sems-text-primary);
+  background-color: var(--sems-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+/* 等宽编码：袋码、订单号、运单号、批次号（视觉规范第 2 节） */
+.sems-code {
+  font-family: var(--sems-font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* 数字统一等宽对齐 */
+.sems-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sems-muted {
+  color: var(--sems-text-secondary);
+  font-size: 13px;
+}
+
+/* 卡片：白底、中圆角、唯一阴影档，无粗边框（视觉规范第 3 节） */
+.sems-card {
+  background-color: var(--sems-bg-card);
+  border-radius: var(--sems-radius-md);
+  box-shadow: var(--sems-shadow-card);
+  padding: var(--sems-space-4);
+  min-width: 0;
+}
+
+/* 页面容器：标题行 → 筛选卡 → 内容卡，纵向间距 16px */
+.sems-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+
+/* 页面标题行：标题 20px/600，右侧放主操作 */
+.sems-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sems-space-3);
+}
+
+.sems-page-header__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--sems-text-primary);
+}
+
+.sems-page-header__subtitle {
+  margin: var(--sems-space-1) 0 0;
+  font-size: 13px;
+  color: var(--sems-text-secondary);
+}

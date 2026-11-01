@@ -1,0 +1,48 @@
+/* Element Plus 组件覆盖（视觉规范第 1、3、4 节）：只引用 --sems-* 令牌，不写色值 */
+
+/* 表格行高 48px（旧版教训：须真实生效，见视觉规范第 1 节）；单元格内边距归零后由 .cell 控制左右留白 */
+.el-table td.el-table__cell,
+.el-table th.el-table__cell {
+  height: var(--sems-table-row-height);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.el-table .cell {
+  padding-left: var(--sems-space-3);
+  padding-right: var(--sems-space-3);
+  line-height: 1.6;
+}
+
+/* 表头底色：EP 在 .el-table 上局部定义了 --el-table-header-bg-color，:root 级覆盖不生效，故直接改选择器 */
+.el-table th.el-table__cell {
+  background-color: var(--sems-bg-page);
+  font-weight: 600;
+  color: var(--sems-text-primary);
+}
+
+/* 卡片：唯一阴影档 + 中圆角，边框用浅色细线 */
+.el-card {
+  --el-card-border-radius: var(--sems-radius-md);
+  --el-card-padding: var(--sems-space-4);
+  box-shadow: var(--sems-shadow-card);
+}
+
+/* 对话框与抽屉圆角（用户端大卡用 lg） */
+.el-dialog {
+  --el-dialog-border-radius: var(--sems-radius-lg);
+  border-radius: var(--sems-radius-lg);
+}
+
+.el-drawer.ltr {
+  border-radius: 0 var(--sems-radius-lg) var(--sems-radius-lg) 0;
+}
+
+/* 手机档对话框宽 92%（视觉规范第 3 节、SDS 10.7）；--el-dialog-width 与 width 两者都覆盖 */
+@media (max-width: 767px) {
+  .el-dialog {
+    --el-dialog-width: 92%;
+    width: 92% !important;
+    max-width: 92%;
+  }
+}

@@ -1,0 +1,118 @@
+/* 站点端页面共用样式（视觉规范第 3 节）：只引用 --sems-* 令牌，不写色值 */
+
+/* 筛选卡：el-form inline，手机档纵向堆叠并通栏（F2-00 第 6 条） */
+.sems-station-filter {
+  min-width: 0;
+}
+
+.sems-station-filter .el-form-item {
+  margin-right: var(--sems-space-3);
+  margin-bottom: var(--sems-space-2);
+}
+
+.sems-station-filter .el-date-editor.el-range-editor {
+  max-width: 100%;
+}
+
+/* 内容卡内的小节标题（卡片标题 16px/600） */
+.sems-station-section-title {
+  margin: 0 0 var(--sems-space-3);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sems-text-primary);
+}
+
+/* KPI 行：桌面 5 列，平板 3 列，手机 2 列 */
+.sems-station-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sems-space-3);
+  min-width: 0;
+}
+
+/* 双栏：桌面左右并排，1200 以下单栏 */
+.sems-station-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+
+.sems-station-columns > * {
+  min-width: 0;
+}
+
+/* 分页右对齐（视觉规范第 3 节：分页在内容卡右下） */
+.sems-station-pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--sems-space-3);
+}
+
+.sems-station-notice {
+  margin: 0;
+  color: var(--sems-text-regular);
+  font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+  .sems-station-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sems-station-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .sems-station-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 手机档：每项独占一行，标签定宽（EP 的 label-width="auto" 会写内联宽度，故用 !important） */
+  .sems-station-filter .el-form-item {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  .sems-station-filter .el-form-item__label {
+    flex: 0 0 72px;
+    width: 72px !important;
+    padding-right: var(--sems-space-2);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .sems-station-filter .el-form-item__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+  }
+
+  .sems-station-filter .el-select,
+  .sems-station-filter .el-input,
+  .sems-station-filter .el-date-editor {
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 按钮组（查询、重置）在手机档不再挤在标签旁边 */
+  .sems-station-filter .el-form-item:last-child {
+    display: flex;
+  }
+
+  .sems-station-filter .el-form-item:last-child .el-form-item__content {
+    flex-wrap: wrap;
+    gap: var(--sems-space-2);
+  }
+
+  .sems-station-pager {
+    justify-content: center;
+  }
+}
