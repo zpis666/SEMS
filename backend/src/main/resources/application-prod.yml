@@ -1,0 +1,25 @@
+# 生产配置（SDS 11.2）。敏感值只经环境变量注入：SPRING_DATASOURCE_*、SPRING_DATA_REDIS_*、SEMS_JWT_SECRET、SEMS_QRCODE_BASE_URL。
+server:
+  address: 127.0.0.1          # 只接受 Nginx 回环代理
+  forward-headers-strategy: none   # 客户端 IP 只由 IpUtils 解析
+  tomcat:
+    threads:
+      max: 200
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+
+logging:
+  file:
+    name: /var/log/sems/sems.log
+  logback:
+    rollingpolicy:
+      max-history: 30

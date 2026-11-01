@@ -1,0 +1,26 @@
+# 本地口令与密钥（由 scripts/db-up.ps1 生成），绝不入库
+deploy/docker/.env
+deploy/sql/V3__grants.sql
+
+# 后端
+backend/target/
+backend/target-*/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# IDE 与系统
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Claude Code 本地运行文件
+.claude/scheduled_tasks.lock
+.claude/settings.local.json

@@ -1,0 +1,84 @@
+# =============================================================================
+# SEMS v1.0.0 本地开发中间件：MySQL 8.0 + Redis 7（SDS 11.3）
+# 用法（pwsh，在仓库根目录）：
+#   .\scripts\db-up.ps1      启动；首次运行会生成 .env（随机口令）、建库建表、创建 sems_app/sems_ops
+#   .\scripts\db-down.ps1    停止（保留数据卷）
+#   .\scripts\db-reset.ps1   删卷重建（修改 deploy/sql 后使用）
+# 配置：全部取自同目录 .env（由 db-up 生成、不入库，模板见 .env.example）；缺失即报错，不设默认口令。
+#       后端经 .\scripts\dev-env.ps1 从同一个 .env 派生 SPRING_DATASOURCE_* 等环境变量，避免两套配置。
+# 共存：项目名、容器名、卷名均带 sems-v1，端口默认 3316/6389，不与旧版 0.1.3 的
+#       sems-mysql/sems-redis（3306/6379）冲突。端口只绑定 127.0.0.1。
+# =============================================================================
+name: sems-v1
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sems-v1-mysql
+    restart: "no"
+    command:
+      # 字符集、排序规则、时区按基线 3；使用 MySQL 8 默认认证插件 caching_sha2_password（SDS 11.3）
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+      - --skip-name-resolve
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?缺少 MYSQL_ROOT_PASSWORD，请先运行 scripts/db-up.ps1 生成 .env}
+      MYSQL_DATABASE: sems
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:?缺少 MYSQL_PORT}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次初始化（空数据卷）时按文件名顺序执行 V1、V2；V3 为 .example 不会自动执行，
+      # 由 db-up 以开发口令替换占位符后执行。已初始化的库不会重跑，改脚本后用 db-reset。
+      - ../sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # 初始化阶段临时实例不监听 TCP，因此 healthy 意味着 V1、V2 已执行完毕
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  redis:
+    image: redis:7
+    container_name: sems-v1-redis
+    restart: "no"
+    command:
+      # 与生产（SDS 11.6）一致：口令、AOF everysec、noeviction、禁用 FLUSHALL 与 CONFIG
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?缺少 REDIS_PASSWORD}
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+      - --rename-command
+      - FLUSHALL
+      - ""
+      - --rename-command
+      - CONFIG
+      - ""
+    environment:
+      TZ: Asia/Shanghai
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:${REDIS_PORT:?缺少 REDIS_PORT}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
+    name: sems-v1-mysql-data
+  redis-data:
+    name: sems-v1-redis-data

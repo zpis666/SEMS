@@ -1,0 +1,11 @@
+# 集成测试（Testcontainers）。数据源与 Redis 地址由 AbstractIT 的 DynamicPropertySource 注入。
+# 以下为固定测试值，不是真实密钥。
+sems:
+  jwt:
+    secret: sems-test-secret-key-only-for-integration-tests-0123456789
+  qrcode:
+    base-url: http://localhost:8080
+  job:
+    # SDS 7.5.3：测试环境禁用定时触发，集成测试直接调用 scan()/reconcile()
+    overdue-cron: "-"
+    reconcile-cron: "-"

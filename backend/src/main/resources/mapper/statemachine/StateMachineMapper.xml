@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 状态机专用 SQL。只允许 #{} 参数占位，禁止字符串拼接占位（基线 10）。 -->
+<mapper namespace="com.sems.statemachine.StateMachineMapper">
+
+    <resultMap id="bagSnapshot" type="com.sems.statemachine.BagSnapshot">
+        <constructor>
+            <idArg column="id" javaType="java.lang.Long"/>
+            <arg column="bag_code" javaType="java.lang.String"/>
+            <arg column="spec" javaType="java.lang.String"/>
+            <arg column="station_id" javaType="java.lang.Long"/>
+            <arg column="status" javaType="com.sems.statemachine.BagStatus"/>
+            <arg column="use_count" javaType="java.lang.Integer"/>
+            <arg column="max_use_count" javaType="java.lang.Integer"/>
+            <arg column="version" javaType="java.lang.Integer"/>
+            <arg column="batch_no" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+
+    <select id="selectBagByCode" resultMap="bagSnapshot">
+        SELECT id, bag_code, spec, station_id, status, use_count, max_use_count, version, batch_no
+        FROM bag
+        WHERE bag_code = #{bagCode}
+    </select>
+
+    <insert id="insertBag" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bag (bag_code, spec, station_id, status, use_count, max_use_count, version, batch_no)
+        VALUES (#{bagCode}, #{spec}, #{stationId}, 'PENDING_IN', 0, #{maxUseCount}, 0, #{batchNo})
+    </insert>
+
+    <update id="casUpdate">
+        UPDATE bag
+        SET status = #{to},
+            station_id = IFNULL(#{stationId,jdbcType=BIGINT}, station_id),
+            use_count = use_count + #{delta},
+            version = version + 1
+        WHERE id = #{id}
+          AND status = #{from}
+          AND version = #{version}
+    </update>
+
+    <select id="lockUser" resultType="java.lang.Long">
+        SELECT id FROM sys_user WHERE id = #{userId} FOR UPDATE
+    </select>
+
+    <select id="countHolding" resultType="int">
+        SELECT COUNT(*) FROM bag_order
+        WHERE user_id = #{userId}
+          AND status IN ('PENDING_USE', 'IN_USE', 'RETURNING')
+    </select>
+
+    <select id="existsOrderByClientRequestIdAndBag" resultType="boolean">
+        SELECT EXISTS (SELECT 1 FROM bag_order
+                       WHERE client_request_id = #{clientRequestId} AND bag_id = #{bagId})
+    </select>
+</mapper>

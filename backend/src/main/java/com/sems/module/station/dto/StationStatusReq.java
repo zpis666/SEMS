@@ -1,0 +1,9 @@
+package com.sems.module.station.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
+public record StationStatusReq(
+        @NotBlank(message = "状态不能为空")
+        @Pattern(regexp = "ENABLED|DISABLED", message = "状态只能是 ENABLED 或 DISABLED") String status) {
+}

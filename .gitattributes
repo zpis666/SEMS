@@ -1,0 +1,8 @@
+# 源码、文档、脚本统一 LF；Windows 批处理必须 CRLF（旧版教训：LF 的 .cmd 会被 cmd.exe 错误解析）
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.zip binary
+*.jar binary

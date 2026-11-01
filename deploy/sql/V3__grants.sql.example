@@ -1,0 +1,41 @@
+-- =============================================================================
+-- SEMS v1.0.0  V3__grants.sql.example —— 数据库账号与最小权限（示例，口令不入库）
+-- 口径来源：《系统设计说明书》8.7；说明见《数据库设计说明书》5.3
+-- 用法：复制为 V3__grants.sql（不得提交到仓库），把 <APP_PASSWORD>、<OPS_PASSWORD> 替换为
+--       强口令后，以 root/迁移账号在 V1、V2 之后执行：
+--         mysql -h127.0.0.1 -uroot -p sems < V3__grants.sql
+-- 主机部分：生产环境应用与 MySQL 同机、经 TCP 连接 127.0.0.1，故为 '127.0.0.1'；
+--           本地 Docker 开发时客户端经端口映射进入容器，来源地址为 Docker 网关，
+--           需把 '127.0.0.1' 改为 '%'（容器端口仅绑定宿主机 127.0.0.1，外部仍不可达）。
+-- 文件扩展名为 .example，docker-entrypoint-initdb.d 不会自动执行它。
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 应用账号 sems_app：无 DELETE、无 DDL；两张日志表只能 INSERT、SELECT
+-- -----------------------------------------------------------------------------
+CREATE USER IF NOT EXISTS 'sems_app'@'127.0.0.1' IDENTIFIED BY '<APP_PASSWORD>';
+
+GRANT SELECT, INSERT, UPDATE ON sems.sys_user           TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.station            TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.bag                TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.bag_order          TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.disinfect_record   TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.maintenance_record TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.inventory_check    TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.allocation_order   TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE ON sems.allocation_detail  TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT         ON sems.bag_transfer_log   TO 'sems_app'@'127.0.0.1';
+GRANT SELECT, INSERT         ON sems.audit_log          TO 'sems_app'@'127.0.0.1';
+
+-- -----------------------------------------------------------------------------
+-- 运维账号 sems_ops：审计清理（scripts/audit-cleanup.sql）与备份（mysqldump）
+-- mysqldump 需加 --single-transaction --no-tablespaces
+-- -----------------------------------------------------------------------------
+CREATE USER IF NOT EXISTS 'sems_ops'@'127.0.0.1' IDENTIFIED BY '<OPS_PASSWORD>';
+
+GRANT SELECT, LOCK TABLES ON sems.*           TO 'sems_ops'@'127.0.0.1';
+GRANT DELETE              ON sems.audit_log   TO 'sems_ops'@'127.0.0.1';
+
+-- 自检（应只看到上述权限）：
+-- SHOW GRANTS FOR 'sems_app'@'127.0.0.1';
+-- SHOW GRANTS FOR 'sems_ops'@'127.0.0.1';

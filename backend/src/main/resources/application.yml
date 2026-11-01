@@ -1,0 +1,33 @@
+# 口径配置：键名与数值逐字对应《设计基线》第 9 章，见 SDS 11.2。
+# 修改数值须先改基线第 13 章，再同步此处与 ConfigContractTest。
+spring:
+  application:
+    name: sems-backend
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:mapper/**/*.xml
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+sems:
+  borrow:     { max-holding: 3 }                       # C-01
+  order:      { overdue-days: 7, lost-days: 14 }       # C-02、C-04
+  allocation: { lost-hours: 72 }                       # C-05
+  bag:        { default-max-use: 50, create-max: 200 } # C-06、C-08
+  batch:      { max-size: 100 }                        # C-07
+  page:       { max-size: 100 }                        # C-09
+  auth:       { max-fail: 5, lock-minutes: 15 }        # C-10
+  captcha:    { ttl-seconds: 180 }                     # C-11
+  stock:      { cache-ttl-hours: 24, init-lock-seconds: 5, instant-reconcile-cooldown-seconds: 30, reconcile-read-gap-seconds: 1 }   # C-12、C-26、C-27、C-28
+  job:        { overdue-cron: "0 0 * * * *", reconcile-cron: "0 */10 * * * *" }   # C-03、C-13
+  rate:       { login-per-ip: 10, captcha-per-ip: 20, borrow-per-user: 20, scan-per-user: 60 }  # C-14
+  jwt:        { secret: "${SEMS_JWT_SECRET}", ttl: 2h }  # C-17（占位符须加引号）
+  ws:         { auth-timeout-seconds: 10, heartbeat-seconds: 30 }   # C-19
+  qrcode:     { base-url: "${SEMS_QRCODE_BASE_URL}" }   # C-23，未配置则启动失败

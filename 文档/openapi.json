@@ -1,0 +1,4145 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "SEMS 共享快递袋系统 API",
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:51312",
+    "description" : "Generated server url"
+  } ],
+  "security" : [ {
+    "bearerAuth" : [ ]
+  } ],
+  "paths" : {
+    "/api/v1/users/{id}" : {
+      "put" : {
+        "tags" : [ "用户" ],
+        "summary" : "修改用户昵称、角色、绑定站点",
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateUserReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{id}/status" : {
+      "put" : {
+        "tags" : [ "用户" ],
+        "summary" : "启用或禁用用户",
+        "operationId" : "updateStatus",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateStatusReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me" : {
+      "get" : {
+        "tags" : [ "用户" ],
+        "summary" : "本人信息",
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultUserVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "用户" ],
+        "summary" : "修改昵称",
+        "operationId" : "updateMe",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateProfileReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me/password" : {
+      "put" : {
+        "tags" : [ "用户" ],
+        "summary" : "修改密码（吊销全部旧令牌）",
+        "operationId" : "changePassword",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ChangePasswordReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations/{id}" : {
+      "put" : {
+        "tags" : [ "站点" ],
+        "summary" : "修改站点",
+        "operationId" : "update_1",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StationSaveReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultStationVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations/{id}/status" : {
+      "put" : {
+        "tags" : [ "站点" ],
+        "summary" : "启停站点（停用前置：无非终态袋）",
+        "operationId" : "changeStatus",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StationStatusReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users" : {
+      "get" : {
+        "tags" : [ "用户" ],
+        "summary" : "用户列表",
+        "operationId" : "list",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/UserListQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultUserVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "用户" ],
+        "summary" : "创建站点管理员或平台管理员",
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateUserReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultUserCreatedVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{id}/password-reset" : {
+      "post" : {
+        "tags" : [ "用户" ],
+        "summary" : "重置为随机初始密码",
+        "operationId" : "resetPassword",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultUserCreatedVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations" : {
+      "get" : {
+        "tags" : [ "站点" ],
+        "summary" : "站点列表（含可用库存，用户只见启用站点）",
+        "operationId" : "list_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultListStationVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "站点" ],
+        "summary" : "新建站点",
+        "operationId" : "create_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StationSaveReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultStationVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recycles" : {
+      "post" : {
+        "tags" : [ "回收" ],
+        "summary" : "批量回收确认（按袋状态路由 T06~T08）",
+        "operationId" : "recycle",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RecycleReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBatchResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders" : {
+      "get" : {
+        "tags" : [ "订单（管理侧）" ],
+        "summary" : "订单查询（站管限本站相关）",
+        "operationId" : "list_2",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/OrderQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultOrderVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "订单（用户侧）" ],
+        "summary" : "扫码取袋",
+        "operationId" : "borrow",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BorrowReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultOrderVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderNo}/start" : {
+      "post" : {
+        "tags" : [ "订单（用户侧）" ],
+        "summary" : "启用登记",
+        "operationId" : "start",
+        "parameters" : [ {
+          "name" : "orderNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StartReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderNo}/return" : {
+      "post" : {
+        "tags" : [ "订单（用户侧）" ],
+        "summary" : "申报归还",
+        "operationId" : "declareReturn",
+        "parameters" : [ {
+          "name" : "orderNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReturnReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderNo}/lost" : {
+      "post" : {
+        "tags" : [ "订单（管理侧）" ],
+        "summary" : "确认遗失",
+        "operationId" : "confirmLost",
+        "parameters" : [ {
+          "name" : "orderNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LostReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderNo}/cancel" : {
+      "post" : {
+        "tags" : [ "订单（用户侧）" ],
+        "summary" : "撤回取袋",
+        "operationId" : "cancel",
+        "parameters" : [ {
+          "name" : "orderNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory-checks" : {
+      "get" : {
+        "tags" : [ "盘点" ],
+        "summary" : "盘点记录查询（含差异详情）",
+        "operationId" : "list_3",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/InventoryQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultInventoryCheckVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "盘点" ],
+        "summary" : "提交盘点，返回差异结果",
+        "operationId" : "submit",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/InventoryCheckReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultInventoryCheckVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/disinfections" : {
+      "get" : {
+        "tags" : [ "消毒" ],
+        "summary" : "消毒记录查询",
+        "operationId" : "list_4",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/DisinfectQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultDisinfectRecordVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "消毒" ],
+        "summary" : "消毒登记（逐袋结果，T09/T10）",
+        "operationId" : "submit_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DisinfectReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultDisinfectBatchVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/{bagCode}/scrap" : {
+      "post" : {
+        "tags" : [ "维修报废" ],
+        "summary" : "报废（T13）",
+        "operationId" : "scrap",
+        "parameters" : [ {
+          "name" : "bagCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ScrapReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/{bagCode}/repair" : {
+      "post" : {
+        "tags" : [ "维修报废" ],
+        "summary" : "报修（T11）",
+        "operationId" : "repair",
+        "parameters" : [ {
+          "name" : "bagCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RepairReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/{bagCode}/repair-complete" : {
+      "post" : {
+        "tags" : [ "维修报废" ],
+        "summary" : "修复完成（T12），修好后须重新消毒",
+        "operationId" : "repairComplete",
+        "parameters" : [ {
+          "name" : "bagCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RepairDoneReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/stock-in" : {
+      "post" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "新袋入库（批量，T01）",
+        "operationId" : "stockIn",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StockInReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBatchResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/batch" : {
+      "post" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "批量建档（T00），生成袋码",
+        "operationId" : "batchCreate",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BatchCreateReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBatchCreatedVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register" : {
+      "post" : {
+        "tags" : [ "认证" ],
+        "summary" : "注册",
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RegisterReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout" : {
+      "post" : {
+        "tags" : [ "认证" ],
+        "summary" : "登出",
+        "operationId" : "logout",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login" : {
+      "post" : {
+        "tags" : [ "认证" ],
+        "summary" : "登录",
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultLoginVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocations" : {
+      "get" : {
+        "tags" : [ "调拨" ],
+        "summary" : "调拨单列表",
+        "operationId" : "list_5",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/AllocationQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultAllocationVO"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "调拨" ],
+        "summary" : "创建调拨单",
+        "operationId" : "create_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateAllocationReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultAllocationVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocations/{id}/receive" : {
+      "post" : {
+        "tags" : [ "调拨" ],
+        "summary" : "调拨核收（逐袋）",
+        "operationId" : "receive",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BagCodesReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBatchResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocations/{id}/lost" : {
+      "post" : {
+        "tags" : [ "调拨" ],
+        "summary" : "确认在途遗失（逐袋）",
+        "operationId" : "lost",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BagCodesReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBatchResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocations/{id}/dispatch" : {
+      "post" : {
+        "tags" : [ "调拨" ],
+        "summary" : "调拨出库（逐袋，可带 finish 点出库完成）",
+        "operationId" : "dispatch",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DispatchReq"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBatchResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocations/{id}/cancel" : {
+      "post" : {
+        "tags" : [ "调拨" ],
+        "summary" : "取消调拨单（仅未出库）",
+        "operationId" : "cancel_1",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-records" : {
+      "get" : {
+        "tags" : [ "出入库" ],
+        "summary" : "出入库流水查询",
+        "operationId" : "list_6",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/StockRecordQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultStockRecordVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/turnover" : {
+      "get" : {
+        "tags" : [ "统计" ],
+        "summary" : "各站周转率",
+        "operationId" : "turnover",
+        "parameters" : [ {
+          "name" : "days",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultListStationTurnoverVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/stock-distribution" : {
+      "get" : {
+        "tags" : [ "统计" ],
+        "summary" : "各站库存分布（按状态堆叠）",
+        "operationId" : "stockDistribution",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultStockDistributionVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/overview" : {
+      "get" : {
+        "tags" : [ "统计" ],
+        "summary" : "看板 KPI",
+        "operationId" : "overview",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultOverviewVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/order-trend" : {
+      "get" : {
+        "tags" : [ "统计" ],
+        "summary" : "订单趋势（按天，取件/寄件/完成）",
+        "operationId" : "orderTrend",
+        "parameters" : [ {
+          "name" : "days",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultTrendVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations/{id}/inventory" : {
+      "get" : {
+        "tags" : [ "站点" ],
+        "summary" : "站点库存（各状态数量、可用库存、是否低于预警）",
+        "operationId" : "inventory",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultStationInventoryVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations/warnings" : {
+      "get" : {
+        "tags" : [ "站点" ],
+        "summary" : "低库存预警列表",
+        "operationId" : "warnings",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultListStationWarningVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recycles/pending" : {
+      "get" : {
+        "tags" : [ "回收" ],
+        "summary" : "本站待回收清单",
+        "operationId" : "pending",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultListPendingRecycleVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderNo}" : {
+      "get" : {
+        "tags" : [ "订单（用户侧）" ],
+        "summary" : "订单详情（含袋流转时间线）",
+        "operationId" : "detail",
+        "parameters" : [ {
+          "name" : "orderNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultOrderDetailVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/mine" : {
+      "get" : {
+        "tags" : [ "订单（用户侧）" ],
+        "summary" : "我的订单（分页，含在持袋数）",
+        "operationId" : "mine",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/OrderQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultMyOrderPageVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance-records" : {
+      "get" : {
+        "tags" : [ "维修报废" ],
+        "summary" : "维修报废记录查询（站管限本站）",
+        "operationId" : "records",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/MaintenanceQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultMaintenanceRecord"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags" : {
+      "get" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "袋台账（站管限本站）",
+        "operationId" : "list_7",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/BagListQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultBagListVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/{bagCode}" : {
+      "get" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "扫码查袋（用户只返回最小信息）",
+        "operationId" : "detail_1",
+        "parameters" : [ {
+          "name" : "bagCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultBagDetailVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/{bagCode}/trace" : {
+      "get" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "流转追溯时间线",
+        "operationId" : "trace",
+        "parameters" : [ {
+          "name" : "bagCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultListBagTraceVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/{bagCode}/qrcode" : {
+      "get" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "单袋二维码 PNG（错误时返回 JSON）",
+        "operationId" : "qrcode",
+        "parameters" : [ {
+          "name" : "bagCode",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bags/qrcodes" : {
+      "get" : {
+        "tags" : [ "快递袋" ],
+        "summary" : "按建档批次下载二维码 ZIP",
+        "operationId" : "batchQrcodes",
+        "parameters" : [ {
+          "name" : "batchNo",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "BB\\d{8}\\d{4}"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StreamingResponseBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/captcha" : {
+      "get" : {
+        "tags" : [ "认证" ],
+        "summary" : "获取图形验证码",
+        "operationId" : "captcha",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultCaptcha"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audit-logs" : {
+      "get" : {
+        "tags" : [ "审计" ],
+        "summary" : "审计日志查询",
+        "operationId" : "list_8",
+        "parameters" : [ {
+          "name" : "query",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/AuditLogQuery"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultPageResultAuditLogVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocations/{id}" : {
+      "get" : {
+        "tags" : [ "调拨" ],
+        "summary" : "调拨单详情（含明细）",
+        "operationId" : "detail_2",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultAllocationDetailVO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health" : {
+      "get" : {
+        "tags" : [ "健康检查" ],
+        "summary" : "健康检查",
+        "operationId" : "health",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "UpdateUserReq" : {
+        "type" : "object",
+        "properties" : {
+          "nickname" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "USER", "STATION_ADMIN", "PLATFORM_ADMIN" ]
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "nickname", "role" ]
+      },
+      "ResultVoid" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : { }
+        }
+      },
+      "UpdateStatusReq" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "ENABLED|DISABLED"
+          }
+        },
+        "required" : [ "status" ]
+      },
+      "UpdateProfileReq" : {
+        "type" : "object",
+        "properties" : {
+          "nickname" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "nickname" ]
+      },
+      "ChangePasswordReq" : {
+        "type" : "object",
+        "properties" : {
+          "oldPassword" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "newPassword" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "oldPassword" ]
+      },
+      "StationSaveReq" : {
+        "type" : "object",
+        "properties" : {
+          "stationCode" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "address" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "openHours" : {
+            "type" : "string",
+            "maxLength" : 50,
+            "minLength" : 0
+          },
+          "warnThreshold" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 0
+          }
+        },
+        "required" : [ "address", "name", "stationCode", "warnThreshold" ]
+      },
+      "ResultStationVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/StationVO"
+          }
+        }
+      },
+      "StationVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "stationCode" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "address" : {
+            "type" : "string"
+          },
+          "openHours" : {
+            "type" : "string"
+          },
+          "warnThreshold" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "available" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "StationStatusReq" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "ENABLED|DISABLED"
+          }
+        },
+        "required" : [ "status" ]
+      },
+      "CreateUserReq" : {
+        "type" : "object",
+        "properties" : {
+          "phone" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^1[3-9]\\d{9}$"
+          },
+          "nickname" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "USER", "STATION_ADMIN", "PLATFORM_ADMIN" ]
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "nickname", "phone", "role" ]
+      },
+      "ResultUserCreatedVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/UserCreatedVO"
+          }
+        }
+      },
+      "UserCreatedVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "initialPassword" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RecycleReq" : {
+        "type" : "object",
+        "properties" : {
+          "bagCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        }
+      },
+      "BatchItem" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BatchResult" : {
+        "type" : "object",
+        "properties" : {
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "success" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "failed" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BatchItem"
+            }
+          }
+        }
+      },
+      "ResultBatchResult" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/BatchResult"
+          }
+        }
+      },
+      "BorrowReq" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "orderType" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "PICKUP|SEND"
+          },
+          "clientRequestId" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+          }
+        },
+        "required" : [ "bagCode", "clientRequestId", "orderType" ]
+      },
+      "OrderVO" : {
+        "type" : "object",
+        "properties" : {
+          "orderNo" : {
+            "type" : "string"
+          },
+          "orderType" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "borrowStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "returnStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "recycleStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "overdueFlag" : {
+            "type" : "boolean"
+          },
+          "pickupCodes" : {
+            "type" : "string"
+          },
+          "parcelCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "expressCompany" : {
+            "type" : "string"
+          },
+          "trackingNo" : {
+            "type" : "string"
+          },
+          "recipientName" : {
+            "type" : "string"
+          },
+          "recipientPhoneMask" : {
+            "type" : "string"
+          },
+          "lostReason" : {
+            "type" : "string"
+          },
+          "borrowedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "startedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "returnDeclaredAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "finishedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "cancelledAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "lostAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ResultOrderVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OrderVO"
+          }
+        }
+      },
+      "StartReq" : {
+        "type" : "object",
+        "properties" : {
+          "pickupCodes" : {
+            "type" : "string"
+          },
+          "parcelCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "expressCompany" : {
+            "type" : "string"
+          },
+          "trackingNo" : {
+            "type" : "string"
+          },
+          "recipientName" : {
+            "type" : "string"
+          },
+          "recipientPhone" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ReturnReq" : {
+        "type" : "object",
+        "properties" : {
+          "returnStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "returnStationId" ]
+      },
+      "LostReq" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "reason" ]
+      },
+      "InventoryCheckReq" : {
+        "type" : "object",
+        "properties" : {
+          "bagCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        }
+      },
+      "ExtraItem" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "InventoryCheckVO" : {
+        "type" : "object",
+        "properties" : {
+          "checkNo" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "bookCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "actualCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "diffCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "diff" : {
+            "$ref" : "#/components/schemas/InventoryDiff"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "InventoryDiff" : {
+        "type" : "object",
+        "properties" : {
+          "missing" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MissingItem"
+            }
+          },
+          "extra" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ExtraItem"
+            }
+          }
+        }
+      },
+      "MissingItem" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ResultInventoryCheckVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/InventoryCheckVO"
+          }
+        }
+      },
+      "DisinfectItem" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "PASS", "FAIL" ]
+          },
+          "defectDesc" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "result" ]
+      },
+      "DisinfectReq" : {
+        "type" : "object",
+        "properties" : {
+          "method" : {
+            "type" : "string",
+            "enum" : [ "UV", "SPRAY", "HEAT" ]
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DisinfectItem"
+            },
+            "minItems" : 1
+          }
+        },
+        "required" : [ "items", "method" ]
+      },
+      "DisinfectBatchVO" : {
+        "type" : "object",
+        "properties" : {
+          "batchNo" : {
+            "type" : "string"
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "success" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "failed" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BatchItem"
+            }
+          }
+        }
+      },
+      "ResultDisinfectBatchVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/DisinfectBatchVO"
+          }
+        }
+      },
+      "ScrapReq" : {
+        "type" : "object",
+        "properties" : {
+          "reason" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "reason" ]
+      },
+      "RepairReq" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "description" ]
+      },
+      "RepairDoneReq" : {
+        "type" : "object",
+        "properties" : {
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 300,
+            "minLength" : 0
+          }
+        }
+      },
+      "StockInReq" : {
+        "type" : "object",
+        "properties" : {
+          "bagCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        },
+        "required" : [ "bagCodes" ]
+      },
+      "BatchCreateReq" : {
+        "type" : "object",
+        "properties" : {
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "spec" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "[SML]"
+          },
+          "count" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          }
+        },
+        "required" : [ "count", "spec", "stationId" ]
+      },
+      "BatchCreatedVO" : {
+        "type" : "object",
+        "properties" : {
+          "batchNo" : {
+            "type" : "string"
+          },
+          "count" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "bagCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "ResultBatchCreatedVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/BatchCreatedVO"
+          }
+        }
+      },
+      "RegisterReq" : {
+        "type" : "object",
+        "properties" : {
+          "phone" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^1[3-9]\\d{9}$"
+          },
+          "password" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          },
+          "captchaId" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "captchaCode" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "captchaCode", "captchaId", "nickname", "phone" ]
+      },
+      "LoginReq" : {
+        "type" : "object",
+        "properties" : {
+          "phone" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^1[3-9]\\d{9}$"
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "captchaId" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "captchaCode" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "captchaCode", "captchaId", "password", "phone" ]
+      },
+      "LoginVO" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string"
+          },
+          "expiresIn" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "user" : {
+            "$ref" : "#/components/schemas/UserInfo"
+          }
+        }
+      },
+      "ResultLoginVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/LoginVO"
+          }
+        }
+      },
+      "UserInfo" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "mustChangePassword" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "CreateAllocationReq" : {
+        "type" : "object",
+        "properties" : {
+          "fromStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "toStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "plannedCount" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "remark" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "fromStationId", "plannedCount", "toStationId" ]
+      },
+      "AllocationVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "allocationNo" : {
+            "type" : "string"
+          },
+          "fromStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "toStationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "plannedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "shippedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "receivedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "dispatchFinished" : {
+            "type" : "boolean"
+          },
+          "dispatchedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "completedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "remark" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ResultAllocationVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/AllocationVO"
+          }
+        }
+      },
+      "BagCodesReq" : {
+        "type" : "object",
+        "properties" : {
+          "bagCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "DispatchReq" : {
+        "type" : "object",
+        "properties" : {
+          "bagCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "finish" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "UserListQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "USER", "STATION_ADMIN", "PLATFORM_ADMIN" ]
+          },
+          "status" : {
+            "type" : "string",
+            "pattern" : "ENABLED|DISABLED"
+          },
+          "phone" : {
+            "type" : "string",
+            "pattern" : "\\d{1,11}"
+          }
+        }
+      },
+      "PageResultUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/UserVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultUserVO"
+          }
+        }
+      },
+      "UserVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "mustChangePassword" : {
+            "type" : "boolean"
+          },
+          "lastLoginAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ResultUserVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/UserVO"
+          }
+        }
+      },
+      "StockRecordQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "direction" : {
+            "type" : "string",
+            "enum" : [ "IN", "OUT", "NONE" ]
+          },
+          "event" : {
+            "type" : "string",
+            "enum" : [ "CREATE", "STOCK_IN", "BORROW", "CANCEL", "START_USE", "DECLARE_RETURN", "RECYCLE", "RECYCLE_UNUSED", "DISINFECT_PASS", "DISINFECT_FAIL", "REPAIR", "REPAIR_DONE", "SCRAP", "TRANSFER_OUT", "TRANSFER_IN", "CONFIRM_LOST" ]
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "beginTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PageResultStockRecordVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StockRecordVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultStockRecordVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultStockRecordVO"
+          }
+        }
+      },
+      "StockRecordVO" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "event" : {
+            "type" : "string",
+            "enum" : [ "CREATE", "STOCK_IN", "BORROW", "CANCEL", "START_USE", "DECLARE_RETURN", "RECYCLE", "RECYCLE_UNUSED", "DISINFECT_PASS", "DISINFECT_FAIL", "REPAIR", "REPAIR_DONE", "SCRAP", "TRANSFER_OUT", "TRANSFER_IN", "CONFIRM_LOST" ]
+          },
+          "fromStatus" : {
+            "type" : "string",
+            "enum" : [ "PENDING_IN", "IDLE", "DELIVERING", "RECYCLING", "TRANSFERRING", "REPAIRING", "SCRAPPED", "LOST" ]
+          },
+          "toStatus" : {
+            "type" : "string",
+            "enum" : [ "PENDING_IN", "IDLE", "DELIVERING", "RECYCLING", "TRANSFERRING", "REPAIRING", "SCRAPPED", "LOST" ]
+          },
+          "direction" : {
+            "type" : "string",
+            "enum" : [ "IN", "OUT", "NONE" ]
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "operatorId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "operatorRole" : {
+            "type" : "string"
+          },
+          "refType" : {
+            "type" : "string"
+          },
+          "refNo" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ResultListStationTurnoverVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StationTurnoverVO"
+            }
+          }
+        }
+      },
+      "StationTurnoverVO" : {
+        "type" : "object",
+        "properties" : {
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "stationName" : {
+            "type" : "string"
+          },
+          "finishedCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "circulatingCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "turnover" : {
+            "type" : "number"
+          }
+        }
+      },
+      "ResultStockDistributionVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/StockDistributionVO"
+          }
+        }
+      },
+      "Series" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          }
+        }
+      },
+      "StockDistributionVO" : {
+        "type" : "object",
+        "properties" : {
+          "stations" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "series" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Series"
+            }
+          }
+        }
+      },
+      "OverviewVO" : {
+        "type" : "object",
+        "properties" : {
+          "totalBags" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "statusDistribution" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "todayBorrowCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "holdingOrderCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "overdueOrderCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "turnover30d" : {
+            "type" : "number"
+          }
+        }
+      },
+      "ResultOverviewVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OverviewVO"
+          }
+        }
+      },
+      "ResultTrendVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/TrendVO"
+          }
+        }
+      },
+      "TrendVO" : {
+        "type" : "object",
+        "properties" : {
+          "dates" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "pickup" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "send" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "finished" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          }
+        }
+      },
+      "ResultListStationVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StationVO"
+            }
+          }
+        }
+      },
+      "ResultStationInventoryVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/StationInventoryVO"
+          }
+        }
+      },
+      "StationInventoryVO" : {
+        "type" : "object",
+        "properties" : {
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "counts" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "available" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "warnThreshold" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "belowWarning" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ResultListStationWarningVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StationWarningVO"
+            }
+          }
+        }
+      },
+      "StationWarningVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "stationCode" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "available" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "warnThreshold" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PendingRecycleVO" : {
+        "type" : "object",
+        "properties" : {
+          "orderNo" : {
+            "type" : "string"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "orderType" : {
+            "type" : "string"
+          },
+          "returnDeclaredAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "userPhoneMask" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ResultListPendingRecycleVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PendingRecycleVO"
+            }
+          }
+        }
+      },
+      "OrderQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "orderNo" : {
+            "type" : "string"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "pattern" : "PENDING_USE|IN_USE|RETURNING|FINISHED|CANCELLED|LOST"
+          },
+          "orderType" : {
+            "type" : "string",
+            "pattern" : "PICKUP|SEND"
+          },
+          "overdue" : {
+            "type" : "boolean"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "beginTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PageResultOrderVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultOrderVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultOrderVO"
+          }
+        }
+      },
+      "OrderDetailVO" : {
+        "type" : "object",
+        "properties" : {
+          "order" : {
+            "$ref" : "#/components/schemas/OrderVO"
+          },
+          "timeline" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimelineVO"
+            }
+          }
+        }
+      },
+      "ResultOrderDetailVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OrderDetailVO"
+          }
+        }
+      },
+      "TimelineVO" : {
+        "type" : "object",
+        "properties" : {
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "event" : {
+            "type" : "string"
+          },
+          "fromStatus" : {
+            "type" : "string"
+          },
+          "toStatus" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "operatorRole" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "MyOrderPageVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "holdingCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ResultMyOrderPageVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/MyOrderPageVO"
+          }
+        }
+      },
+      "MaintenanceQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "type" : {
+            "type" : "string",
+            "pattern" : "REPAIR|SCRAP"
+          },
+          "status" : {
+            "type" : "string",
+            "pattern" : "OPEN|CLOSED"
+          },
+          "bagCode" : {
+            "type" : "string",
+            "maxLength" : 18,
+            "minLength" : 0
+          },
+          "beginTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "MaintenanceRecord" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "bagId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string"
+          },
+          "reporterId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "handlerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "closedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PageResultMaintenanceRecord" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MaintenanceRecord"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultMaintenanceRecord" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultMaintenanceRecord"
+          }
+        }
+      },
+      "InventoryQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "PageResultInventoryCheckVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InventoryCheckVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultInventoryCheckVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultInventoryCheckVO"
+          }
+        }
+      },
+      "DisinfectQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "batchNo" : {
+            "type" : "string"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "PASS", "FAIL" ]
+          },
+          "method" : {
+            "type" : "string",
+            "enum" : [ "UV", "SPRAY", "HEAT" ]
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "beginTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "DisinfectRecordVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "batchNo" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string"
+          },
+          "defectDesc" : {
+            "type" : "string"
+          },
+          "operatorId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "disinfectedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PageResultDisinfectRecordVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DisinfectRecordVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultDisinfectRecordVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultDisinfectRecordVO"
+          }
+        }
+      },
+      "BagListQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "PENDING_IN", "IDLE", "DELIVERING", "RECYCLING", "TRANSFERRING", "REPAIRING", "SCRAPPED", "LOST" ]
+          },
+          "spec" : {
+            "type" : "string",
+            "pattern" : "[SML]"
+          },
+          "batchNo" : {
+            "type" : "string",
+            "maxLength" : 20,
+            "minLength" : 0
+          },
+          "bagCode" : {
+            "type" : "string",
+            "maxLength" : 18,
+            "minLength" : 0
+          },
+          "orderBy" : {
+            "type" : "string",
+            "maxLength" : 60,
+            "minLength" : 0
+          }
+        }
+      },
+      "BagListVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "bagCode" : {
+            "type" : "string"
+          },
+          "spec" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "stationName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "PENDING_IN", "IDLE", "DELIVERING", "RECYCLING", "TRANSFERRING", "REPAIRING", "SCRAPPED", "LOST" ]
+          },
+          "useCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "maxUseCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "batchNo" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PageResultBagListVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BagListVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultBagListVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultBagListVO"
+          }
+        }
+      },
+      "BagDetailVO" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string"
+          },
+          "spec" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "PENDING_IN", "IDLE", "DELIVERING", "RECYCLING", "TRANSFERRING", "REPAIRING", "SCRAPPED", "LOST" ]
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "stationName" : {
+            "type" : "string"
+          },
+          "borrowable" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "useCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "maxUseCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "batchNo" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ResultBagDetailVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/BagDetailVO"
+          }
+        }
+      },
+      "BagTraceVO" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "fromStatus" : {
+            "type" : "string"
+          },
+          "toStatus" : {
+            "type" : "string"
+          },
+          "event" : {
+            "type" : "string"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "stationName" : {
+            "type" : "string"
+          },
+          "operatorNickname" : {
+            "type" : "string"
+          },
+          "operatorRole" : {
+            "type" : "string"
+          },
+          "refType" : {
+            "type" : "string"
+          },
+          "refNo" : {
+            "type" : "string"
+          },
+          "remark" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ResultListBagTraceVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BagTraceVO"
+            }
+          }
+        }
+      },
+      "StreamingResponseBody" : { },
+      "Captcha" : {
+        "type" : "object",
+        "properties" : {
+          "captchaId" : {
+            "type" : "string"
+          },
+          "imageBase64" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ResultCaptcha" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/Captcha"
+          }
+        }
+      },
+      "AuditLogQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "module" : {
+            "type" : "string",
+            "pattern" : "[A-Z_]{1,20}"
+          },
+          "action" : {
+            "type" : "string",
+            "pattern" : "[A-Z_]{1,32}"
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "SUCCESS", "FAIL", "DENIED" ]
+          },
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "beginTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AuditLogVO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "module" : {
+            "type" : "string"
+          },
+          "action" : {
+            "type" : "string"
+          },
+          "target" : {
+            "type" : "string"
+          },
+          "httpMethod" : {
+            "type" : "string"
+          },
+          "requestUri" : {
+            "type" : "string"
+          },
+          "paramsMasked" : {
+            "type" : "string"
+          },
+          "result" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "ip" : {
+            "type" : "string"
+          },
+          "costMs" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PageResultAuditLogVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AuditLogVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultAuditLogVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultAuditLogVO"
+          }
+        }
+      },
+      "AllocationQuery" : {
+        "type" : "object",
+        "properties" : {
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "status" : {
+            "type" : "string",
+            "pattern" : "CREATED|IN_TRANSIT|COMPLETED|CANCELLED"
+          },
+          "stationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "PageResultAllocationVO" : {
+        "type" : "object",
+        "properties" : {
+          "records" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AllocationVO"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNum" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResultPageResultAllocationVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PageResultAllocationVO"
+          }
+        }
+      },
+      "AllocationDetailVO" : {
+        "type" : "object",
+        "properties" : {
+          "order" : {
+            "$ref" : "#/components/schemas/AllocationVO"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AllocationItemVO"
+            }
+          }
+        }
+      },
+      "AllocationItemVO" : {
+        "type" : "object",
+        "properties" : {
+          "bagCode" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "shippedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "receivedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ResultAllocationDetailVO" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/AllocationDetailVO"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}

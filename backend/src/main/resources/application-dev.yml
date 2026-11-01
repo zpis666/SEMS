@@ -1,0 +1,12 @@
+# 本地开发。数据源、Redis、JWT 密钥、二维码域名全部由环境变量注入（scripts/dev-env.ps1），不写入本文件。
+server:
+  address: 0.0.0.0   # 便于手机联调
+  port: 8080
+
+springdoc:
+  api-docs:
+    enabled: true
+
+logging:
+  level:
+    com.sems: debug

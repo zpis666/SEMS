@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  统计聚合（SDS 7.7）。只用 #{} 参数占位，不用字符串拼接占位。时间边界由 Service 用注入的 Clock 计算后传入，不用 CURDATE()/NOW()。
+  周期口径：按自然日（Asia/Shanghai），DATE_FORMAT 与 DATETIME 列均按会话时区存取。
+-->
+<mapper namespace="com.sems.module.stats.mapper.StatsMapper">
+
+    <select id="countBagsByStatus" resultType="com.sems.module.stats.mapper.StatsMapper$StatusCountRow">
+        SELECT status, COUNT(*) AS cnt
+          FROM bag
+         GROUP BY status
+    </select>
+
+    <select id="countBorrowedBetween" resultType="long">
+        SELECT COUNT(*)
+          FROM bag_order
+         WHERE borrowed_at &gt;= #{begin}
+           AND borrowed_at &lt; #{end}
+    </select>
+
+    <select id="countHoldingOrders" resultType="long">
+        SELECT COUNT(*)
+          FROM bag_order
+         WHERE status IN ('PENDING_USE', 'IN_USE', 'RETURNING')
+    </select>
+
+    <select id="countOverdueHoldingOrders" resultType="long">
+        SELECT COUNT(*)
+          FROM bag_order
+         WHERE status IN ('PENDING_USE', 'IN_USE', 'RETURNING')
+           AND overdue_flag = 1
+    </select>
+
+    <select id="countFinishedOrders" resultType="long">
+        SELECT COUNT(*)
+          FROM bag_order
+         WHERE status = 'FINISHED'
+           AND finished_at &gt;= #{begin}
+           AND finished_at &lt; #{end}
+    </select>
+
+    <select id="countCirculatingBags" resultType="long">
+        SELECT COUNT(*)
+          FROM bag
+         WHERE status NOT IN ('PENDING_IN', 'SCRAPPED', 'LOST')
+    </select>
+
+    <select id="countBorrowedByDay" resultType="com.sems.module.stats.mapper.StatsMapper$DayTypeCountRow">
+        SELECT DATE_FORMAT(borrowed_at, '%Y-%m-%d') AS bizDay, order_type AS orderType, COUNT(*) AS cnt
+          FROM bag_order
+         WHERE borrowed_at &gt;= #{begin}
+           AND borrowed_at &lt; #{end}
+         GROUP BY DATE_FORMAT(borrowed_at, '%Y-%m-%d'), order_type
+    </select>
+
+    <select id="countFinishedByDay" resultType="com.sems.module.stats.mapper.StatsMapper$DayCountRow">
+        SELECT DATE_FORMAT(finished_at, '%Y-%m-%d') AS bizDay, COUNT(*) AS cnt
+          FROM bag_order
+         WHERE finished_at &gt;= #{begin}
+           AND finished_at &lt; #{end}
+         GROUP BY DATE_FORMAT(finished_at, '%Y-%m-%d')
+    </select>
+
+    <!-- SDS 7.7.3：LEFT JOIN 保证无袋站点也出现一行（status 为 null） -->
+    <select id="countStockByStationStatus" resultType="com.sems.module.stats.mapper.StatsMapper$StationStatusRow">
+        SELECT s.id AS stationId, s.name AS stationName, b.status AS status, COUNT(b.id) AS cnt
+          FROM station s
+          LEFT JOIN bag b ON b.station_id = s.id AND b.status NOT IN ('SCRAPPED', 'LOST')
+         GROUP BY s.id, s.name, b.status
+         ORDER BY s.id, b.status
+    </select>
+
+    <select id="countFinishedByStation" resultType="com.sems.module.stats.mapper.StatsMapper$StationCountRow">
+        SELECT borrow_station_id AS stationId, COUNT(*) AS cnt
+          FROM bag_order
+         WHERE status = 'FINISHED'
+           AND finished_at &gt;= #{begin}
+           AND finished_at &lt; #{end}
+         GROUP BY borrow_station_id
+    </select>
+
+    <select id="countCirculatingByStation" resultType="com.sems.module.stats.mapper.StatsMapper$StationCountRow">
+        SELECT station_id AS stationId, COUNT(*) AS cnt
+          FROM bag
+         WHERE status NOT IN ('PENDING_IN', 'SCRAPPED', 'LOST')
+         GROUP BY station_id
+    </select>
+
+    <select id="listStations" resultType="com.sems.module.stats.mapper.StatsMapper$StationRow">
+        SELECT id, name
+          FROM station
+         ORDER BY id
+    </select>
+
+</mapper>
