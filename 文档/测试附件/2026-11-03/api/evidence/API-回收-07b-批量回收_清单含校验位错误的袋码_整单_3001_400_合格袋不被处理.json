@@ -1,0 +1,337 @@
+{
+  "id": "API-回收-07b",
+  "title": "批量回收：清单含校验位错误的袋码 → 整单 3001（400），合格袋不被处理",
+  "endpoint": [
+    "POST /api/v1/recycles",
+    "POST /api/v1/orders",
+    "POST /api/v1/orders/{orderNo}/start"
+  ],
+  "timestamp": "2026-11-03T12:42:40.548Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00284-R",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00284-R",
+        "spec": "L",
+        "status": "RECYCLING",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8674,
+        "useCount": 1,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030235",
+        "createdAt": "2026-11-03 20:42:38",
+        "updatedAt": "2026-11-03 20:42:40"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00284-R",
+          "orderType": "PICKUP",
+          "clientRequestId": "5e8dfe7e-2109-470e-85dd-b4f0c0038a37"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032042409983",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00284-R",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042409983/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "KL12",
+          "parcelCount": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/recycles",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-S-2611-99996-0",
+            "SJB-L-2611-00284-R"
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "袋码格式或校验位不正确"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00284-R",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00284-R",
+            "spec": "L",
+            "status": "DELIVERING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8674,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042409983",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032042409983",
+              "orderType": "PICKUP",
+              "status": "IN_USE",
+              "bagCode": "SJB-L-2611-00284-R",
+              "userId": 9385,
+              "borrowStationId": 1,
+              "overdueFlag": false,
+              "pickupCodes": "KL12",
+              "parcelCount": 1,
+              "borrowedAt": "2026-11-03 20:42:40",
+              "startedAt": "2026-11-03 20:42:40"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "START_USE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/recycles",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00284-R"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00284-R",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00284-R",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00284-R",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8674,
+            "useCount": 1,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋（对照用）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋（对照用）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "启用（订单 IN_USE）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "启用（订单 IN_USE）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "清单含校验位错误 → 整单拒绝：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "清单含校验位错误 → 整单拒绝：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "合格袋未被处理：仍 DELIVERING",
+      "expected": "DELIVERING",
+      "actual": "DELIVERING",
+      "pass": true
+    },
+    {
+      "name": "订单仍 IN_USE",
+      "expected": "IN_USE",
+      "actual": "IN_USE",
+      "pass": true
+    },
+    {
+      "name": "收尾：单独回收这只袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "收尾：单独回收这只袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "收尾后袋 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

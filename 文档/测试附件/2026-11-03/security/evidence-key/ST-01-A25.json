@@ -1,0 +1,145 @@
+{
+  "id": "ST-01-A25",
+  "title": "POST /bags/stock-in（新袋入库（T01）；基线角色：站管）",
+  "endpoint": "POST /bags/stock-in",
+  "timestamp": "2026-11-03T09:45:11.212Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8082/api/v1/bags/stock-in",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1001,
+          "message": "未登录或令牌无效"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "袋码清单不能为空"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "ANON 期望 unauth：HTTP 401 / code 1001",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "DENIED 审计 1001 POST /api/v1/bags/stock-in（匿名，user_id 为空 ≥1 条；实际 空 0 条，非空 1 条，user_id=476）",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    },
+    {
+      "name": "USER 期望 forbid：HTTP 403 / code 2001",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "DENIED 审计 2001 POST /api/v1/bags/stock-in（本账号 476，新增恰好 1 条，实际 1）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "STATION_ADMIN 期望 ok：HTTP 400 / code 3001",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PLATFORM_ADMIN 期望 forbid：HTTP 403 / code 2001",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "DENIED 审计 2001 POST /api/v1/bags/stock-in（本账号 6，新增恰好 1 条，实际 1）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": false
+}

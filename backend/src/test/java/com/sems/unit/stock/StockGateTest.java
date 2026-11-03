@@ -7,6 +7,8 @@ import com.sems.stock.StockAdjust;
 import com.sems.stock.StockGate;
 import com.sems.stock.StockMapper;
 import com.sems.stock.StockReconcileJob;
+import io.lettuce.core.RedisCommandExecutionException;
+import io.lettuce.core.RedisException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DataAccessResourceFailureException;
@@ -113,6 +115,22 @@ class StockGateTest {
                 .thenThrow(new RedisSystemException("wrapped", new RedisConnectionFailureException("down")));
 
         assertThat(gate.tryDeduct(10L)).isFalse();
+    }
+
+    @Test
+    void rejectedCommandWhileDisconnectedDegradesToSkipGate() {
+        when(redis.execute(any(), anyList())).thenThrow(new RedisSystemException("断线",
+                new RedisException("Currently not connected. Commands are rejected.")));
+
+        assertThat(gate.tryDeduct(10L)).isFalse();
+    }
+
+    @Test
+    void luaErrorReplyIsRethrownNotDegraded() {
+        when(redis.execute(any(), anyList())).thenThrow(new RedisSystemException("ERR",
+                new RedisCommandExecutionException("ERR Error running script")));
+
+        assertThatThrownBy(() -> gate.tryDeduct(10L)).isInstanceOf(RedisSystemException.class);
     }
 
     @Test

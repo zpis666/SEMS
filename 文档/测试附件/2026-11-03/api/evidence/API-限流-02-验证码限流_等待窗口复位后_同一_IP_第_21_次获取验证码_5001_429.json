@@ -1,0 +1,573 @@
+{
+  "id": "API-限流-02",
+  "title": "验证码限流：等待窗口复位后，同一 IP 第 21 次获取验证码 → 5001（429）",
+  "endpoint": "GET /api/v1/auth/captcha",
+  "timestamp": "2026-11-03T12:45:54.504Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 429,
+    "body": {
+      "code": 5001,
+      "message": "请求过于频繁"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "58163f89-90e5-4cfd-a727-5c0f28b9cc7d",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "72988078-fed3-4eaf-ab91-0372e94b094c",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "5aff456e-656a-44ad-a3e1-0ec2cd4fb5c9",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "10aa299b-65d5-4038-a363-c862d8471573",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "77c21b77-43d4-450a-99ff-99204b9835e6",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "0cd517ae-9d2b-4cee-abc6-2d84137affef",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "a17918f9-314c-4d47-955f-b3ebd4e30ac2",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "080dd912-5ab2-4618-a180-14ed00c4cf7f",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "d667eb8a-412f-440a-8d28-72177aaa028c",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "fabaeac3-28b1-49d2-8f09-e246d51dcad7",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "d18e82d7-5c5f-4843-a981-3e6800423ccc",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "17ed4c0b-3d03-4fed-9737-c105061f38c5",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "45e4a038-f849-4fcc-b467-054631024913",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "edc74379-af92-4855-8611-3827540d1ffd",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "24b92be0-5543-41ec-9154-9f3b48a589ff",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "01bd7de6-2f86-4f71-a54b-a88c5317025b",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "40fa3121-e119-4e40-a066-4115e9b59d5a",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "9c818cdd-ce6a-425b-8d71-ffc1cee2382a",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "e85d8e14-e464-45e3-9ebb-753ce459f238",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "7f9d8dc9-3b24-4f95-9a83-fe1e569e1c89",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "code": 5001,
+          "message": "请求过于频繁"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "第 1 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 2 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 3 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 4 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 5 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 6 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 7 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 8 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 9 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 10 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 11 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 12 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 13 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 14 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 15 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 16 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 17 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 18 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 19 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 20 次验证码（窗口内允许）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 21 次：HTTP 状态",
+      "expected": 429,
+      "actual": 429,
+      "pass": true
+    },
+    {
+      "name": "第 21 次：业务码 code",
+      "expected": 5001,
+      "actual": 5001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

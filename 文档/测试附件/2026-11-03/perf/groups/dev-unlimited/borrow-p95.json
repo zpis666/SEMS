@@ -1,0 +1,63 @@
+{
+  "file": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\perf\\results\\20261103-184324-group-unlimited\\B-group\\borrow\\borrow.jtl",
+  "warmupS": 10,
+  "totalSamples": 4120,
+  "measuredSamples": 3821,
+  "windowStart": "2026-11-03T10:57:23.094Z",
+  "windowEnd": "2026-11-03T10:59:19.947Z",
+  "windowS": 116.85,
+  "overall": {
+    "samples": 3821,
+    "errors": 38,
+    "errorRate": 0.0099,
+    "min": 5,
+    "p50": 27,
+    "p90": 34,
+    "p95": 37,
+    "p99": 44,
+    "max": 58,
+    "mean": 26.9,
+    "throughputPerS": 32.7,
+    "responseCodes": {
+      "200": 3783,
+      "404": 19,
+      "409": 19
+    }
+  },
+  "labels": {
+    "POST /orders": {
+      "samples": 1911,
+      "errors": 19,
+      "errorRate": 0.0099,
+      "min": 7,
+      "p50": 30,
+      "p90": 36,
+      "p95": 39,
+      "p99": 48,
+      "max": 58,
+      "mean": 30.9,
+      "throughputPerS": 16.35,
+      "responseCodes": {
+        "200": 1892,
+        "409": 19
+      }
+    },
+    "POST /orders/{orderNo}/cancel": {
+      "samples": 1910,
+      "errors": 19,
+      "errorRate": 0.0099,
+      "min": 5,
+      "p50": 23,
+      "p90": 27,
+      "p95": 29,
+      "p99": 35,
+      "max": 43,
+      "mean": 23,
+      "throughputPerS": 16.35,
+      "responseCodes": {
+        "200": 1891,
+        "404": 19
+      }
+    }
+  }
+}

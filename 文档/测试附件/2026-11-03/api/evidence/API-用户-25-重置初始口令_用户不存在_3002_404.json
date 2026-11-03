@@ -1,0 +1,36 @@
+{
+  "id": "API-用户-25",
+  "title": "重置初始口令：用户不存在 → 3002（404）",
+  "endpoint": "POST /api/v1/users/{id}/password-reset",
+  "timestamp": "2026-11-03T12:41:36.035Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/users/999999999/password-reset",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "code": 3002,
+      "message": "用户不存在"
+    }
+  },
+  "assertions": [
+    {
+      "name": "不存在：HTTP 状态",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "name": "不存在：业务码 code",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

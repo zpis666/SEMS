@@ -1,0 +1,91 @@
+{
+  "file": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\perf\\results\\20261103-192139-prod-like-2core\\A1-spike\\read\\read.jtl",
+  "warmupS": 10,
+  "totalSamples": 77278,
+  "measuredSamples": 74853,
+  "windowStart": "2026-11-03T11:23:33.215Z",
+  "windowEnd": "2026-11-03T11:25:33.108Z",
+  "windowS": 119.89,
+  "overall": {
+    "samples": 74853,
+    "errors": 0,
+    "errorRate": 0,
+    "min": 5,
+    "p50": 43,
+    "p90": 194,
+    "p95": 289,
+    "p99": 536,
+    "max": 1825,
+    "mean": 79.8,
+    "throughputPerS": 624.33,
+    "responseCodes": {
+      "200": 74853
+    }
+  },
+  "labels": {
+    "GET /bags（台账）": {
+      "samples": 18714,
+      "errors": 0,
+      "errorRate": 0,
+      "min": 9,
+      "p50": 60,
+      "p90": 271,
+      "p95": 391,
+      "p99": 677,
+      "max": 1668,
+      "mean": 113.4,
+      "throughputPerS": 156.09,
+      "responseCodes": {
+        "200": 18714
+      }
+    },
+    "GET /orders/mine": {
+      "samples": 18707,
+      "errors": 0,
+      "errorRate": 0,
+      "min": 6,
+      "p50": 45,
+      "p90": 214,
+      "p95": 295,
+      "p99": 522,
+      "max": 1715,
+      "mean": 85.9,
+      "throughputPerS": 156.03,
+      "responseCodes": {
+        "200": 18707
+      }
+    },
+    "GET /stations": {
+      "samples": 18712,
+      "errors": 0,
+      "errorRate": 0,
+      "min": 5,
+      "p50": 24,
+      "p90": 64,
+      "p95": 115,
+      "p99": 285,
+      "max": 1752,
+      "mean": 39.2,
+      "throughputPerS": 156.07,
+      "responseCodes": {
+        "200": 18712
+      }
+    },
+    "GET /stock-records（流水）": {
+      "samples": 18720,
+      "errors": 0,
+      "errorRate": 0,
+      "min": 6,
+      "p50": 43,
+      "p90": 196,
+      "p95": 286,
+      "p99": 497,
+      "max": 1825,
+      "mean": 80.5,
+      "throughputPerS": 156.14,
+      "responseCodes": {
+        "200": 18720
+      }
+    }
+  }
+}

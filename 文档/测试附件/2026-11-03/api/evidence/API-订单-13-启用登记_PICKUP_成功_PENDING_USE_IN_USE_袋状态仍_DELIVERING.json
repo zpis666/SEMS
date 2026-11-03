@@ -1,0 +1,167 @@
+{
+  "id": "API-订单-13",
+  "title": "启用登记（PICKUP）成功：PENDING_USE → IN_USE，袋状态仍 DELIVERING",
+  "endpoint": "POST /api/v1/orders/{orderNo}/start",
+  "timestamp": "2026-11-03T12:41:44.343Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00268-G",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00268-G",
+        "spec": "L",
+        "status": "DELIVERING",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8658,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030234",
+        "createdAt": "2026-11-03 20:41:42",
+        "updatedAt": "2026-11-03 20:41:44"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041433634/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "12345,67890",
+          "parcelCount": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041433634",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032041433634",
+              "orderType": "PICKUP",
+              "status": "IN_USE",
+              "bagCode": "SJB-L-2611-00268-G",
+              "userId": 9382,
+              "borrowStationId": 1,
+              "overdueFlag": false,
+              "pickupCodes": "12345,67890",
+              "parcelCount": 2,
+              "borrowedAt": "2026-11-03 20:41:43",
+              "startedAt": "2026-11-03 20:41:44"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:41:43",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:41:44",
+                "event": "START_USE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00268-G",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00268-G",
+            "spec": "L",
+            "status": "DELIVERING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8658,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030234",
+            "createdAt": "2026-11-03 20:41:42",
+            "updatedAt": "2026-11-03 20:41:44"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "启用：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "启用：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "订单 IN_USE",
+      "expected": "IN_USE",
+      "actual": "IN_USE",
+      "pass": true
+    },
+    {
+      "name": "袋 DELIVERING",
+      "expected": "DELIVERING",
+      "actual": "DELIVERING",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

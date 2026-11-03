@@ -1,0 +1,295 @@
+{
+  "id": "API-回收-05",
+  "title": "已用回收（T06，使用中直接回收）：订单 IN_USE 未申报亦可由站点回收 → FINISHED，复用次数 +1",
+  "endpoint": "POST /api/v1/recycles",
+  "timestamp": "2026-11-03T12:42:40.105Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00282-5",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00282-5",
+        "spec": "L",
+        "status": "RECYCLING",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8672,
+        "useCount": 1,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030235",
+        "createdAt": "2026-11-03 20:42:38",
+        "updatedAt": "2026-11-03 20:42:40"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00282-5",
+          "orderType": "PICKUP",
+          "clientRequestId": "91374a3a-2870-4683-93b4-6efc3606bed1"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032042390808",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00282-5",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:39"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042390808/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "CD34",
+          "parcelCount": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/recycles",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00282-5"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00282-5",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042390808",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032042390808",
+              "orderType": "PICKUP",
+              "status": "FINISHED",
+              "bagCode": "SJB-L-2611-00282-5",
+              "userId": 9385,
+              "borrowStationId": 1,
+              "recycleStationId": 1,
+              "overdueFlag": false,
+              "pickupCodes": "CD34",
+              "parcelCount": 2,
+              "borrowedAt": "2026-11-03 20:42:39",
+              "startedAt": "2026-11-03 20:42:40",
+              "finishedAt": "2026-11-03 20:42:40"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:42:39",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "START_USE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "RECYCLE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "RECYCLING",
+                "stationId": 1,
+                "operatorRole": "STATION_ADMIN"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00282-5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00282-5",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8672,
+            "useCount": 1,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00282-5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00282-5",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8672,
+            "useCount": 1,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "回收：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "回收：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "订单 FINISHED",
+      "expected": "FINISHED",
+      "actual": "FINISHED",
+      "pass": true
+    },
+    {
+      "name": "复用次数 = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "袋 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

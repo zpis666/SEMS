@@ -78,6 +78,15 @@ class AuthInterceptorTest {
     }
 
     @Test
+    void staleCurrentUserIsClearedBeforeAnonymousDenial() throws Exception {
+        CurrentUser.set(new LoginUser(7L, Role.STATION_ADMIN, 3L, "stale", 0));
+        var request = request("GET", "/api/v1/x", null);
+
+        assertCode(() -> interceptor.preHandle(request, response(), handler("anyRole")), ErrorCode.UNAUTHORIZED);
+        assertThat(CurrentUser.get()).isNull();
+    }
+
+    @Test
     void mustChangePasswordBlocksNonWhitelistedRoute() throws Exception {
         when(authenticator.authenticate("t")).thenReturn(auth(Role.PLATFORM_ADMIN, true));
         var request = request("GET", "/api/v1/users", "Bearer t");

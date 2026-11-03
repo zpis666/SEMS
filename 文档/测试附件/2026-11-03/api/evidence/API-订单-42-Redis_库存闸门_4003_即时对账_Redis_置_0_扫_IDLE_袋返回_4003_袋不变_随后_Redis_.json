@@ -1,0 +1,229 @@
+{
+  "id": "API-订单-42",
+  "title": "Redis 库存闸门（4003 + 即时对账）：Redis 置 0 → 扫 IDLE 袋返回 4003，袋不变，随后 Redis 对账回 DB 计数",
+  "endpoint": "POST /api/v1/orders",
+  "timestamp": "2026-11-03T12:42:38.737Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00275-T",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00275-T",
+        "spec": "L",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8665,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030234",
+        "createdAt": "2026-11-03 20:41:42",
+        "updatedAt": "2026-11-03 20:41:42"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "af46801c-2a56-4dd0-9be8-1dc81f540ba6",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****5920",
+          "password": "***",
+          "nickname": "闸门用户",
+          "captchaId": "af46801c-2a56-4dd0-9be8-1dc81f540ba6",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "abd037c1-1c43-42df-bc31-40812b66c9c7",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****5920",
+          "password": "***",
+          "captchaId": "abd037c1-1c43-42df-bc31-40812b66c9c7",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9384,
+              "phone": "136****5920",
+              "nickname": "闸门用户",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "REDIS",
+        "url": "SET sems:stock:1 0",
+        "headers": {}
+      },
+      "response": {
+        "status": 0,
+        "body": {
+          "note": "夹具：置 Redis 库存键为 0，模拟漂移"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00275-T",
+          "orderType": "PICKUP",
+          "clientRequestId": "1c0b8bc5-b237-4968-989c-fac313113337"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4003,
+          "message": "站点可用库存不足"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00275-T",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00275-T",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8665,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030234",
+            "createdAt": "2026-11-03 20:41:42",
+            "updatedAt": "2026-11-03 20:41:42"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "Redis 闸门为 0：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "Redis 闸门为 0：业务码 code",
+      "expected": 4003,
+      "actual": 4003,
+      "pass": true
+    },
+    {
+      "name": "袋仍 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "即时对账后 Redis 等于 DB IDLE 计数",
+      "expected": 153,
+      "actual": 153,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

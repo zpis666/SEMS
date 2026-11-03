@@ -1,0 +1,132 @@
+{
+  "id": "API-订单-25",
+  "title": "申报归还：PENDING_USE 订单（未启用，并发用例中取得的订单）→ 4005（409）",
+  "endpoint": "POST /api/v1/orders/{orderNo}/return",
+  "timestamp": "2026-11-03T12:41:44.873Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041447980",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "order": {
+          "orderNo": "OD202611032041447980",
+          "orderType": "PICKUP",
+          "status": "PENDING_USE",
+          "bagCode": "SJB-L-2611-00272-U",
+          "userId": 9383,
+          "borrowStationId": 1,
+          "overdueFlag": false,
+          "borrowedAt": "2026-11-03 20:41:44"
+        },
+        "timeline": [
+          {
+            "time": "2026-11-03 20:41:44",
+            "event": "BORROW",
+            "fromStatus": "IDLE",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041447980/return",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "returnStationId": 1
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4005,
+          "message": "订单状态不允许该操作"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041447980",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032041447980",
+              "orderType": "PICKUP",
+              "status": "PENDING_USE",
+              "bagCode": "SJB-L-2611-00272-U",
+              "userId": 9383,
+              "borrowStationId": 1,
+              "overdueFlag": false,
+              "borrowedAt": "2026-11-03 20:41:44"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:41:44",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "存在 PENDING_USE 订单（API-订单-10 成功取袋）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "未启用即归还：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "未启用即归还：业务码 code",
+      "expected": 4005,
+      "actual": 4005,
+      "pass": true
+    },
+    {
+      "name": "订单仍 PENDING_USE",
+      "expected": "PENDING_USE",
+      "actual": "PENDING_USE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

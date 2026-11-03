@@ -6,6 +6,10 @@ spring:
   jackson:
     default-property-inclusion: non_null
     time-zone: Asia/Shanghai
+  data:
+    redis:
+      timeout: 3s           # 命令超时：Redis 不可用时快速降级（基线 4.5，RedisFailures）
+      connect-timeout: 2s   # 连接超时；RedisConfig 据此写入 Lettuce SocketOptions
 
 mybatis-plus:
   configuration:

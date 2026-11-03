@@ -1,0 +1,165 @@
+{
+  "id": "API-订单-27b",
+  "title": "我的订单：orderNo / bagCode 筛选生效（OrderQuery 声明的字段）",
+  "endpoint": "GET /api/v1/orders/mine",
+  "timestamp": "2026-11-03T12:41:44.972Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/mine?bagCode=SJB-L-2611-00268-G&pageNum=1&pageSize=50",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "orderNo": "OD202611032041433634",
+            "orderType": "PICKUP",
+            "status": "RETURNING",
+            "bagCode": "SJB-L-2611-00268-G",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "returnStationId": 2,
+            "overdueFlag": false,
+            "pickupCodes": "12345,67890",
+            "parcelCount": 2,
+            "borrowedAt": "2026-11-03 20:41:43",
+            "startedAt": "2026-11-03 20:41:44",
+            "returnDeclaredAt": "2026-11-03 20:41:44"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 50,
+        "holdingCount": 3
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?orderNo=OD202611032041438345&pageNum=1&pageSize=50",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041438345",
+                "orderType": "SEND",
+                "status": "IN_USE",
+                "bagCode": "SJB-L-2611-00269-T",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "expressCompany": "SF",
+                "trackingNo": "SF***75",
+                "recipientName": "张三",
+                "recipientPhoneMask": "138****1234",
+                "borrowedAt": "2026-11-03 20:41:43",
+                "startedAt": "2026-11-03 20:41:44"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 50,
+            "holdingCount": 3
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?bagCode=SJB-L-2611-00268-G&pageNum=1&pageSize=50",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041433634",
+                "orderType": "PICKUP",
+                "status": "RETURNING",
+                "bagCode": "SJB-L-2611-00268-G",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "returnStationId": 2,
+                "overdueFlag": false,
+                "pickupCodes": "12345,67890",
+                "parcelCount": 2,
+                "borrowedAt": "2026-11-03 20:41:43",
+                "startedAt": "2026-11-03 20:41:44",
+                "returnDeclaredAt": "2026-11-03 20:41:44"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 50,
+            "holdingCount": 3
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "按单号：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按单号：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "按 orderNo 仅返回该订单",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "按袋码：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按袋码：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "按 bagCode 仅返回该袋的订单",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

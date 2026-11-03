@@ -1,0 +1,249 @@
+{
+  "id": "API-统计-01",
+  "title": "看板 KPI（平台）：字段齐全；袋总数随建档增长（前后增量 ≥ 本轮建档数）；状态分布之和 = 袋总数",
+  "endpoint": [
+    "GET /api/v1/stats/overview",
+    "POST /api/v1/bags/batch",
+    "POST /api/v1/bags/stock-in"
+  ],
+  "timestamp": "2026-11-03T12:44:47.463Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stats/overview",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "totalBags": 8689,
+        "statusDistribution": {
+          "PENDING_IN": 2231,
+          "IDLE": 4225,
+          "DELIVERING": 2053,
+          "RECYCLING": 83,
+          "TRANSFERRING": 0,
+          "REPAIRING": 10,
+          "SCRAPPED": 41,
+          "LOST": 46
+        },
+        "todayBorrowCount": 10849,
+        "holdingOrderCount": 2053,
+        "overdueOrderCount": 0,
+        "turnover30d": 0.09
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/overview",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "totalBags": 8687,
+            "statusDistribution": {
+              "PENDING_IN": 2231,
+              "IDLE": 4223,
+              "DELIVERING": 2053,
+              "RECYCLING": 83,
+              "TRANSFERRING": 0,
+              "REPAIRING": 10,
+              "SCRAPPED": 41,
+              "LOST": 46
+            },
+            "todayBorrowCount": 10849,
+            "holdingOrderCount": 2053,
+            "overdueOrderCount": 0,
+            "turnover30d": 0.09
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "S",
+          "count": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030241",
+            "count": 2,
+            "bagCodes": [
+              "SJB-S-2611-00037-1",
+              "SJB-S-2611-00038-B"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-S-2611-00037-1",
+            "SJB-S-2611-00038-B"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 2,
+            "success": 2,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-S-2611-00037-1",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-S-2611-00038-B",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/overview",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "totalBags": 8689,
+            "statusDistribution": {
+              "PENDING_IN": 2231,
+              "IDLE": 4225,
+              "DELIVERING": 2053,
+              "RECYCLING": 83,
+              "TRANSFERRING": 0,
+              "REPAIRING": 10,
+              "SCRAPPED": 41,
+              "LOST": 46
+            },
+            "todayBorrowCount": 10849,
+            "holdingOrderCount": 2053,
+            "overdueOrderCount": 0,
+            "turnover30d": 0.09
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "KPI：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "KPI：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "含字段 totalBags",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "含字段 statusDistribution",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "含字段 todayBorrowCount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "含字段 holdingOrderCount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "含字段 overdueOrderCount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "含字段 turnover30d",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "状态分布之和 = 袋总数",
+      "expected": 8687,
+      "actual": 8687,
+      "pass": true
+    },
+    {
+      "name": "袋总数增量 ≥ 2（他线可能并发增加）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

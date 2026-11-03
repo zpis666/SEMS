@@ -1,0 +1,184 @@
+{
+  "id": "ST-09-07",
+  "title": "响应体无堆栈、类名、SQL、绝对路径（扫描全部已采集响应）",
+  "endpoint": "all",
+  "timestamp": "2026-11-03T09:54:36.015Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "命中泄露模式的响应（应为空）",
+      "expected": [],
+      "actual": [
+        {
+          "method": "GET",
+          "path": "/api/v1/users",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/users",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/users",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/users",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/users",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/users",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bags",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bags",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bags",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bags",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bags",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bags",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "status": 400,
+          "found": [
+            "classNames"
+          ]
+        }
+      ],
+      "pass": false
+    },
+    {
+      "name": "扫描样本数 1328",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": false
+}

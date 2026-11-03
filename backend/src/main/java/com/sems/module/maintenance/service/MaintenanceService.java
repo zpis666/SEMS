@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.sems.common.PageResult;
 import com.sems.config.SemsProperties;
+import com.sems.module.bag.entity.Bag;
+import com.sems.module.bag.mapper.BagMapper;
 import com.sems.module.maintenance.dto.MaintenancePayloads;
 import com.sems.module.maintenance.dto.MaintenanceQuery;
 import com.sems.module.maintenance.entity.MaintenanceRecord;
@@ -21,26 +23,31 @@ public class MaintenanceService {
 
     private final BagStateMachine stateMachine;
     private final MaintenanceRecordMapper recordMapper;
+    private final BagMapper bagMapper;
     private final DataScopeChecker dataScope;
     private final SemsProperties props;
 
     public MaintenanceService(BagStateMachine stateMachine, MaintenanceRecordMapper recordMapper,
-                              DataScopeChecker dataScope, SemsProperties props) {
+                              BagMapper bagMapper, DataScopeChecker dataScope, SemsProperties props) {
         this.stateMachine = stateMachine;
         this.recordMapper = recordMapper;
+        this.bagMapper = bagMapper;
         this.dataScope = dataScope;
         this.props = props;
     }
 
     public void repair(String bagCode, String description) {
+        requireBagOwnStation(bagCode);
         stateMachine.fire(bagCode, BagEvent.REPAIR, operator(), new MaintenancePayloads.Repair(description));
     }
 
     public void repairComplete(String bagCode, String remark) {
+        requireBagOwnStation(bagCode);
         stateMachine.fire(bagCode, BagEvent.REPAIR_DONE, operator(), new MaintenancePayloads.RepairDone(remark));
     }
 
     public void scrap(String bagCode, String reason) {
+        requireBagOwnStation(bagCode);
         stateMachine.fire(bagCode, BagEvent.SCRAP, operator(), new MaintenancePayloads.Scrap(reason));
     }
 
@@ -57,6 +64,17 @@ public class MaintenanceService {
                 .le(query.getEndTime() != null, MaintenanceRecord::getCreatedAt, query.getEndTime())
                 .orderByDesc(MaintenanceRecord::getCreatedAt, MaintenanceRecord::getId));
         return PageResult.of(result, result.getRecords());
+    }
+
+    /**
+     * 数据权限先于状态校验（D-SEC-02）：袋存在且不属本站直接 2002，不进入状态机（否则先返回 4001）。
+     * 袋不存在时放行，由 fire 返回 3002；只读查询，写库仍只经状态机。
+     */
+    private void requireBagOwnStation(String bagCode) {
+        Bag bag = bagMapper.selectOne(new LambdaQueryWrapper<Bag>().eq(Bag::getBagCode, bagCode));
+        if (bag != null) {
+            dataScope.requireOwnStation(bag.getStationId());
+        }
     }
 
     private static Operator operator() {

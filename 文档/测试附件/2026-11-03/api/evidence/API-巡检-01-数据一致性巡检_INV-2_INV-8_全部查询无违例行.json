@@ -1,0 +1,16 @@
+{
+  "id": "API-巡检-01",
+  "title": "数据一致性巡检（INV-2~INV-8）：全部查询无违例行",
+  "timestamp": "2026-11-03T12:49:10.270Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "违例行数 = 0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

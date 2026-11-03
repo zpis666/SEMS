@@ -1,0 +1,35 @@
+{
+  "id": "API-健康-02",
+  "title": "健康检查：带无效令牌仍放行（匿名接口）",
+  "endpoint": "GET /api/health",
+  "timestamp": "2026-11-03T12:44:47.918Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/health",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "status": "UP"
+    }
+  },
+  "assertions": [
+    {
+      "name": "健康检查（带无效令牌）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "健康检查（带无效令牌）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,169 @@
+{
+  "id": "API-订单-10",
+  "title": "并发同袋取袋（同一用户 5 路并发，同一袋）：仅 1 路成功，其余为 4001 / 4002",
+  "endpoint": "POST /api/v1/orders",
+  "timestamp": "2026-11-03T12:41:44.094Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/orders",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "bagCode": "SJB-L-2611-00272-U",
+      "orderType": "PICKUP",
+      "clientRequestId": "e1b7dc9c-c3a4-49ac-9433-5b942d668598"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4002,
+      "message": "并发冲突，袋已被他人处理"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00272-U",
+          "orderType": "PICKUP",
+          "clientRequestId": "9574f8cd-87ed-42fc-bbdd-5e24d16dd863"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032041447980",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00272-U",
+            "userId": 9383,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:44"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00272-U",
+          "orderType": "PICKUP",
+          "clientRequestId": "09b2c3a5-c539-4ba4-b101-5286f588144c"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4002,
+          "message": "并发冲突，袋已被他人处理"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00272-U",
+          "orderType": "PICKUP",
+          "clientRequestId": "4ac19aa9-ccd1-43ba-be85-cb591473d9af"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4002,
+          "message": "并发冲突，袋已被他人处理"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00272-U",
+          "orderType": "PICKUP",
+          "clientRequestId": "8a625f76-02e1-4012-b109-cd0515d3fc20"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4002,
+          "message": "并发冲突，袋已被他人处理"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00272-U",
+          "orderType": "PICKUP",
+          "clientRequestId": "e1b7dc9c-c3a4-49ac-9433-5b942d668598"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4002,
+          "message": "并发冲突，袋已被他人处理"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "成功 1 路",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "其余仅为 4001 或 4002",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

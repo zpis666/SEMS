@@ -1,0 +1,59 @@
+{
+  "test": "PT-01b 定时对账核对",
+  "stationId": 216,
+  "roundFinishedAt": "2026-11-03T11:07:04.782Z",
+  "waitLimitS": 720,
+  "waitedS": 372,
+  "converged": true,
+  "mechanism": "收敛发生在 PT-01b 结束之后，日志有对账修正行",
+  "polls": 8,
+  "firstPolls": [
+    {
+      "at": "2026-11-03T11:12:01.222Z",
+      "idle": 0,
+      "redis": 50
+    },
+    {
+      "at": "2026-11-03T11:12:11.643Z",
+      "idle": 0,
+      "redis": 50
+    },
+    {
+      "at": "2026-11-03T11:12:21.948Z",
+      "idle": 0,
+      "redis": 50
+    }
+  ],
+  "lastPoll": {
+    "at": "2026-11-03T11:13:13.565Z",
+    "idle": 0,
+    "redis": 0
+  },
+  "correctionLines": [
+    "2026-11-03T19:13:10.506+08:00 库存对账修正 station=216: 50 -> 0"
+  ],
+  "checks": [
+    {
+      "name": "PT-01b：等待上限内 Redis 与 DB 收敛（NFR-REL-04）",
+      "pass": true,
+      "detail": {
+        "last": {
+          "at": "2026-11-03T11:13:13.565Z",
+          "idle": 0,
+          "redis": 0
+        },
+        "polls": 8
+      }
+    },
+    {
+      "name": "PT-01b：收敛机制（定时对账 vs 首轮内即时对账）",
+      "pass": true,
+      "advisory": true,
+      "detail": {
+        "mechanism": "收敛发生在 PT-01b 结束之后，日志有对账修正行",
+        "linesAfterRound": 1
+      }
+    }
+  ],
+  "passed": true
+}

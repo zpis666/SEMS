@@ -1,0 +1,64 @@
+{
+  "id": "API-用户-12",
+  "title": "用户列表筛选 phone：精确命中，手机号掩码",
+  "endpoint": "GET /api/v1/users",
+  "timestamp": "2026-11-03T12:40:38.754Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users?phone=136****7921&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 9375,
+            "phone": "136****7921",
+            "nickname": "待禁用",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "createdAt": "2026-11-03 20:40:38"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "按手机号筛选：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按手机号筛选：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "仅一条",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "掩码",
+      "expected": "136****7921",
+      "actual": "136****7921",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

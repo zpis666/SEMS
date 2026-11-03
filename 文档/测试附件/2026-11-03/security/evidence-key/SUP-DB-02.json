@@ -1,0 +1,23 @@
+{
+  "id": "SUP-DB-02",
+  "title": "sems_app 执行 DELETE FROM bag（WHERE 1=0 探测）→ 必须被拒（1142）",
+  "endpoint": "DB (sems)",
+  "timestamp": "2026-11-03T09:55:24.595Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "执行失败（被拒）",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "错误为权限拒绝（1142 / command denied）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

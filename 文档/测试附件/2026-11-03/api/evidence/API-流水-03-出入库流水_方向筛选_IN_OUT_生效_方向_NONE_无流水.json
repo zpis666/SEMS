@@ -1,0 +1,148 @@
+{
+  "id": "API-流水-03",
+  "title": "出入库流水：方向筛选 IN / OUT 生效；方向 NONE 无流水",
+  "endpoint": "GET /api/v1/stock-records",
+  "timestamp": "2026-11-03T12:44:47.178Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stock-records?direction=NONE&pageNum=1&pageSize=20",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "方向只能是 IN 或 OUT"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?bagCode=SJB-S-2611-00036-N&direction=IN&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "STOCK_IN",
+                "fromStatus": "PENDING_IN",
+                "toStatus": "IDLE",
+                "direction": "IN",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "NONE"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?bagCode=SJB-S-2611-00036-N&direction=OUT&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "SCRAP",
+                "fromStatus": "IDLE",
+                "toStatus": "SCRAPPED",
+                "direction": "OUT",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "MAINTENANCE",
+                "refNo": "92"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?direction=NONE&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "方向只能是 IN 或 OUT"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "IN：仅 STOCK_IN",
+      "expected": [
+        "STOCK_IN"
+      ],
+      "actual": [
+        "STOCK_IN"
+      ],
+      "pass": true
+    },
+    {
+      "name": "OUT：仅 SCRAP",
+      "expected": [
+        "SCRAP"
+      ],
+      "actual": [
+        "SCRAP"
+      ],
+      "pass": true
+    },
+    {
+      "name": "NONE 方向：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "NONE 方向：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

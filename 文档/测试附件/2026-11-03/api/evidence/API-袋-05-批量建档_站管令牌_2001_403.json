@@ -1,0 +1,42 @@
+{
+  "id": "API-袋-05",
+  "title": "批量建档：站管令牌 → 2001（403）",
+  "endpoint": "POST /api/v1/bags/batch",
+  "timestamp": "2026-11-03T12:41:38.041Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "stationId": 1,
+      "spec": "S",
+      "count": 1
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "assertions": [
+    {
+      "name": "站管建档：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "站管建档：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

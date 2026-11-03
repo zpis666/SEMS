@@ -1,8 +1,7 @@
 package com.sems.security;
 
+import com.sems.common.RedisFailures;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.dao.QueryTimeoutException;
-import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
@@ -34,7 +33,10 @@ public class TokenBlacklist {
     public boolean isDenied(String jti) {
         try {
             return Boolean.TRUE.equals(redis.hasKey(KEY_PREFIX + jti));
-        } catch (RedisConnectionFailureException | QueryTimeoutException e) {
+        } catch (RuntimeException e) {
+            if (!RedisFailures.isUnavailable(e)) {
+                throw e;
+            }
             log.warn("黑名单检查时 Redis 不可用，按放行处理：jti 前缀 {}", jti.substring(0, Math.min(8, jti.length())));
             return false;
         }

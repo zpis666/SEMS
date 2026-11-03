@@ -1,0 +1,187 @@
+{
+  "id": "API-准备-08",
+  "title": "站点 C 建档 4 只（M）并由 C 站管入库，形成本轮 IDLE 基准",
+  "endpoint": [
+    "POST /api/v1/bags/batch",
+    "POST /api/v1/bags/stock-in",
+    "GET /api/v1/stations/{id}/inventory"
+  ],
+  "timestamp": "2026-11-03T12:39:38.393Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stations/297/inventory",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "stationId": 297,
+        "counts": {
+          "PENDING_IN": 0,
+          "IDLE": 4,
+          "DELIVERING": 0,
+          "RECYCLING": 0,
+          "TRANSFERRING": 0,
+          "REPAIRING": 0,
+          "SCRAPPED": 0,
+          "LOST": 0
+        },
+        "available": 4,
+        "warnThreshold": 10,
+        "belowWarning": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 297,
+          "spec": "M",
+          "count": 4
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030227",
+            "count": 4,
+            "bagCodes": [
+              "SJB-M-2611-08152-U",
+              "SJB-M-2611-08153-6",
+              "SJB-M-2611-08154-G",
+              "SJB-M-2611-08155-T"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08152-U",
+            "SJB-M-2611-08153-6",
+            "SJB-M-2611-08154-G",
+            "SJB-M-2611-08155-T"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 4,
+            "success": 4,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-08152-U",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-M-2611-08153-6",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-M-2611-08154-G",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-M-2611-08155-T",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/297/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 297,
+            "counts": {
+              "PENDING_IN": 0,
+              "IDLE": 4,
+              "DELIVERING": 0,
+              "RECYCLING": 0,
+              "TRANSFERRING": 0,
+              "REPAIRING": 0,
+              "SCRAPPED": 0,
+              "LOST": 0
+            },
+            "available": 4,
+            "warnThreshold": 10,
+            "belowWarning": true
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "站点 C 库存：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "站点 C 库存：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "站点 C 可用库存 = 4",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,379 @@
+{
+  "id": "API-站点-18",
+  "title": "低库存预警（平台）：含 C；每项 available < warnThreshold",
+  "endpoint": "GET /api/v1/stations/warnings",
+  "timestamp": "2026-11-03T12:41:37.863Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stations/warnings",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": [
+        {
+          "id": 4,
+          "stationCode": "SEC644EB2B",
+          "name": "sec-644eb2-B",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 5,
+          "stationCode": "SEC644EB2C",
+          "name": "sec-644eb2-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 28,
+          "stationCode": "SEC0EB8DBA",
+          "name": "sec-0eb8db-A",
+          "available": 1,
+          "warnThreshold": 2
+        },
+        {
+          "id": 29,
+          "stationCode": "SEC0EB8DBB",
+          "name": "sec-0eb8db-B",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 30,
+          "stationCode": "SEC0EB8DBC",
+          "name": "sec-0eb8db-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 31,
+          "stationCode": "AC189270",
+          "name": "api-站点C-189270",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 33,
+          "stationCode": "AC744396",
+          "name": "api-站点C-744396",
+          "available": 0,
+          "warnThreshold": 10
+        },
+        {
+          "id": 43,
+          "stationCode": "AC236265",
+          "name": "api-站点C-236265",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 53,
+          "stationCode": "AE802406",
+          "name": "api-站点E-802406",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 66,
+          "stationCode": "AC738207",
+          "name": "api-站点C-738207",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 76,
+          "stationCode": "AC681670",
+          "name": "api-站点C-681670",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 78,
+          "stationCode": "AC634032",
+          "name": "api-站点C-634032",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 80,
+          "stationCode": "SEC81A523A",
+          "name": "sec-81a523-A",
+          "available": 1,
+          "warnThreshold": 2
+        },
+        {
+          "id": 82,
+          "stationCode": "SEC81A523C",
+          "name": "sec-81a523-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 87,
+          "stationCode": "AC818883",
+          "name": "api-站点C-818883",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 89,
+          "stationCode": "AE697262",
+          "name": "api-站点E-697262",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 94,
+          "stationCode": "AC487886",
+          "name": "api-站点C-487886",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 96,
+          "stationCode": "AE709691",
+          "name": "api-站点E-709691",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 98,
+          "stationCode": "SECE86B01B",
+          "name": "sec-e86b01-B",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 99,
+          "stationCode": "SECE86B01C",
+          "name": "sec-e86b01-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 100,
+          "stationCode": "SECB32EA6A",
+          "name": "sec-b32ea6-A",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 101,
+          "stationCode": "SECB32EA6B",
+          "name": "sec-b32ea6-B",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 102,
+          "stationCode": "SECB32EA6C",
+          "name": "sec-b32ea6-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 104,
+          "stationCode": "SEC2B7E58B",
+          "name": "sec-2b7e58-B",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 105,
+          "stationCode": "SEC2B7E58C",
+          "name": "sec-2b7e58-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 106,
+          "stationCode": "SEC608150A",
+          "name": "sec-608150-A",
+          "available": 1,
+          "warnThreshold": 2
+        },
+        {
+          "id": 108,
+          "stationCode": "SEC608150C",
+          "name": "sec-608150-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 109,
+          "stationCode": "AC134445",
+          "name": "api-站点C-134445",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 111,
+          "stationCode": "AC235154",
+          "name": "api-站点C-235154",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 113,
+          "stationCode": "SEC3BD012A",
+          "name": "sec-3bd012-A",
+          "available": 1,
+          "warnThreshold": 2
+        },
+        {
+          "id": 115,
+          "stationCode": "SEC3BD012C",
+          "name": "sec-3bd012-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 116,
+          "stationCode": "AE761641",
+          "name": "api-站点E-761641",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 117,
+          "stationCode": "AC935111",
+          "name": "api-站点C-935111",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 119,
+          "stationCode": "SEC6C953DA",
+          "name": "sec-6c953d-A",
+          "available": 1,
+          "warnThreshold": 2
+        },
+        {
+          "id": 121,
+          "stationCode": "SEC6C953DC",
+          "name": "sec-6c953d-C",
+          "available": 0,
+          "warnThreshold": 2
+        },
+        {
+          "id": 122,
+          "stationCode": "AC057054",
+          "name": "api-站点C-057054",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 124,
+          "stationCode": "AE556239",
+          "name": "api-站点E-556239",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 125,
+          "stationCode": "AC139953",
+          "name": "api-站点C-139953",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 127,
+          "stationCode": "AE959468",
+          "name": "api-站点E-959468",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 128,
+          "stationCode": "AC414679",
+          "name": "api-站点C-414679",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 130,
+          "stationCode": "AE557758",
+          "name": "api-站点E-557758",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 131,
+          "stationCode": "AC244452",
+          "name": "api-站点C-244452",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 133,
+          "stationCode": "AE120487",
+          "name": "api-站点E-120487",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 278,
+          "stationCode": "AC612007",
+          "name": "api-站点C-612007",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 280,
+          "stationCode": "AE573246",
+          "name": "api-站点E-573246",
+          "available": 0,
+          "warnThreshold": 7
+        },
+        {
+          "id": 297,
+          "stationCode": "AC545098",
+          "name": "api-站点C-545098",
+          "available": 4,
+          "warnThreshold": 10
+        },
+        {
+          "id": 299,
+          "stationCode": "AE111325",
+          "name": "api-站点E-111325",
+          "available": 0,
+          "warnThreshold": 7
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "name": "预警列表：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "预警列表：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "包含站点 C",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "每项 available < warnThreshold",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

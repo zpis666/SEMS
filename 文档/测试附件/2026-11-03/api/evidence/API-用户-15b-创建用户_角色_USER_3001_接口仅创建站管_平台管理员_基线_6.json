@@ -1,0 +1,42 @@
+{
+  "id": "API-用户-15b",
+  "title": "创建用户：角色 USER → 3001（接口仅创建站管/平台管理员，基线 6）",
+  "endpoint": "POST /api/v1/users",
+  "timestamp": "2026-11-03T12:40:38.867Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/users",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****3058",
+      "nickname": "平台建普通用户",
+      "role": "USER"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "只能创建站点管理员或平台管理员"
+    }
+  },
+  "assertions": [
+    {
+      "name": "创建普通用户：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "创建普通用户：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

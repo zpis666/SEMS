@@ -2,12 +2,11 @@ package com.sems.stock;
 
 import com.sems.common.BizException;
 import com.sems.common.ErrorCode;
+import com.sems.common.RedisFailures;
 import com.sems.config.SemsProperties;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.dao.DataAccessResourceFailureException;
-import org.springframework.dao.QueryTimeoutException;
-import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
@@ -122,22 +121,9 @@ public class StockGate {
                 || e instanceof CannotCreateTransactionException;
     }
 
-    /**
-     * Redis 连接类异常（沿 cause 链查找）。业务异常与其他运行时异常不属于此类，须上抛。
-     */
+    /** Redis 不可用（连接类异常、超时、断线拒绝命令），判定见 {@link RedisFailures}。 */
     static boolean isConnectionFailure(Throwable e) {
-        for (Throwable t = e; t != null; t = t.getCause()) {
-            if (t instanceof RedisConnectionFailureException
-                    || t instanceof QueryTimeoutException
-                    || t instanceof io.lettuce.core.RedisConnectionException
-                    || t instanceof io.lettuce.core.RedisCommandTimeoutException) {
-                return true;
-            }
-            if (t.getCause() == t) {
-                break;
-            }
-        }
-        return false;
+        return RedisFailures.isUnavailable(e);
     }
 
     private long runDeduct(String key) {

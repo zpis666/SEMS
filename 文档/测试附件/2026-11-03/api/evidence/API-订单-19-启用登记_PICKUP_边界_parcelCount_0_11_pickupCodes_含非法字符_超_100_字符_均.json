@@ -1,0 +1,227 @@
+{
+  "id": "API-订单-19",
+  "title": "启用登记（PICKUP）边界：parcelCount 0 / 11、pickupCodes 含非法字符 / 超 100 字符 → 均 3001",
+  "endpoint": "POST /api/v1/orders/{orderNo}/start",
+  "timestamp": "2026-11-03T12:41:44.682Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "order": {
+          "orderNo": "OD202611032041443526",
+          "orderType": "PICKUP",
+          "status": "PENDING_USE",
+          "bagCode": "SJB-L-2611-00271-H",
+          "userId": 9382,
+          "borrowStationId": 1,
+          "overdueFlag": false,
+          "borrowedAt": "2026-11-03 20:41:44"
+        },
+        "timeline": [
+          {
+            "time": "2026-11-03 20:41:44",
+            "event": "BORROW",
+            "fromStatus": "IDLE",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "parcelCount": 0
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "包裹件数须为 1~10"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "parcelCount": 11
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "包裹件数须为 1~10"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "AB#1",
+          "parcelCount": 1
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "取件码格式不正确"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "parcelCount": 1
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "取件码格式不正确"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032041443526",
+              "orderType": "PICKUP",
+              "status": "PENDING_USE",
+              "bagCode": "SJB-L-2611-00271-H",
+              "userId": 9382,
+              "borrowStationId": 1,
+              "overdueFlag": false,
+              "borrowedAt": "2026-11-03 20:41:44"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:41:44",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "非法 {\"parcelCount\":0}：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"parcelCount\":0}：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"parcelCount\":11}：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"parcelCount\":11}：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"pickupCodes\":\"AB#1\",\"parcelCount\":1}：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"pickupCodes\":\"AB#1\",\"parcelCount\":1}：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"pickupCodes\":\"AAAAAAAAAAAAAAAAAAAAAAAA：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "非法 {\"pickupCodes\":\"AAAAAAAAAAAAAAAAAAAAAAAA：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "订单仍 PENDING_USE",
+      "expected": "PENDING_USE",
+      "actual": "PENDING_USE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

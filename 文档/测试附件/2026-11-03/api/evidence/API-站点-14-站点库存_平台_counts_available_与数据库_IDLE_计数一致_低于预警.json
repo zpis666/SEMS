@@ -1,0 +1,82 @@
+{
+  "id": "API-站点-14",
+  "title": "站点库存（平台）：counts/available 与数据库 IDLE 计数一致，低于预警",
+  "endpoint": "GET /api/v1/stations/{id}/inventory",
+  "timestamp": "2026-11-03T12:41:37.811Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stations/297/inventory",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "stationId": 297,
+        "counts": {
+          "PENDING_IN": 0,
+          "IDLE": 4,
+          "DELIVERING": 0,
+          "RECYCLING": 0,
+          "TRANSFERRING": 0,
+          "REPAIRING": 0,
+          "SCRAPPED": 0,
+          "LOST": 0
+        },
+        "available": 4,
+        "warnThreshold": 10,
+        "belowWarning": true
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "库存：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "库存：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "available = 数据库 IDLE 计数",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "name": "available = 4（本轮建档入库）",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "name": "预警阈值 10",
+      "expected": 10,
+      "actual": 10,
+      "pass": true
+    },
+    {
+      "name": "低于预警",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "counts 为对象",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

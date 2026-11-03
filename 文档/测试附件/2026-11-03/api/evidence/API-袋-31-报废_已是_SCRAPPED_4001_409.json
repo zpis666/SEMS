@@ -1,0 +1,40 @@
+{
+  "id": "API-袋-31",
+  "title": "报废：已是 SCRAPPED → 4001（409）",
+  "endpoint": "POST /api/v1/bags/{bagCode}/scrap",
+  "timestamp": "2026-11-03T12:41:42.059Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00265-H/scrap",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "reason": "重复"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4001,
+      "message": "袋当前状态不允许该操作"
+    }
+  },
+  "assertions": [
+    {
+      "name": "重复报废：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "重复报废：业务码 code",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

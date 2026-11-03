@@ -1,0 +1,111 @@
+{
+  "id": "API-袋-07",
+  "title": "按批次下载二维码 ZIP：条目数 = 批次内袋数（≤ C-08 时）；批次超过 200 只时按 C-08 拒绝",
+  "endpoint": "GET /api/v1/bags/qrcodes",
+  "timestamp": "2026-11-03T12:41:40.948Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/qrcodes?batchNo=BB202611030230",
+    "headers": {
+      "Accept": "*/*",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "binary": true,
+      "bytes": 830315,
+      "contentType": "application/zip"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags?batchNo=BB202611030230&pageNum=1&pageSize=1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 8654,
+                "bagCode": "SJB-M-2611-08355-B",
+                "spec": "M",
+                "stationId": 2,
+                "stationName": "西区站",
+                "status": "PENDING_IN",
+                "useCount": 0,
+                "maxUseCount": 50,
+                "batchNo": "BB202611030230",
+                "createdAt": "2026-11-03 20:41:39"
+              }
+            ],
+            "total": 200,
+            "pageNum": 1,
+            "pageSize": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/qrcodes?batchNo=BB202611030230",
+        "headers": {
+          "Accept": "*/*",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "binary": true,
+          "bytes": 830315,
+          "contentType": "application/zip"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "下载 ZIP：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "下载 ZIP：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "Content-Type 为 zip",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ZIP 魔数 PK",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "条目数 = 批次内袋数",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,357 @@
+{
+  "id": "API-消毒-08",
+  "title": "消毒记录查询：batchNo / bagCode / result / method / stationId / 时间窗口 逐项生效",
+  "endpoint": "GET /api/v1/disinfections",
+  "timestamp": "2026-11-03T12:42:41.835Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/disinfections?beginTime=2026-11-03T19%3A42%3A41&endTime=2026-11-03T21%3A42%3A41&batchNo=DS202611030485&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 461,
+            "batchNo": "DS202611030485",
+            "stationId": 1,
+            "bagCode": "SJB-M-2611-08356-M",
+            "method": "UV",
+            "result": "FAIL",
+            "defectDesc": "外壳划伤",
+            "operatorId": 2,
+            "disinfectedAt": "2026-11-03 20:42:41"
+          },
+          {
+            "id": 460,
+            "batchNo": "DS202611030485",
+            "stationId": 1,
+            "bagCode": "SJB-M-2611-08357-0",
+            "method": "UV",
+            "result": "PASS",
+            "operatorId": 2,
+            "disinfectedAt": "2026-11-03 20:42:41"
+          }
+        ],
+        "total": 2,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections?batchNo=DS202611030485&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 461,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08356-M",
+                "method": "UV",
+                "result": "FAIL",
+                "defectDesc": "外壳划伤",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              },
+              {
+                "id": 460,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08357-0",
+                "method": "UV",
+                "result": "PASS",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 2,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections?bagCode=SJB-M-2611-08357-0&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 460,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08357-0",
+                "method": "UV",
+                "result": "PASS",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections?result=FAIL&batchNo=DS202611030485&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 461,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08356-M",
+                "method": "UV",
+                "result": "FAIL",
+                "defectDesc": "外壳划伤",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections?method=UV&batchNo=DS202611030485&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 461,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08356-M",
+                "method": "UV",
+                "result": "FAIL",
+                "defectDesc": "外壳划伤",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              },
+              {
+                "id": 460,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08357-0",
+                "method": "UV",
+                "result": "PASS",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 2,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections?stationId=1&batchNo=DS202611030485&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 461,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08356-M",
+                "method": "UV",
+                "result": "FAIL",
+                "defectDesc": "外壳划伤",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              },
+              {
+                "id": 460,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08357-0",
+                "method": "UV",
+                "result": "PASS",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 2,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections?beginTime=2026-11-03T19%3A42%3A41&endTime=2026-11-03T21%3A42%3A41&batchNo=DS202611030485&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 461,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08356-M",
+                "method": "UV",
+                "result": "FAIL",
+                "defectDesc": "外壳划伤",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              },
+              {
+                "id": 460,
+                "batchNo": "DS202611030485",
+                "stationId": 1,
+                "bagCode": "SJB-M-2611-08357-0",
+                "method": "UV",
+                "result": "PASS",
+                "operatorId": 2,
+                "disinfectedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 2,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "按批次：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按批次：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "按批次 total=2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "按袋码：结果 PASS",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    {
+      "name": "按结果 FAIL：仅不合格袋",
+      "expected": "SJB-M-2611-08356-M",
+      "actual": "SJB-M-2611-08356-M",
+      "pass": true
+    },
+    {
+      "name": "按结果 FAIL：1 条",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "按方法 UV：全部 UV",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "按站点：全部东区",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "时间窗口（近 1 小时）含本批次 2 条",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

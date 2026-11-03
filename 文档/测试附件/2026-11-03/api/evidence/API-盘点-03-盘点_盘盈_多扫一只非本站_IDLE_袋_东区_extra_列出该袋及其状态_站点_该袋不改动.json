@@ -1,0 +1,263 @@
+{
+  "id": "API-盘点-03",
+  "title": "盘点（盘盈）：多扫一只非本站 IDLE 袋（东区）→ extra 列出该袋及其状态/站点；该袋不改动",
+  "endpoint": "POST /api/v1/inventory-checks",
+  "timestamp": "2026-11-03T12:44:45.422Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08359-L",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-M-2611-08359-L",
+        "spec": "M",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8682,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030238",
+        "createdAt": "2026-11-03 20:44:45",
+        "updatedAt": "2026-11-03 20:44:45"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "M",
+          "count": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030238",
+            "count": 1,
+            "bagCodes": [
+              "SJB-M-2611-08359-L"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08359-L"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-08359-L",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/inventory-checks",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08152-U",
+            "SJB-M-2611-08153-6",
+            "SJB-M-2611-08154-G",
+            "SJB-M-2611-08155-T",
+            "SJB-M-2611-08359-L"
+          ],
+          "remark": "接口测试：盘盈"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "checkNo": "IC202611030035",
+            "stationId": 297,
+            "bookCount": 4,
+            "actualCount": 5,
+            "diffCount": 1,
+            "diff": {
+              "missing": [],
+              "extra": [
+                {
+                  "bagCode": "SJB-M-2611-08359-L",
+                  "status": "IDLE",
+                  "stationId": 1
+                }
+              ]
+            },
+            "remark": "接口测试：盘盈",
+            "createdAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08359-L",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08359-L",
+            "spec": "M",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8682,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030238",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08359-L",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08359-L",
+            "spec": "M",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8682,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030238",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "盘点：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "盘点：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "盘盈清单含该袋",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "盘盈袋状态 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "盘盈袋所属站点为东区",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "差异数 = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "东区袋仍 IDLE 且仍属东区",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "东区袋归属仍为东区",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

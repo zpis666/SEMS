@@ -1,0 +1,49 @@
+{
+  "id": "API-袋-10",
+  "title": "单袋二维码 PNG：魔数 89 50 4E 47，Content-Type image/png",
+  "endpoint": "GET /api/v1/bags/{bagCode}/qrcode",
+  "timestamp": "2026-11-03T12:41:40.992Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V/qrcode",
+    "headers": {
+      "Accept": "*/*",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "binary": true,
+      "bytes": 10442,
+      "contentType": "image/png"
+    }
+  },
+  "assertions": [
+    {
+      "name": "单袋二维码：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "单袋二维码：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "PNG 魔数",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "Content-Type image/png",
+      "expected": "image/png",
+      "actual": "image/png",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

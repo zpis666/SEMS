@@ -1,0 +1,112 @@
+{
+  "id": "API-调拨-08",
+  "title": "出库（T14）：非源站站管（西区）→ 整单 2002（403），袋不被处理",
+  "endpoint": "POST /api/v1/allocations/{id}/dispatch",
+  "timestamp": "2026-11-03T12:44:45.899Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00289-D",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00289-D",
+        "spec": "L",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8683,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030239",
+        "createdAt": "2026-11-03 20:44:45",
+        "updatedAt": "2026-11-03 20:44:45"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28/dispatch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00289-D"
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2002,
+          "message": "无数据权限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00289-D",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00289-D",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8683,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030239",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "他站出库：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "他站出库：业务码 code",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    },
+    {
+      "name": "袋仍 IDLE（未出库）",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

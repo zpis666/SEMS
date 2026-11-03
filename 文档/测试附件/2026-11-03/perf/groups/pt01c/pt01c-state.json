@@ -1,0 +1,9 @@
+{
+  "stationId": 270,
+  "bags": 100,
+  "users": 500,
+  "idle0": 100,
+  "redis0": 100,
+  "logOffset": 3911,
+  "preAt": "2026-11-03T11:31:42.300Z"
+}

@@ -19,7 +19,6 @@ import com.sems.statemachine.BagEvent;
 import com.sems.statemachine.BagStateMachine;
 import com.sems.statemachine.Operator;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 /** 订单管理侧：列表与确认遗失（A36、A37）。 */
 @Service
@@ -41,22 +40,10 @@ public class OrderAdminService {
     /** A36 订单查询。站管强制本站相关（借、还、回收站点之一），忽略前端站点参数。 */
     public PageResult<OrderVO> list(OrderQuery query) {
         Page<BagOrder> page = query.toPage(props.getPage().getMaxSize());
-        LambdaQueryWrapper<BagOrder> wrapper = new LambdaQueryWrapper<BagOrder>()
-                .eq(StringUtils.hasText(query.getOrderNo()), BagOrder::getOrderNo, query.getOrderNo())
-                .eq(StringUtils.hasText(query.getBagCode()), BagOrder::getBagCode, query.getBagCode())
-                .eq(StringUtils.hasText(query.getStatus()), BagOrder::getStatus, query.getStatus())
-                .eq(StringUtils.hasText(query.getOrderType()), BagOrder::getOrderType, query.getOrderType())
-                .eq(query.getOverdue() != null, BagOrder::getOverdueFlag, query.getOverdue())
-                .ge(query.getBeginTime() != null, BagOrder::getBorrowedAt, query.getBeginTime())
-                .le(query.getEndTime() != null, BagOrder::getBorrowedAt, query.getEndTime())
-                .orderByDesc(BagOrder::getBorrowedAt);
         Long scope = dataScope.stationScopeOrNull();
         Long station = scope != null ? scope : query.getStationId();
-        if (station != null) {
-            wrapper.and(w -> w.eq(BagOrder::getBorrowStationId, station)
-                    .or().eq(BagOrder::getReturnStationId, station)
-                    .or().eq(BagOrder::getRecycleStationId, station));
-        }
+        LambdaQueryWrapper<BagOrder> wrapper = OrderFilter.of(query, station)
+                .orderByDesc(BagOrder::getBorrowedAt);
         Page<BagOrder> result = repo.page(page, wrapper);
         return PageResult.of(result, result.getRecords().stream().map(OrderVO::of).toList());
     }

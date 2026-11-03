@@ -1,0 +1,145 @@
+{
+  "suite": "security",
+  "finishedAt": "2026-11-03T13:00:51.767Z",
+  "dir": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\evidence\\security\\20261103-205028",
+  "cases": 159,
+  "passed": 159,
+  "failed": 0,
+  "endpointsCovered": 65,
+  "endpoints": [
+    "DB (sems)",
+    "GET /actuator/*",
+    "GET /allocations",
+    "GET /allocations/{id}",
+    "GET /api/health",
+    "GET /audit-logs",
+    "GET /auth/captcha",
+    "GET /bags",
+    "GET /bags/qrcodes",
+    "GET /bags/{bagCode}",
+    "GET /bags/{bagCode}/qrcode",
+    "GET /bags/{bagCode}/trace",
+    "GET /disinfections",
+    "GET /inventory-checks",
+    "GET /maintenance-records",
+    "GET /nope",
+    "GET /orders",
+    "GET /orders/mine",
+    "GET /orders/{orderNo}",
+    "GET /recycles/pending",
+    "GET /stations",
+    "GET /stations/warnings",
+    "GET /stations/{id}/inventory",
+    "GET /stats/order-trend",
+    "GET /stats/overview",
+    "GET /stats/stock-distribution",
+    "GET /stats/turnover",
+    "GET /stock-records",
+    "GET /users",
+    "GET /users/me",
+    "OPTIONS /auth/login",
+    "PATCH /users/me",
+    "POST /allocations",
+    "POST /allocations/{id}/cancel",
+    "POST /allocations/{id}/dispatch",
+    "POST /allocations/{id}/lost",
+    "POST /allocations/{id}/receive",
+    "POST /auth/login",
+    "POST /auth/logout",
+    "POST /auth/register",
+    "POST /bags/batch",
+    "POST /bags/stock-in",
+    "POST /bags/{bagCode}/repair",
+    "POST /bags/{bagCode}/repair-complete",
+    "POST /bags/{bagCode}/scrap",
+    "POST /disinfections",
+    "POST /inventory-checks",
+    "POST /orders",
+    "POST /orders/{orderNo}/cancel",
+    "POST /orders/{orderNo}/lost",
+    "POST /orders/{orderNo}/return",
+    "POST /orders/{orderNo}/start",
+    "POST /recycles",
+    "POST /stations",
+    "POST /users",
+    "POST /users/{id}/password-reset",
+    "PUT /stations/{id}",
+    "PUT /stations/{id}/status",
+    "PUT /users/me",
+    "PUT /users/me/password",
+    "PUT /users/{id}",
+    "PUT /users/{id}/status",
+    "WS /ws",
+    "all",
+    "static"
+  ],
+  "failures": [],
+  "runner": "tests/api/security/run-security.mjs",
+  "baseUrl": "http://127.0.0.1:8082",
+  "redisDb": "1",
+  "nodeVersion": "v24.16.0",
+  "durationSec": 623,
+  "casesCounted": 159,
+  "casesPassed": 159,
+  "groups": {
+    "ST-01": {
+      "cases": 58,
+      "passed": 58,
+      "failed": []
+    },
+    "ST-02": {
+      "cases": 17,
+      "passed": 17,
+      "failed": []
+    },
+    "ST-03": {
+      "cases": 14,
+      "passed": 14,
+      "failed": []
+    },
+    "ST-04": {
+      "cases": 8,
+      "passed": 8,
+      "failed": []
+    },
+    "ST-05": {
+      "cases": 16,
+      "passed": 16,
+      "failed": []
+    },
+    "ST-06": {
+      "cases": 9,
+      "passed": 9,
+      "failed": []
+    },
+    "ST-07": {
+      "cases": 8,
+      "passed": 8,
+      "failed": []
+    },
+    "ST-08": {
+      "cases": 4,
+      "passed": 4,
+      "failed": []
+    },
+    "ST-09": {
+      "cases": 7,
+      "passed": 7,
+      "failed": []
+    },
+    "ST-10": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "SUP": {
+      "cases": 13,
+      "passed": 13,
+      "failed": []
+    }
+  },
+  "matrixCells": 228,
+  "skipped": [],
+  "moduleErrors": [],
+  "observedResponses": 1342
+}

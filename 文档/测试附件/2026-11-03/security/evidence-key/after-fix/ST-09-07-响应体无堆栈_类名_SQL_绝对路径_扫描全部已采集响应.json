@@ -1,0 +1,23 @@
+{
+  "id": "ST-09-07",
+  "title": "响应体无堆栈、类名、SQL、绝对路径（扫描全部已采集响应）",
+  "endpoint": "all",
+  "timestamp": "2026-11-03T13:00:01.814Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "命中泄露模式的响应（应为空）",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "扫描样本数 1329",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

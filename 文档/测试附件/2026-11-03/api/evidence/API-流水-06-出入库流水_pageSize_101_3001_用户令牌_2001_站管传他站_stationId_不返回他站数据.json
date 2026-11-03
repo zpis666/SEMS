@@ -1,0 +1,131 @@
+{
+  "id": "API-流水-06",
+  "title": "出入库流水：pageSize=101 → 3001；用户令牌 → 2001；站管传他站 stationId 不返回他站数据",
+  "endpoint": "GET /api/v1/stock-records",
+  "timestamp": "2026-11-03T12:44:47.278Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stock-records?stationId=1&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [],
+        "total": 0,
+        "pageNum": 1,
+        "pageSize": 20
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?pageNum=1&pageSize=101",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "每页条数不能超过 100"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?stationId=1&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [],
+            "total": 0,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "pageSize 越界：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "pageSize 越界：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "用户查流水：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "用户查流水：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    },
+    {
+      "name": "西区站管带东区 stationId：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "西区站管带东区 stationId：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "不返回东区流水",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

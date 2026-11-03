@@ -1,0 +1,42 @@
+{
+  "id": "API-调拨-06",
+  "title": "创建调拨单：站管令牌 → 2001（403）",
+  "endpoint": "POST /api/v1/allocations",
+  "timestamp": "2026-11-03T12:44:45.846Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/allocations",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "fromStationId": 1,
+      "toStationId": 2,
+      "plannedCount": 1
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "assertions": [
+    {
+      "name": "站管建单：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "站管建单：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

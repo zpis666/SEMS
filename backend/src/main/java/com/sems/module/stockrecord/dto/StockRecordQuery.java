@@ -3,6 +3,7 @@ package com.sems.module.stockrecord.dto;
 import com.sems.common.PageQuery;
 import com.sems.statemachine.BagEvent;
 import com.sems.statemachine.StockDirection;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -17,6 +18,7 @@ public class StockRecordQuery extends PageQuery {
     private String bagCode;
 
     /** IN 或 OUT；NONE 不属于出入库流水，传入 3001。 */
+    @Schema(allowableValues = {"IN", "OUT"})
     private StockDirection direction;
 
     private BagEvent event;

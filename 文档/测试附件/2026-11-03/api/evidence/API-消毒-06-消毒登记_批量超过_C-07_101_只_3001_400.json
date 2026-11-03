@@ -1,0 +1,446 @@
+{
+  "id": "API-消毒-06",
+  "title": "消毒登记：批量超过 C-07（101 只）→ 3001（400）",
+  "endpoint": "POST /api/v1/disinfections",
+  "timestamp": "2026-11-03T12:42:41.699Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/disinfections",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "method": "UV",
+      "items": [
+        {
+          "bagCode": "SJB-L-2611-80000-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80001-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80002-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80003-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80004-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80005-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80006-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80007-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80008-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80009-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80010-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80011-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80012-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80013-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80014-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80015-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80016-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80017-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80018-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80019-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80020-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80021-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80022-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80023-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80024-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80025-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80026-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80027-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80028-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80029-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80030-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80031-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80032-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80033-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80034-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80035-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80036-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80037-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80038-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80039-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80040-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80041-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80042-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80043-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80044-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80045-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80046-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80047-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80048-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80049-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80050-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80051-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80052-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80053-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80054-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80055-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80056-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80057-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80058-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80059-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80060-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80061-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80062-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80063-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80064-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80065-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80066-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80067-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80068-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80069-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80070-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80071-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80072-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80073-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80074-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80075-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80076-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80077-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80078-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80079-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80080-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80081-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80082-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80083-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80084-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80085-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80086-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80087-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80088-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80089-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80090-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80091-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80092-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80093-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80094-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80095-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80096-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80097-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80098-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80099-X",
+          "result": "PASS"
+        },
+        {
+          "bagCode": "SJB-L-2611-80100-X",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "单次提交不能超过 100 只"
+    }
+  },
+  "assertions": [
+    {
+      "name": "101 只：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "101 只：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

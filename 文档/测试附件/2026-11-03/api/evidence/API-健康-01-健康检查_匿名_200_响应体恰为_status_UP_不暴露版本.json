@@ -1,0 +1,50 @@
+{
+  "id": "API-健康-01",
+  "title": "健康检查：匿名 200，响应体恰为 {\"status\":\"UP\"}（不暴露版本）",
+  "endpoint": "GET /api/health",
+  "timestamp": "2026-11-03T12:44:47.916Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/health",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "status": "UP"
+    }
+  },
+  "assertions": [
+    {
+      "name": "健康检查：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "健康检查：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "响应体仅含 status 字段",
+      "expected": [
+        "status"
+      ],
+      "actual": [
+        "status"
+      ],
+      "pass": true
+    },
+    {
+      "name": "status = UP",
+      "expected": "UP",
+      "actual": "UP",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,124 @@
+{
+  "id": "API-准备-01",
+  "title": "平台管理员 api-admin 登录（令牌全程复用）",
+  "endpoint": [
+    "POST /api/v1/auth/login",
+    "GET /api/v1/auth/captcha"
+  ],
+  "timestamp": "2026-11-03T12:39:35.270Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****3690",
+      "password": "***",
+      "captchaId": "9082e3ae-cc80-4dfc-9ef1-db9f66e044ff",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "token": "***",
+        "expiresIn": 7200,
+        "user": {
+          "id": 5,
+          "phone": "136****3690",
+          "nickname": "api测试管理员",
+          "role": "PLATFORM_ADMIN",
+          "mustChangePassword": false
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "9082e3ae-cc80-4dfc-9ef1-db9f66e044ff",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****3690",
+          "password": "***",
+          "captchaId": "9082e3ae-cc80-4dfc-9ef1-db9f66e044ff",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 5,
+              "phone": "136****3690",
+              "nickname": "api测试管理员",
+              "role": "PLATFORM_ADMIN",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "登录：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "登录：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "角色为平台管理员",
+      "expected": "PLATFORM_ADMIN",
+      "actual": "PLATFORM_ADMIN",
+      "pass": true
+    },
+    {
+      "name": "返回令牌",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

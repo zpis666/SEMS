@@ -95,13 +95,12 @@ public class OrderService {
                 new ReturnPayload(orderNo, req.returnStationId()));
     }
 
-    /** A34 我的订单。 */
+    /** A34 我的订单。筛选与 A36 共用 OrderFilter；本人订单范围永远追加。 */
     public MyOrderPageVO mine(OrderQuery query) {
         LoginUser me = CurrentUser.require();
         Page<BagOrder> page = query.toPage(props.getPage().getMaxSize());
-        var wrapper = new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<BagOrder>()
+        var wrapper = OrderFilter.of(query, query.getStationId())
                 .eq(BagOrder::getUserId, me.userId())
-                .eq(query.getStatus() != null, BagOrder::getStatus, query.getStatus())
                 .orderByDesc(BagOrder::getCreatedAt);
         Page<BagOrder> result = repo.page(page, wrapper);
         PageResult<OrderVO> view = PageResult.of(result, result.getRecords().stream().map(OrderVO::of).toList());

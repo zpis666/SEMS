@@ -1,0 +1,510 @@
+{
+  "id": "API-盘点-04",
+  "title": "盘点不产生流转：提交前后各袋流转日志条数不变，且站点库存不变",
+  "endpoint": [
+    "POST /api/v1/inventory-checks",
+    "GET /api/v1/bags/{bagCode}/trace"
+  ],
+  "timestamp": "2026-11-03T12:44:45.505Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stations/297/inventory",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "stationId": 297,
+        "counts": {
+          "PENDING_IN": 0,
+          "IDLE": 4,
+          "DELIVERING": 0,
+          "RECYCLING": 0,
+          "TRANSFERRING": 0,
+          "REPAIRING": 0,
+          "SCRAPPED": 0,
+          "LOST": 0
+        },
+        "available": 4,
+        "warnThreshold": 10,
+        "belowWarning": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08154-G/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08152-U/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08155-T/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08153-6/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/297/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 297,
+            "counts": {
+              "PENDING_IN": 0,
+              "IDLE": 4,
+              "DELIVERING": 0,
+              "RECYCLING": 0,
+              "TRANSFERRING": 0,
+              "REPAIRING": 0,
+              "SCRAPPED": 0,
+              "LOST": 0
+            },
+            "available": 4,
+            "warnThreshold": 10,
+            "belowWarning": true
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/inventory-checks",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08152-U",
+            "SJB-M-2611-08153-6"
+          ],
+          "remark": "接口测试：不改状态"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "checkNo": "IC202611030036",
+            "stationId": 297,
+            "bookCount": 4,
+            "actualCount": 2,
+            "diffCount": 2,
+            "diff": {
+              "missing": [
+                {
+                  "bagCode": "SJB-M-2611-08154-G"
+                },
+                {
+                  "bagCode": "SJB-M-2611-08155-T"
+                }
+              ],
+              "extra": []
+            },
+            "remark": "接口测试：不改状态",
+            "createdAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08154-G/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08153-6/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08155-T/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08152-U/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:39:38",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "operatorNickname": "api-C站管",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/297/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 297,
+            "counts": {
+              "PENDING_IN": 0,
+              "IDLE": 4,
+              "DELIVERING": 0,
+              "RECYCLING": 0,
+              "TRANSFERRING": 0,
+              "REPAIRING": 0,
+              "SCRAPPED": 0,
+              "LOST": 0
+            },
+            "available": 4,
+            "warnThreshold": 10,
+            "belowWarning": true
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "盘点：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "盘点：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "各袋日志条数不变",
+      "expected": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "可用库存不变",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

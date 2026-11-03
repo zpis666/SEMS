@@ -1,0 +1,36 @@
+{
+  "id": "API-订单-14",
+  "title": "撤回：订单已 IN_USE → 4005（409）",
+  "endpoint": "POST /api/v1/orders/{orderNo}/cancel",
+  "timestamp": "2026-11-03T12:41:44.356Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041433634/cancel",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4005,
+      "message": "订单状态不允许该操作"
+    }
+  },
+  "assertions": [
+    {
+      "name": "使用中撤回：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "使用中撤回：业务码 code",
+      "expected": 4005,
+      "actual": 4005,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

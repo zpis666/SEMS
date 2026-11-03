@@ -1,0 +1,47 @@
+{
+  "id": "SUP-AUD-01",
+  "title": "写操作成功后审计可查（建站、建档、建用户、调拨、停用、重置、改密）",
+  "endpoint": "GET /audit-logs",
+  "timestamp": "2026-11-03T13:00:50.857Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "POST pi\\/v1\\/stations$ 有 SUCCESS 审计（3 条）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "POST pi\\/v1\\/users$ 有 SUCCESS 审计（3 条）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "POST pi\\/v1\\/bags\\/batch$ 有 SUCCESS 审计（2 条）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "POST pi\\/v1\\/allocations$ 有 SUCCESS 审计（1 条）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PUT pi\\/v1\\/users\\/\\d+\\/status$ 有 SUCCESS 审计（2 条）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "POST pi\\/v1\\/users\\/\\d+\\/password-reset$ 有 SUCCESS 审计（1 条）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

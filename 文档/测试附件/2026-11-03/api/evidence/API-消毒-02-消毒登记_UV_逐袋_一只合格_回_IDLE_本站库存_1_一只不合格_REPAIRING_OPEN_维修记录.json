@@ -1,0 +1,321 @@
+{
+  "id": "API-消毒-02",
+  "title": "消毒登记（UV）逐袋：一只合格（回 IDLE，本站库存 +1），一只不合格（REPAIRING + OPEN 维修记录）",
+  "endpoint": "POST /api/v1/disinfections",
+  "timestamp": "2026-11-03T12:42:41.612Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/maintenance-records?bagCode=SJB-M-2611-08356-M&status=OPEN&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 90,
+            "bagId": 8678,
+            "bagCode": "SJB-M-2611-08356-M",
+            "stationId": 1,
+            "type": "REPAIR",
+            "description": "外壳划伤",
+            "status": "OPEN",
+            "reporterId": 2,
+            "createdAt": "2026-11-03 20:42:41",
+            "updatedAt": "2026-11-03 20:42:41"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 2,
+              "IDLE": 154,
+              "DELIVERING": 51,
+              "RECYCLING": 53,
+              "TRANSFERRING": 0,
+              "REPAIRING": 9,
+              "SCRAPPED": 39,
+              "LOST": 17
+            },
+            "available": 154,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "method": "UV",
+          "items": [
+            {
+              "bagCode": "SJB-M-2611-08357-0",
+              "result": "PASS"
+            },
+            {
+              "bagCode": "SJB-M-2611-08356-M",
+              "result": "FAIL",
+              "defectDesc": "外壳划伤"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "DS202611030485",
+            "total": 2,
+            "success": 2,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-08357-0",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-M-2611-08356-M",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08357-0",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08357-0",
+            "spec": "M",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8679,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030236",
+            "createdAt": "2026-11-03 20:42:41",
+            "updatedAt": "2026-11-03 20:42:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08356-M",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08356-M",
+            "spec": "M",
+            "status": "REPAIRING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8678,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030236",
+            "createdAt": "2026-11-03 20:42:41",
+            "updatedAt": "2026-11-03 20:42:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 2,
+              "IDLE": 155,
+              "DELIVERING": 51,
+              "RECYCLING": 51,
+              "TRANSFERRING": 0,
+              "REPAIRING": 10,
+              "SCRAPPED": 39,
+              "LOST": 17
+            },
+            "available": 155,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/maintenance-records?bagCode=SJB-M-2611-08356-M&status=OPEN&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 90,
+                "bagId": 8678,
+                "bagCode": "SJB-M-2611-08356-M",
+                "stationId": 1,
+                "type": "REPAIR",
+                "description": "外壳划伤",
+                "status": "OPEN",
+                "reporterId": 2,
+                "createdAt": "2026-11-03 20:42:41",
+                "updatedAt": "2026-11-03 20:42:41"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "消毒登记：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "消毒登记：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "批次号 DS+yyyyMMdd+4 位",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "total=2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "success=2（两只均处理成功）",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "failed=0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "合格袋 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "不合格袋 REPAIRING",
+      "expected": "REPAIRING",
+      "actual": "REPAIRING",
+      "pass": true
+    },
+    {
+      "name": "本站可用库存 +1（合格袋入库）",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "不合格袋生成 OPEN 维修记录",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

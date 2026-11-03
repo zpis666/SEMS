@@ -1,0 +1,135 @@
+{
+  "test": "PT-01",
+  "variant": "spike",
+  "startedAt": "2026-11-03T11:05:27.594Z",
+  "finishedAt": "2026-11-03T11:05:31.459Z",
+  "stationId": 206,
+  "bags": 100,
+  "users": 500,
+  "preRedis": 100,
+  "preIdle": 100,
+  "round1": {
+    "successes": 99,
+    "codes": {
+      "0": 99,
+      "4001": 323,
+      "4002": 34,
+      "4003": 44
+    },
+    "latency": {
+      "n": 500,
+      "min": 318,
+      "p50": 1854,
+      "p90": 2330,
+      "p95": 2402,
+      "p99": 2459,
+      "max": 2490
+    },
+    "afterIdle": 1,
+    "afterRedis": 1
+  },
+  "reconcile": {
+    "skipped": true,
+    "reason": "Redis 与 DB 已一致，无需等待对账"
+  },
+  "round2": {
+    "attempted": 1,
+    "successes": 1,
+    "outcomes": {
+      "0": 1
+    }
+  },
+  "final": {
+    "idle": 0,
+    "redis": 0,
+    "orders": 100,
+    "total": 100
+  },
+  "consistency": {
+    "violations": 0,
+    "sample": []
+  },
+  "checks": [
+    {
+      "name": "前置：站点 IDLE = 建档袋数",
+      "pass": true,
+      "detail": {
+        "idle": 100,
+        "bags": 100
+      }
+    },
+    {
+      "name": "首轮：成功数 ≤ 袋数（不超发）",
+      "pass": true,
+      "detail": {
+        "successes": 99,
+        "bags": 100
+      }
+    },
+    {
+      "name": "首轮：其余只为 4001 / 4002 / 4003",
+      "pass": true,
+      "detail": {
+        "0": 99,
+        "4001": 323,
+        "4002": 34,
+        "4003": 44
+      }
+    },
+    {
+      "name": "首轮后 DB：IDLE = 袋数 − 成功数",
+      "pass": true,
+      "detail": {
+        "idle": 1,
+        "expected": 1
+      }
+    },
+    {
+      "name": "首轮后：Redis 库存与 DB IDLE 一致",
+      "pass": true,
+      "detail": {
+        "redis": 1,
+        "idle": 1
+      }
+    },
+    {
+      "name": "两轮累计：成功数恰为袋数",
+      "pass": true,
+      "detail": {
+        "total": 100,
+        "bags": 100
+      }
+    },
+    {
+      "name": "两轮后：该站 IDLE = 0",
+      "pass": true,
+      "detail": {
+        "idle": 0
+      }
+    },
+    {
+      "name": "两轮后：Redis 库存 = 0",
+      "pass": true,
+      "detail": {
+        "redis": 0
+      }
+    },
+    {
+      "name": "订单数 = 袋数",
+      "pass": true,
+      "detail": {
+        "orders": 100,
+        "bags": 100
+      }
+    },
+    {
+      "name": "一致性巡检（@max_holding=3）无违例",
+      "pass": true,
+      "detail": {
+        "violations": 0,
+        "sample": []
+      }
+    }
+  ],
+  "passed": true
+}

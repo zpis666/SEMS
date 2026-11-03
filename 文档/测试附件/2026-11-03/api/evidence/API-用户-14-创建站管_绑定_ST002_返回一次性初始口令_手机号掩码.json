@@ -1,0 +1,60 @@
+{
+  "id": "API-用户-14",
+  "title": "创建站管（绑定 ST002）：返回一次性初始口令，手机号掩码",
+  "endpoint": "POST /api/v1/users",
+  "timestamp": "2026-11-03T12:40:38.838Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/users",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****5658",
+      "nickname": "平台建的站管",
+      "role": "STATION_ADMIN",
+      "stationId": 2
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "id": 9376,
+        "phone": "136****5658",
+        "initialPassword": "***"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "创建：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "创建：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "返回手机号已掩码",
+      "expected": "136****5658",
+      "actual": "136****5658",
+      "pass": true
+    },
+    {
+      "name": "返回 initialPassword",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

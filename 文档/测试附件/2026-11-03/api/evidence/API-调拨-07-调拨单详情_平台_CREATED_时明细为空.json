@@ -1,0 +1,64 @@
+{
+  "id": "API-调拨-07",
+  "title": "调拨单详情（平台）：CREATED 时明细为空",
+  "endpoint": "GET /api/v1/allocations/{id}",
+  "timestamp": "2026-11-03T12:44:45.871Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/allocations/28",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "order": {
+          "id": 28,
+          "allocationNo": "AL202611030021",
+          "fromStationId": 1,
+          "toStationId": 2,
+          "plannedCount": 3,
+          "shippedCount": 0,
+          "receivedCount": 0,
+          "status": "CREATED",
+          "dispatchFinished": false,
+          "remark": "接口测试调拨",
+          "createdAt": "2026-11-03 20:44:45"
+        },
+        "items": []
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "详情：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "详情：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "单号一致",
+      "expected": "AL202611030021",
+      "actual": "AL202611030021",
+      "pass": true
+    },
+    {
+      "name": "明细为空",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

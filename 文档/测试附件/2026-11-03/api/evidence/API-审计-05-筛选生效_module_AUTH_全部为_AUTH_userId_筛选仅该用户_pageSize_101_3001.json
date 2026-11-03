@@ -1,0 +1,732 @@
+{
+  "id": "API-审计-05",
+  "title": "筛选生效：module=AUTH 全部为 AUTH；userId 筛选仅该用户；pageSize=101 → 3001",
+  "endpoint": "GET /api/v1/audit-logs",
+  "timestamp": "2026-11-03T12:44:47.903Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/audit-logs?pageNum=1&pageSize=101",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "每页条数不能超过 100"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/audit-logs?module=AUTH&beginTime=2026-11-03T20%3A38%3A34&endTime=2026-11-03T20%3A54%3A47&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 53140,
+                "userId": 9387,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****9722",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****9722\",\"password\":\"******\",\"captchaId\":\"ecf5661b-d710-4c51-9ab4-2ab5ad2f3160\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:42"
+              },
+              {
+                "id": 53139,
+                "userId": 9387,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****9722",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****9722\",\"password\":\"******\",\"nickname\":\"复用循环用户\",\"captchaId\":\"3d12120c-a967-41bb-a1e7-afad6eaa02e8\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:42"
+              },
+              {
+                "id": 53135,
+                "userId": 9386,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****1736",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****1736\",\"password\":\"******\",\"captchaId\":\"a8463f40-d363-4714-956e-6c98f2ac1631\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:42"
+              },
+              {
+                "id": 53134,
+                "userId": 9386,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****1736",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****1736\",\"password\":\"******\",\"nickname\":\"消毒查询用户\",\"captchaId\":\"65792284-1082-4b66-a211-83da07474e79\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:42"
+              },
+              {
+                "id": 53083,
+                "userId": 9385,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****6028",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****6028\",\"password\":\"******\",\"captchaId\":\"9ab3c614-92a1-4d2f-8d91-0aec62a43cf9\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:39"
+              },
+              {
+                "id": 53082,
+                "userId": 9385,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****6028",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****6028\",\"password\":\"******\",\"nickname\":\"回收用户\",\"captchaId\":\"0e2ce11a-65b1-47b9-b656-0c0a42dac5cf\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:39"
+              },
+              {
+                "id": 53078,
+                "userId": 9384,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****5920",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****5920\",\"password\":\"******\",\"captchaId\":\"abd037c1-1c43-42df-bc31-40812b66c9c7\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:42:35"
+              },
+              {
+                "id": 53077,
+                "userId": 9384,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****5920",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****5920\",\"password\":\"******\",\"nickname\":\"闸门用户\",\"captchaId\":\"af46801c-2a56-4dd0-9be8-1dc81f540ba6\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:45"
+              },
+              {
+                "id": 53032,
+                "userId": 9383,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****0489",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****0489\",\"password\":\"******\",\"captchaId\":\"5981effb-89c7-49f1-83d1-8241f7d996c9\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:43"
+              },
+              {
+                "id": 53031,
+                "userId": 9383,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****0489",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****0489\",\"password\":\"******\",\"nickname\":\"取袋用户乙\",\"captchaId\":\"7831c1e1-7137-4dcc-952d-6360cf47262c\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:43"
+              },
+              {
+                "id": 53030,
+                "userId": 9382,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****2752",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****2752\",\"password\":\"******\",\"captchaId\":\"fc28d104-00e4-4df9-8bed-49ac1738935a\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:43"
+              },
+              {
+                "id": 53029,
+                "userId": 9382,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****2752",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****2752\",\"password\":\"******\",\"nickname\":\"取袋用户甲\",\"captchaId\":\"34b2d49e-b94c-42e6-883d-9823874494aa\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:43"
+              },
+              {
+                "id": 53006,
+                "userId": 9381,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****2604",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****2604\",\"password\":\"******\",\"captchaId\":\"ca8cec13-a899-4a8a-b118-7f5204e0c32c\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:41"
+              },
+              {
+                "id": 53005,
+                "userId": 9381,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****2604",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****2604\",\"password\":\"******\",\"nickname\":\"扫码用户\",\"captchaId\":\"0747fcea-b3e1-426d-b3e9-ceae0a0c5c99\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:41"
+              },
+              {
+                "id": 52983,
+                "userId": 9380,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****4965",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****4965\",\"password\":\"******\",\"captchaId\":\"b1b34979-0ba8-42a0-9e57-2a71b869dfee\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:37"
+              },
+              {
+                "id": 52982,
+                "userId": 9380,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****4965",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****4965\",\"password\":\"******\",\"nickname\":\"站点可见性\",\"captchaId\":\"44c2b6b9-31d3-4493-898a-73ad34f5cfea\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:37"
+              },
+              {
+                "id": 52981,
+                "userId": 9379,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****2428",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****2428\",\"password\":\"******\",\"captchaId\":\"84abcf50-6439-4df8-81dd-018c1e67d8aa\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:36"
+              },
+              {
+                "id": 52979,
+                "userId": 9379,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****2428",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****2428\",\"password\":\"******\",\"captchaId\":\"e6c28be6-4a3d-4ea8-b304-a50d2b426530\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:36"
+              },
+              {
+                "id": 52976,
+                "userId": 9379,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "LOGIN",
+                "target": "136****2428",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/login",
+                "paramsMasked": "[{\"phone\":\"136****2428\",\"password\":\"******\",\"captchaId\":\"104b4c0d-ad20-44c1-a94c-9f2e9ccc6755\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:36"
+              },
+              {
+                "id": 52975,
+                "userId": 9379,
+                "role": "USER",
+                "module": "AUTH",
+                "action": "REGISTER",
+                "target": "136****2428",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/auth/register",
+                "paramsMasked": "[{\"phone\":\"136****2428\",\"password\":\"******\",\"nickname\":\"待重置\",\"captchaId\":\"92f5aa8b-4494-46cb-9a41-3ef07881aba6\",\"captchaCode\":\"******\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:41:36"
+              }
+            ],
+            "total": 50,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/audit-logs?userId=5&beginTime=2026-11-03T20%3A38%3A34&endTime=2026-11-03T20%3A54%3A47&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 53436,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "BAG",
+                "action": "BATCH_CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/bags/batch",
+                "paramsMasked": "[{\"stationId\":1,\"spec\":\"S\",\"count\":2}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 24,
+                "createdAt": "2026-11-03 20:44:47"
+              },
+              {
+                "id": 53432,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "BAG",
+                "action": "BATCH_CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/bags/batch",
+                "paramsMasked": "[{\"stationId\":1,\"spec\":\"S\",\"count\":1}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 18,
+                "createdAt": "2026-11-03 20:44:47"
+              },
+              {
+                "id": 53431,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "RECEIVE",
+                "target": "无操作权限",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations/28/receive",
+                "result": "DENIED",
+                "errorCode": 2001,
+                "ip": "127.0.0.1",
+                "costMs": 3,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53430,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "DISPATCH",
+                "target": "无操作权限",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations/28/dispatch",
+                "result": "DENIED",
+                "errorCode": 2001,
+                "ip": "127.0.0.1",
+                "costMs": 5,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53427,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CANCEL",
+                "target": "29",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations/29/cancel",
+                "paramsMasked": "[29]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 12,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53425,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations",
+                "paramsMasked": "[{\"fromStationId\":1,\"toStationId\":2,\"plannedCount\":1,\"remark\":\"待取消\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 10,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53424,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CANCEL",
+                "target": "28",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations/28/cancel",
+                "paramsMasked": "[28]",
+                "result": "FAIL",
+                "errorCode": 4008,
+                "ip": "127.0.0.1",
+                "costMs": 5,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53422,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CONFIRM_LOST",
+                "target": "共 1 只，成功 1、失败 0",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations/28/lost",
+                "paramsMasked": "[28,{\"bagCodes\":[\"SJB-L-2611-00291-4\"]}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 34,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53421,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CONFIRM_LOST",
+                "target": "共 1 只，成功 0、失败 1",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations/28/lost",
+                "paramsMasked": "[28,{\"bagCodes\":[\"SJB-L-2611-00291-4\"]}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 15,
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 53408,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations",
+                "paramsMasked": "[{\"fromStationId\":999999999,\"toStationId\":2,\"plannedCount\":1,\"remark\":null}]",
+                "result": "FAIL",
+                "errorCode": 3002,
+                "ip": "127.0.0.1",
+                "costMs": 2,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53407,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations",
+                "paramsMasked": "[{\"fromStationId\":1,\"toStationId\":298,\"plannedCount\":1,\"remark\":null}]",
+                "result": "FAIL",
+                "errorCode": 4009,
+                "ip": "127.0.0.1",
+                "costMs": 5,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53406,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations",
+                "paramsMasked": "[{\"fromStationId\":1,\"toStationId\":1,\"plannedCount\":1,\"remark\":null}]",
+                "result": "FAIL",
+                "errorCode": 3001,
+                "ip": "127.0.0.1",
+                "costMs": 0,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53405,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ALLOCATION",
+                "action": "CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/allocations",
+                "paramsMasked": "[{\"fromStationId\":1,\"toStationId\":2,\"plannedCount\":3,\"remark\":\"接口测试调拨\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 21,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53403,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "BAG",
+                "action": "BATCH_CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/bags/batch",
+                "paramsMasked": "[{\"stationId\":1,\"spec\":\"L\",\"count\":4}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 44,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53401,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "INVENTORY",
+                "action": "SUBMIT",
+                "target": "无操作权限",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/inventory-checks",
+                "result": "DENIED",
+                "errorCode": 2001,
+                "ip": "127.0.0.1",
+                "costMs": 4,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53394,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "BAG",
+                "action": "BATCH_CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/bags/batch",
+                "paramsMasked": "[{\"stationId\":1,\"spec\":\"M\",\"count\":1}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 20,
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 53137,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "BAG",
+                "action": "BATCH_CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/bags/batch",
+                "paramsMasked": "[{\"stationId\":1,\"spec\":\"L\",\"count\":1}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 13,
+                "createdAt": "2026-11-03 20:42:42"
+              },
+              {
+                "id": 53133,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "DISINFECT",
+                "action": "SUBMIT",
+                "target": "无操作权限",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/disinfections",
+                "result": "DENIED",
+                "errorCode": 2001,
+                "ip": "127.0.0.1",
+                "costMs": 4,
+                "createdAt": "2026-11-03 20:42:41"
+              },
+              {
+                "id": 53118,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "BAG",
+                "action": "BATCH_CREATE",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/bags/batch",
+                "paramsMasked": "[{\"stationId\":1,\"spec\":\"M\",\"count\":3}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 37,
+                "createdAt": "2026-11-03 20:42:41"
+              },
+              {
+                "id": 53110,
+                "userId": 5,
+                "role": "PLATFORM_ADMIN",
+                "module": "ORDER",
+                "action": "CONFIRM_LOST",
+                "target": "OD202611032042408240",
+                "httpMethod": "POST",
+                "requestUri": "/api/v1/orders/OD202611032042408240/lost",
+                "paramsMasked": "[\"OD202611032042408240\",{\"reason\":\"接口测试：找回用例\"}]",
+                "result": "SUCCESS",
+                "ip": "127.0.0.1",
+                "costMs": 19,
+                "createdAt": "2026-11-03 20:42:40"
+              }
+            ],
+            "total": 67,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/audit-logs?pageNum=1&pageSize=101",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "每页条数不能超过 100"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "按模块：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按模块：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "全部 AUTH",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "按用户：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按用户：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "全部为平台管理员操作",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "pageSize 越界：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "pageSize 越界：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,272 @@
+{
+  "id": "API-袋-19",
+  "title": "新袋入库（批量部分失败）：合格项成功；已 IDLE → 4001；他站袋 → 2002；不存在 → 3002",
+  "endpoint": "POST /api/v1/bags/stock-in",
+  "timestamp": "2026-11-03T12:41:41.659Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00266-U",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00266-U",
+        "spec": "L",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8656,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030232",
+        "createdAt": "2026-11-03 20:41:41",
+        "updatedAt": "2026-11-03 20:41:41"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 2,
+          "spec": "S",
+          "count": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030231",
+            "count": 1,
+            "bagCodes": [
+              "SJB-S-2611-00035-C"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "L",
+          "count": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030232",
+            "count": 1,
+            "bagCodes": [
+              "SJB-L-2611-00266-U"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00266-U",
+            "SJB-L-2611-00264-7",
+            "SJB-S-2611-00035-C",
+            "SJB-S-2611-99999-G"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 4,
+            "success": 1,
+            "failed": 3,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00266-U",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00264-7",
+                "success": false,
+                "code": 4001,
+                "message": "袋当前状态不允许该操作"
+              },
+              {
+                "bagCode": "SJB-S-2611-00035-C",
+                "success": false,
+                "code": 2002,
+                "message": "无数据权限"
+              },
+              {
+                "bagCode": "SJB-S-2611-99999-G",
+                "success": false,
+                "code": 3002,
+                "message": "资源不存在"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00266-U",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00266-U",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8656,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030232",
+            "createdAt": "2026-11-03 20:41:41",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "西区建档 1 只：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "西区建档 1 只：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "东区建档 1 只：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "东区建档 1 只：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "批量入库（含失败项）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "批量入库（含失败项）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "total=4",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "name": "success=1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "failed=3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "合格项 success=true",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "已 IDLE 的袋 → 4001",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    },
+    {
+      "name": "他站（西区）袋 → 2002",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    },
+    {
+      "name": "不存在 → 3002",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    },
+    {
+      "name": "合格项状态 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,171 @@
+{
+  "id": "API-用户-08",
+  "title": "用户列表：分页结构 records/total/pageNum/pageSize",
+  "endpoint": "GET /api/v1/users",
+  "timestamp": "2026-11-03T12:40:38.431Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 1,
+            "phone": "138****0000",
+            "nickname": "平台管理员",
+            "role": "PLATFORM_ADMIN",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:14:23",
+            "createdAt": "2026-11-03 16:10:21"
+          },
+          {
+            "id": 2,
+            "phone": "138****0001",
+            "nickname": "东区站管理员",
+            "role": "STATION_ADMIN",
+            "stationId": 1,
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:39:36",
+            "createdAt": "2026-11-03 16:10:21"
+          },
+          {
+            "id": 3,
+            "phone": "138****0002",
+            "nickname": "西区站管理员",
+            "role": "STATION_ADMIN",
+            "stationId": 2,
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:39:36",
+            "createdAt": "2026-11-03 16:10:21"
+          },
+          {
+            "id": 4,
+            "phone": "139****0001",
+            "nickname": "演示用户",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:39:37",
+            "createdAt": "2026-11-03 16:10:21"
+          },
+          {
+            "id": 5,
+            "phone": "136****3690",
+            "nickname": "api测试管理员",
+            "role": "PLATFORM_ADMIN",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:39:35",
+            "createdAt": "2026-11-03 16:14:23"
+          },
+          {
+            "id": 6,
+            "phone": "135****5617",
+            "nickname": "sec测试管理员",
+            "role": "PLATFORM_ADMIN",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:59:25",
+            "createdAt": "2026-11-03 16:14:24"
+          },
+          {
+            "id": 7,
+            "phone": "134****2100",
+            "nickname": "perf测试管理员",
+            "role": "PLATFORM_ADMIN",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:35:50",
+            "createdAt": "2026-11-03 16:14:24"
+          },
+          {
+            "id": 8,
+            "phone": "133****6243",
+            "nickname": "ngx测试管理员",
+            "role": "PLATFORM_ADMIN",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:07:28",
+            "createdAt": "2026-11-03 16:14:25"
+          },
+          {
+            "id": 9,
+            "phone": "135****2850",
+            "nickname": "sec-stA",
+            "role": "STATION_ADMIN",
+            "stationId": 3,
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:36:54",
+            "createdAt": "2026-11-03 16:36:53"
+          },
+          {
+            "id": 10,
+            "phone": "135****8284",
+            "nickname": "sec-stB",
+            "role": "STATION_ADMIN",
+            "stationId": 4,
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:36:54",
+            "createdAt": "2026-11-03 16:36:54"
+          }
+        ],
+        "total": 9374,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "用户列表：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "用户列表：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "records 为数组",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "pageNum=1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "pageSize=10",
+      "expected": 10,
+      "actual": 10,
+      "pass": true
+    },
+    {
+      "name": "total ≥ 1",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

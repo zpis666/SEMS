@@ -1,0 +1,42 @@
+{
+  "id": "API-袋-04",
+  "title": "批量建档：站点不存在 → 3002（404）",
+  "endpoint": "POST /api/v1/bags/batch",
+  "timestamp": "2026-11-03T12:41:38.029Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "stationId": 999999999,
+      "spec": "S",
+      "count": 1
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "code": 3002,
+      "message": "站点不存在"
+    }
+  },
+  "assertions": [
+    {
+      "name": "站点不存在：HTTP 状态",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "name": "站点不存在：业务码 code",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

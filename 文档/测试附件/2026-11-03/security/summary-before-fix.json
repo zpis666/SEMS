@@ -1,0 +1,169 @@
+{
+  "suite": "security",
+  "finishedAt": "2026-11-03T09:55:25.924Z",
+  "dir": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\evidence\\security\\20261103-174503",
+  "cases": 159,
+  "passed": 155,
+  "failed": 4,
+  "endpointsCovered": 65,
+  "endpoints": [
+    "DB (sems)",
+    "GET /actuator/*",
+    "GET /allocations",
+    "GET /allocations/{id}",
+    "GET /api/health",
+    "GET /audit-logs",
+    "GET /auth/captcha",
+    "GET /bags",
+    "GET /bags/qrcodes",
+    "GET /bags/{bagCode}",
+    "GET /bags/{bagCode}/qrcode",
+    "GET /bags/{bagCode}/trace",
+    "GET /disinfections",
+    "GET /inventory-checks",
+    "GET /maintenance-records",
+    "GET /nope",
+    "GET /orders",
+    "GET /orders/mine",
+    "GET /orders/{orderNo}",
+    "GET /recycles/pending",
+    "GET /stations",
+    "GET /stations/warnings",
+    "GET /stations/{id}/inventory",
+    "GET /stats/order-trend",
+    "GET /stats/overview",
+    "GET /stats/stock-distribution",
+    "GET /stats/turnover",
+    "GET /stock-records",
+    "GET /users",
+    "GET /users/me",
+    "OPTIONS /auth/login",
+    "PATCH /users/me",
+    "POST /allocations",
+    "POST /allocations/{id}/cancel",
+    "POST /allocations/{id}/dispatch",
+    "POST /allocations/{id}/lost",
+    "POST /allocations/{id}/receive",
+    "POST /auth/login",
+    "POST /auth/logout",
+    "POST /auth/register",
+    "POST /bags/batch",
+    "POST /bags/stock-in",
+    "POST /bags/{bagCode}/repair",
+    "POST /bags/{bagCode}/repair-complete",
+    "POST /bags/{bagCode}/scrap",
+    "POST /disinfections",
+    "POST /inventory-checks",
+    "POST /orders",
+    "POST /orders/{orderNo}/cancel",
+    "POST /orders/{orderNo}/lost",
+    "POST /orders/{orderNo}/return",
+    "POST /orders/{orderNo}/start",
+    "POST /recycles",
+    "POST /stations",
+    "POST /users",
+    "POST /users/{id}/password-reset",
+    "PUT /stations/{id}",
+    "PUT /stations/{id}/status",
+    "PUT /users/me",
+    "PUT /users/me/password",
+    "PUT /users/{id}",
+    "PUT /users/{id}/status",
+    "WS /ws",
+    "all",
+    "static"
+  ],
+  "failures": [
+    {
+      "id": "ST-01-A25",
+      "title": "POST /bags/stock-in（新袋入库（T01）；基线角色：站管）"
+    },
+    {
+      "id": "ST-02-09",
+      "title": "站管 A 对站 B 的袋报修（袋为 PENDING_IN）→ 2002（数据权限先于状态机）"
+    },
+    {
+      "id": "ST-02-13",
+      "title": "站管 A 对无关调拨单出库 / 核收（袋为 PENDING_IN）→ 逐袋结果 2002，不得成功"
+    },
+    {
+      "id": "ST-09-07",
+      "title": "响应体无堆栈、类名、SQL、绝对路径（扫描全部已采集响应）"
+    }
+  ],
+  "runner": "tests/api/security/run-security.mjs",
+  "baseUrl": "http://127.0.0.1:8082",
+  "redisDb": "1",
+  "nodeVersion": "v24.16.0",
+  "durationSec": 622,
+  "casesCounted": 159,
+  "casesPassed": 155,
+  "groups": {
+    "ST-01": {
+      "cases": 58,
+      "passed": 57,
+      "failed": [
+        "ST-01-A25"
+      ]
+    },
+    "ST-02": {
+      "cases": 17,
+      "passed": 15,
+      "failed": [
+        "ST-02-09",
+        "ST-02-13"
+      ]
+    },
+    "ST-03": {
+      "cases": 14,
+      "passed": 14,
+      "failed": []
+    },
+    "ST-04": {
+      "cases": 8,
+      "passed": 8,
+      "failed": []
+    },
+    "ST-05": {
+      "cases": 16,
+      "passed": 16,
+      "failed": []
+    },
+    "ST-06": {
+      "cases": 9,
+      "passed": 9,
+      "failed": []
+    },
+    "ST-07": {
+      "cases": 8,
+      "passed": 8,
+      "failed": []
+    },
+    "ST-08": {
+      "cases": 4,
+      "passed": 4,
+      "failed": []
+    },
+    "ST-09": {
+      "cases": 7,
+      "passed": 6,
+      "failed": [
+        "ST-09-07"
+      ]
+    },
+    "ST-10": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    },
+    "SUP": {
+      "cases": 13,
+      "passed": 13,
+      "failed": []
+    }
+  },
+  "matrixCells": 228,
+  "skipped": [],
+  "moduleErrors": [],
+  "observedResponses": 1342
+}

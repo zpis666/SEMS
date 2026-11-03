@@ -1,0 +1,89 @@
+{
+  "id": "API-认证-04",
+  "title": "注册：手机号格式不合法 → 3001（400）",
+  "endpoint": "POST /api/v1/auth/register",
+  "timestamp": "2026-11-03T12:39:38.857Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "12345678901",
+      "password": "***",
+      "nickname": "格式错",
+      "captchaId": "7aee1451-04bf-4732-aa70-c147508e7ef6",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "手机号格式不正确"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "7aee1451-04bf-4732-aa70-c147508e7ef6",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "12345678901",
+          "password": "***",
+          "nickname": "格式错",
+          "captchaId": "7aee1451-04bf-4732-aa70-c147508e7ef6",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "手机号格式不正确"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "非法手机号：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "非法手机号：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

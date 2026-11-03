@@ -1,0 +1,16 @@
+{
+  "id": "API-限流-05",
+  "title": "收尾：再等待 65 秒，使本轮登录/验证码窗口复位（供下一次运行）",
+  "timestamp": "2026-11-03T12:49:09.968Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "已等待",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

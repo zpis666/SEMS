@@ -1,0 +1,67 @@
+{
+  "id": "API-袋-38",
+  "title": "袋台账：bagCode 筛选 → 精确 1 条",
+  "endpoint": "GET /api/v1/bags",
+  "timestamp": "2026-11-03T12:41:42.362Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags?bagCode=SJB-L-2611-00263-V&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 8452,
+            "bagCode": "SJB-L-2611-00263-V",
+            "spec": "L",
+            "stationId": 1,
+            "stationName": "东区站",
+            "status": "IDLE",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030228",
+            "createdAt": "2026-11-03 20:41:37"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "按袋码：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按袋码：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "total = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "袋码一致",
+      "expected": "SJB-L-2611-00263-V",
+      "actual": "SJB-L-2611-00263-V",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

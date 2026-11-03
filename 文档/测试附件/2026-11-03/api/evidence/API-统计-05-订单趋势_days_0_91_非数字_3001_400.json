@@ -1,0 +1,113 @@
+{
+  "id": "API-统计-05",
+  "title": "订单趋势：days=0 / 91 / 非数字 → 3001（400）",
+  "endpoint": "GET /api/v1/stats/order-trend",
+  "timestamp": "2026-11-03T12:44:47.613Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stats/order-trend?days=abc",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "参数校验失败"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/order-trend?days=0",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "days 须在 1~90 之间"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/order-trend?days=91",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "days 须在 1~90 之间"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/order-trend?days=abc",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "参数校验失败"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "days=0：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "days=0：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "days=91：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "days=91：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "days=abc：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "days=abc：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

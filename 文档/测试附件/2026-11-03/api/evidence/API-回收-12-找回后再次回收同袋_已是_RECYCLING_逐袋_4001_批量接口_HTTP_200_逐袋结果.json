@@ -1,0 +1,67 @@
+{
+  "id": "API-回收-12",
+  "title": "找回后再次回收同袋（已是 RECYCLING）→ 逐袋 4001（批量接口 HTTP 200 + 逐袋结果）",
+  "endpoint": "POST /api/v1/recycles",
+  "timestamp": "2026-11-03T12:42:40.875Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/recycles",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "bagCodes": [
+        "SJB-L-2611-00286-E"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "total": 1,
+        "success": 0,
+        "failed": 1,
+        "items": [
+          {
+            "bagCode": "SJB-L-2611-00286-E",
+            "success": false,
+            "code": 4001,
+            "message": "袋当前状态不允许该操作"
+          }
+        ]
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "批量接口：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "批量接口：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "逐袋 4001",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    },
+    {
+      "name": "failed=1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

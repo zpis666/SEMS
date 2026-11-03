@@ -1,0 +1,272 @@
+{
+  "id": "API-回收-01",
+  "title": "建立袋池：ST001 建档入库 8 只（L）",
+  "endpoint": [
+    "POST /api/v1/bags/batch",
+    "POST /api/v1/bags/stock-in"
+  ],
+  "timestamp": "2026-11-03T12:42:39.567Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****6028",
+      "password": "***",
+      "captchaId": "9ab3c614-92a1-4d2f-8d91-0aec62a43cf9",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "token": "***",
+        "expiresIn": 7200,
+        "user": {
+          "id": 9385,
+          "phone": "136****6028",
+          "nickname": "回收用户",
+          "role": "USER",
+          "mustChangePassword": false
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "L",
+          "count": 8
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030235",
+            "count": 8,
+            "bagCodes": [
+              "SJB-L-2611-00280-G",
+              "SJB-L-2611-00281-T",
+              "SJB-L-2611-00282-5",
+              "SJB-L-2611-00283-F",
+              "SJB-L-2611-00284-R",
+              "SJB-L-2611-00285-4",
+              "SJB-L-2611-00286-E",
+              "SJB-L-2611-00287-Q"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00280-G",
+            "SJB-L-2611-00281-T",
+            "SJB-L-2611-00282-5",
+            "SJB-L-2611-00283-F",
+            "SJB-L-2611-00284-R",
+            "SJB-L-2611-00285-4",
+            "SJB-L-2611-00286-E",
+            "SJB-L-2611-00287-Q"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 8,
+            "success": 8,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00280-G",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00281-T",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00282-5",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00283-F",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00284-R",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00285-4",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00286-E",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00287-Q",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "0e2ce11a-65b1-47b9-b656-0c0a42dac5cf",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****6028",
+          "password": "***",
+          "nickname": "回收用户",
+          "captchaId": "0e2ce11a-65b1-47b9-b656-0c0a42dac5cf",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "9ab3c614-92a1-4d2f-8d91-0aec62a43cf9",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****6028",
+          "password": "***",
+          "captchaId": "9ab3c614-92a1-4d2f-8d91-0aec62a43cf9",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9385,
+              "phone": "136****6028",
+              "nickname": "回收用户",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "袋池 8 只",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

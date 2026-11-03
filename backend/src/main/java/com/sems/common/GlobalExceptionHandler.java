@@ -13,6 +13,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -67,7 +68,8 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException.class,
             MethodArgumentTypeMismatchException.class,
             MissingServletRequestParameterException.class,
-            HttpRequestMethodNotSupportedException.class
+            HttpRequestMethodNotSupportedException.class,
+            HttpMediaTypeNotSupportedException.class
     })
     public ResponseEntity<Result<Void>> onRequestShapeError(Exception e) {
         return paramInvalid(PARAM_MESSAGE);
@@ -98,6 +100,20 @@ public class GlobalExceptionHandler {
     }
 
     private static String firstFieldMessage(FieldError error) {
-        return error == null || error.getDefaultMessage() == null ? PARAM_MESSAGE : error.getDefaultMessage();
+        if (error == null) {
+            return PARAM_MESSAGE;
+        }
+        if (error.isBindingFailure()) {
+            return typeMismatchMessage(error.getField());
+        }
+        return error.getDefaultMessage() == null ? PARAM_MESSAGE : error.getDefaultMessage();
+    }
+
+    /**
+     * 类型转换失败只回显 DTO 属性名：去掉下标与映射键，不回显输入值，也不含 Java 类型名（D-SEC-03）。
+     */
+    private static String typeMismatchMessage(String field) {
+        String name = field == null ? "" : field.replaceAll("\\[[^\\]]*\\]", "");
+        return name.isBlank() ? PARAM_MESSAGE : "参数 " + name + " 格式不正确";
     }
 }

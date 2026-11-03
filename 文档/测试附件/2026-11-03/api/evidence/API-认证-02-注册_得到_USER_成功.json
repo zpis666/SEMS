@@ -1,0 +1,89 @@
+{
+  "id": "API-认证-02",
+  "title": "注册（得到 USER）成功",
+  "endpoint": "POST /api/v1/auth/register",
+  "timestamp": "2026-11-03T12:39:38.597Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****8381",
+      "password": "***",
+      "nickname": "注册用户甲",
+      "captchaId": "72867884-e1c8-400e-bd02-5b8a0565fa34",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "72867884-e1c8-400e-bd02-5b8a0565fa34",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****8381",
+          "password": "***",
+          "nickname": "注册用户甲",
+          "captchaId": "72867884-e1c8-400e-bd02-5b8a0565fa34",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "注册：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "注册：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

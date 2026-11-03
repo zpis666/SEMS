@@ -1,0 +1,181 @@
+{
+  "id": "API-盘点-02",
+  "title": "盘点（盘亏）：少扫一只 → missing 列出该袋；该袋状态仍 IDLE（盘点不自动改状态）",
+  "endpoint": "POST /api/v1/inventory-checks",
+  "timestamp": "2026-11-03T12:44:45.322Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08155-T",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-M-2611-08155-T",
+        "spec": "M",
+        "status": "IDLE",
+        "stationId": 297,
+        "stationName": "api-站点C-545098",
+        "borrowable": true,
+        "id": 8451,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030227",
+        "createdAt": "2026-11-03 20:39:38",
+        "updatedAt": "2026-11-03 20:39:38"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08155-T",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08155-T",
+            "spec": "M",
+            "status": "IDLE",
+            "stationId": 297,
+            "stationName": "api-站点C-545098",
+            "borrowable": true,
+            "id": 8451,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030227",
+            "createdAt": "2026-11-03 20:39:38",
+            "updatedAt": "2026-11-03 20:39:38"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/inventory-checks",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08152-U",
+            "SJB-M-2611-08153-6",
+            "SJB-M-2611-08154-G"
+          ],
+          "remark": "接口测试：盘亏"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "checkNo": "IC202611030034",
+            "stationId": 297,
+            "bookCount": 4,
+            "actualCount": 3,
+            "diffCount": 1,
+            "diff": {
+              "missing": [
+                {
+                  "bagCode": "SJB-M-2611-08155-T"
+                }
+              ],
+              "extra": []
+            },
+            "remark": "接口测试：盘亏",
+            "createdAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08155-T",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08155-T",
+            "spec": "M",
+            "status": "IDLE",
+            "stationId": 297,
+            "stationName": "api-站点C-545098",
+            "borrowable": true,
+            "id": 8451,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030227",
+            "createdAt": "2026-11-03 20:39:38",
+            "updatedAt": "2026-11-03 20:39:38"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "盘点：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "盘点：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "实盘数 = 3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "盘亏清单含缺失袋",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "差异数 = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "缺失袋状态不变",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

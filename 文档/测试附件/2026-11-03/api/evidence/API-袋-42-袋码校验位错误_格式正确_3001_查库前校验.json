@@ -1,0 +1,36 @@
+{
+  "id": "API-袋-42",
+  "title": "袋码校验位错误（格式正确）→ 3001（查库前校验）",
+  "endpoint": "GET /api/v1/bags/{bagCode}",
+  "timestamp": "2026-11-03T12:41:42.494Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-00555-0",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "袋码格式或校验位不正确"
+    }
+  },
+  "assertions": [
+    {
+      "name": "校验位错误：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "校验位错误：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

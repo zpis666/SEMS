@@ -1,0 +1,155 @@
+{
+  "id": "API-袋-19b",
+  "title": "新袋入库：清单含校验位错误的袋码 → 整单 3001（400），合格袋不被处理",
+  "endpoint": "POST /api/v1/bags/stock-in",
+  "timestamp": "2026-11-03T12:41:41.706Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00267-6",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00267-6",
+        "spec": "L",
+        "status": "PENDING_IN",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8657,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030233",
+        "createdAt": "2026-11-03 20:41:41",
+        "updatedAt": "2026-11-03 20:41:41"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "L",
+          "count": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030233",
+            "count": 1,
+            "bagCodes": [
+              "SJB-L-2611-00267-6"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-99994-0",
+            "SJB-L-2611-00267-6"
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "袋码格式或校验位不正确"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00267-6",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00267-6",
+            "spec": "L",
+            "status": "PENDING_IN",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8657,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030233",
+            "createdAt": "2026-11-03 20:41:41",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "东区建档 1 只（保持 PENDING_IN，作\"未被处理\"的对照）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "东区建档 1 只（保持 PENDING_IN，作\"未被处理\"的对照）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "清单含校验位错误 → 整单拒绝：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "清单含校验位错误 → 整单拒绝：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "合格袋未被处理：仍 PENDING_IN",
+      "expected": "PENDING_IN",
+      "actual": "PENDING_IN",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

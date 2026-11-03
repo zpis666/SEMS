@@ -1,0 +1,120 @@
+{
+  "id": "API-调拨-22",
+  "title": "调拨详情：相关站管（源站）可查；无关站管（站点 C）→ 2002（403）",
+  "endpoint": "GET /api/v1/allocations/{id}",
+  "timestamp": "2026-11-03T12:44:46.833Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/allocations/28",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2002,
+      "message": "无数据权限"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "id": 28,
+              "allocationNo": "AL202611030021",
+              "fromStationId": 1,
+              "toStationId": 2,
+              "plannedCount": 3,
+              "shippedCount": 3,
+              "receivedCount": 2,
+              "status": "COMPLETED",
+              "dispatchFinished": true,
+              "dispatchedAt": "2026-11-03 20:44:45",
+              "completedAt": "2026-11-03 20:44:46",
+              "remark": "接口测试调拨",
+              "createdAt": "2026-11-03 20:44:45"
+            },
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00289-D",
+                "status": "RECEIVED",
+                "shippedAt": "2026-11-03 20:44:45",
+                "receivedAt": "2026-11-03 20:44:46"
+              },
+              {
+                "bagCode": "SJB-L-2611-00290-R",
+                "status": "RECEIVED",
+                "shippedAt": "2026-11-03 20:44:45",
+                "receivedAt": "2026-11-03 20:44:46"
+              },
+              {
+                "bagCode": "SJB-L-2611-00291-4",
+                "status": "LOST",
+                "shippedAt": "2026-10-31 19:44:46"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2002,
+          "message": "无数据权限"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "源站站管：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "源站站管：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "无关站管：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "无关站管：业务码 code",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

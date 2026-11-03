@@ -1,0 +1,89 @@
+{
+  "id": "API-认证-05",
+  "title": "注册：密码不合规（仅字母）→ 3001（C-18）",
+  "endpoint": "POST /api/v1/auth/register",
+  "timestamp": "2026-11-03T12:39:39.008Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****7955",
+      "password": "***",
+      "nickname": "弱密码",
+      "captchaId": "bcb1f38c-85b3-4d51-a853-84bfd29f531d",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "密码须为 8~32 位，且至少包含字母和数字"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "bcb1f38c-85b3-4d51-a853-84bfd29f531d",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7955",
+          "password": "***",
+          "nickname": "弱密码",
+          "captchaId": "bcb1f38c-85b3-4d51-a853-84bfd29f531d",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "密码须为 8~32 位，且至少包含字母和数字"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "弱密码：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "弱密码：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

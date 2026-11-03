@@ -1,0 +1,46 @@
+{
+  "id": "ST-02-09",
+  "title": "站管 A 对站 B 的袋报修（袋为 PENDING_IN）→ 2002（数据权限先于状态机）",
+  "endpoint": "POST /bags/{bagCode}/repair",
+  "timestamp": "2026-11-03T12:50:46.506Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8082/api/v1/bags/SJB-M-2611-08365-L/repair",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "description": "sec-probe"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2002,
+      "message": "无数据权限"
+    }
+  },
+  "assertions": [
+    {
+      "name": "HTTP 403 / code 2002",
+      "expected": {
+        "status": 403,
+        "code": 2002
+      },
+      "actual": {
+        "status": 403,
+        "code": 2002
+      },
+      "pass": true
+    },
+    {
+      "name": "DENIED 审计 2002 POST /api/v1/bags/SJB-M-2611-08365-L/repair（本账号 9390，新增恰好 1 条，实际 1）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

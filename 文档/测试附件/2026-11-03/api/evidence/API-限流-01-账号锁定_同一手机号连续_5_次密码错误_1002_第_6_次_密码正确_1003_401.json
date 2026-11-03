@@ -1,0 +1,421 @@
+{
+  "id": "API-限流-01",
+  "title": "账号锁定：同一手机号连续 5 次密码错误 → 1002；第 6 次（密码正确）→ 1003（401）",
+  "endpoint": [
+    "POST /api/v1/auth/register",
+    "POST /api/v1/auth/login"
+  ],
+  "timestamp": "2026-11-03T12:44:49.328Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****7587",
+      "password": "***",
+      "captchaId": "14380252-d23e-4d3b-86d2-74e34a7c7038",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "code": 1003,
+      "message": "账号已锁定"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "6e642ef0-1242-4756-9ee2-bbfe71d42bdd",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "nickname": "锁定用户",
+          "captchaId": "6e642ef0-1242-4756-9ee2-bbfe71d42bdd",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "3ae3de2f-7063-48c8-9e8b-5c46c17cca70",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "captchaId": "3ae3de2f-7063-48c8-9e8b-5c46c17cca70",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1002,
+          "message": "手机号或密码错误"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "bd207313-3602-4314-abe0-42b4fe76e8d0",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "captchaId": "bd207313-3602-4314-abe0-42b4fe76e8d0",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1002,
+          "message": "手机号或密码错误"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "37890137-4f93-43c8-a349-a41775f07cd8",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "captchaId": "37890137-4f93-43c8-a349-a41775f07cd8",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1002,
+          "message": "手机号或密码错误"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "68ced6a2-7a29-49f0-85c1-b62c67fc4183",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "captchaId": "68ced6a2-7a29-49f0-85c1-b62c67fc4183",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1002,
+          "message": "手机号或密码错误"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "608a5707-3f73-4700-b042-c00827e7270f",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "captchaId": "608a5707-3f73-4700-b042-c00827e7270f",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1002,
+          "message": "手机号或密码错误"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "14380252-d23e-4d3b-86d2-74e34a7c7038",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7587",
+          "password": "***",
+          "captchaId": "14380252-d23e-4d3b-86d2-74e34a7c7038",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1003,
+          "message": "账号已锁定"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "注册：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "注册：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "第 1 次错误密码：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "第 1 次错误密码：业务码 code",
+      "expected": 1002,
+      "actual": 1002,
+      "pass": true
+    },
+    {
+      "name": "第 2 次错误密码：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "第 2 次错误密码：业务码 code",
+      "expected": 1002,
+      "actual": 1002,
+      "pass": true
+    },
+    {
+      "name": "第 3 次错误密码：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "第 3 次错误密码：业务码 code",
+      "expected": 1002,
+      "actual": 1002,
+      "pass": true
+    },
+    {
+      "name": "第 4 次错误密码：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "第 4 次错误密码：业务码 code",
+      "expected": 1002,
+      "actual": 1002,
+      "pass": true
+    },
+    {
+      "name": "第 5 次错误密码：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "第 5 次错误密码：业务码 code",
+      "expected": 1002,
+      "actual": 1002,
+      "pass": true
+    },
+    {
+      "name": "第 6 次（密码正确但已锁定）：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "第 6 次（密码正确但已锁定）：业务码 code",
+      "expected": 1003,
+      "actual": 1003,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

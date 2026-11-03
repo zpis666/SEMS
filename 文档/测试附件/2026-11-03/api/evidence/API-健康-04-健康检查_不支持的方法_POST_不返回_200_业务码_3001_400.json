@@ -1,0 +1,35 @@
+{
+  "id": "API-健康-04",
+  "title": "健康检查：不支持的方法（POST）→ 不返回 200，业务码 3001（400）",
+  "endpoint": "GET /api/health",
+  "timestamp": "2026-11-03T12:44:47.942Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/health",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "参数校验失败"
+    }
+  },
+  "assertions": [
+    {
+      "name": "POST /api/health：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "POST /api/health：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

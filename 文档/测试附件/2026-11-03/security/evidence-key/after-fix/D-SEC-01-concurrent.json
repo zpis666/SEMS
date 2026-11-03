@@ -1,0 +1,11 @@
+{
+  "test": "D-SEC-01 concurrent",
+  "command": "node tests/api/security/repro/d-sec-01-anon-audit-owner.mjs --mode=concurrent",
+  "observedAt": "2026-11-03 21:03:56 +08:00",
+  "target": "http://127.0.0.1:8082",
+  "redisDb": 1,
+  "anonymous1001AuditCount": 120,
+  "nonNullUserIdCount": 0,
+  "result": "未复现",
+  "exitCode": 0
+}

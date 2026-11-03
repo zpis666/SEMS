@@ -1,0 +1,36 @@
+{
+  "id": "API-袋-12",
+  "title": "单袋二维码：格式合法但不存在 → 3002（404）",
+  "endpoint": "GET /api/v1/bags/{bagCode}/qrcode",
+  "timestamp": "2026-11-03T12:41:41.015Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-99999-G/qrcode",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "code": 3002,
+      "message": "袋不存在"
+    }
+  },
+  "assertions": [
+    {
+      "name": "袋不存在：HTTP 状态",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "name": "袋不存在：业务码 code",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

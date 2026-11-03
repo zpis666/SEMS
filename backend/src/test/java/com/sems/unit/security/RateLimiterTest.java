@@ -4,8 +4,11 @@ import com.sems.common.BizException;
 import com.sems.common.ErrorCode;
 import com.sems.config.SemsProperties;
 import com.sems.security.RateLimiter;
+import io.lettuce.core.RedisCommandExecutionException;
+import io.lettuce.core.RedisException;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.redis.RedisConnectionFailureException;
+import org.springframework.data.redis.RedisSystemException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.RedisScript;
 
@@ -47,6 +50,26 @@ class RateLimiterTest {
                 .thenThrow(new RedisConnectionFailureException("down"));
 
         assertThatCode(() -> limiter(redis).check("login", "10.0.0.1")).doesNotThrowAnyException();
+    }
+
+    @Test
+    void rejectedCommandWhileDisconnectedFailsOpen() {
+        StringRedisTemplate redis = mock(StringRedisTemplate.class);
+        when(redis.execute(any(RedisScript.class), anyList(), any(), any()))
+                .thenThrow(new RedisSystemException("断线",
+                        new RedisException("Currently not connected. Commands are rejected.")));
+
+        assertThatCode(() -> limiter(redis).check("login", "10.0.0.1")).doesNotThrowAnyException();
+    }
+
+    @Test
+    void serverErrorReplyIsNotSwallowed() {
+        StringRedisTemplate redis = mock(StringRedisTemplate.class);
+        when(redis.execute(any(RedisScript.class), anyList(), any(), any()))
+                .thenThrow(new RedisSystemException("ERR", new RedisCommandExecutionException("ERR")));
+
+        assertThatThrownBy(() -> limiter(redis).check("login", "10.0.0.1"))
+                .isInstanceOf(RedisSystemException.class);
     }
 
     @Test

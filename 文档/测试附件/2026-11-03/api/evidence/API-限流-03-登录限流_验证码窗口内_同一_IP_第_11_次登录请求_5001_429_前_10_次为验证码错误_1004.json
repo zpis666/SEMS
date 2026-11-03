@@ -1,0 +1,357 @@
+{
+  "id": "API-限流-03",
+  "title": "登录限流：验证码窗口内，同一 IP 第 11 次登录请求 → 5001（429）；前 10 次为验证码错误 1004",
+  "endpoint": "POST /api/v1/auth/login",
+  "timestamp": "2026-11-03T12:46:59.595Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****4934",
+      "password": "***",
+      "captchaId": "none",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 429,
+    "body": {
+      "code": 5001,
+      "message": "请求过于频繁"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4934",
+          "password": "***",
+          "captchaId": "none",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "code": 5001,
+          "message": "请求过于频繁"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "第 1 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 2 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 3 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 4 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 5 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 6 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 7 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 8 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 9 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 10 次（窗口内允许，验证码错）",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    },
+    {
+      "name": "第 11 次：HTTP 状态",
+      "expected": 429,
+      "actual": 429,
+      "pass": true
+    },
+    {
+      "name": "第 11 次：业务码 code",
+      "expected": 5001,
+      "actual": 5001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

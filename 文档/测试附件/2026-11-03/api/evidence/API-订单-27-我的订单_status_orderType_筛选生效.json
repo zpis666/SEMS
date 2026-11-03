@@ -1,0 +1,161 @@
+{
+  "id": "API-订单-27",
+  "title": "我的订单：status / orderType 筛选生效",
+  "endpoint": "GET /api/v1/orders/mine",
+  "timestamp": "2026-11-03T12:41:44.937Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/mine?orderType=SEND&pageNum=1&pageSize=50",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "orderNo": "OD202611032041438345",
+            "orderType": "SEND",
+            "status": "IN_USE",
+            "bagCode": "SJB-L-2611-00269-T",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "expressCompany": "SF",
+            "trackingNo": "SF***75",
+            "recipientName": "张三",
+            "recipientPhoneMask": "138****1234",
+            "borrowedAt": "2026-11-03 20:41:43",
+            "startedAt": "2026-11-03 20:41:44"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 50,
+        "holdingCount": 3
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?status=CANCELLED&pageNum=1&pageSize=50",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041434094",
+                "orderType": "PICKUP",
+                "status": "CANCELLED",
+                "bagCode": "SJB-L-2611-00270-7",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "borrowedAt": "2026-11-03 20:41:43",
+                "cancelledAt": "2026-11-03 20:41:44"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 50,
+            "holdingCount": 3
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?orderType=SEND&pageNum=1&pageSize=50",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041438345",
+                "orderType": "SEND",
+                "status": "IN_USE",
+                "bagCode": "SJB-L-2611-00269-T",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "expressCompany": "SF",
+                "trackingNo": "SF***75",
+                "recipientName": "张三",
+                "recipientPhoneMask": "138****1234",
+                "borrowedAt": "2026-11-03 20:41:43",
+                "startedAt": "2026-11-03 20:41:44"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 50,
+            "holdingCount": 3
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "按状态：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按状态：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "CANCELLED 结果仅撤回单",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "按类型：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按类型：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "SEND 结果全部为 SEND",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

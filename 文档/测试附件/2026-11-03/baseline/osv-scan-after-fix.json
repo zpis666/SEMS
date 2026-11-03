@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-11-03T11:40:18.225Z",
+  "source": "https://api.osv.dev/v1/querybatch (+ /v1/vulns/{id})",
+  "ecosystem": "Maven",
+  "depsFile": "post-deps-runtime.txt",
+  "dependencyCount": 102,
+  "vulnerableDependencyCount": 3,
+  "uniqueVulnerabilityIds": 4,
+  "bySeverity": {
+    "CRITICAL": 2,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 0,
+    "UNKNOWN": 0
+  },
+  "maxCvssV3": 9.8,
+  "gate": {
+    "cvss": 9,
+    "hits": [
+      "org.springframework:spring-webmvc:6.2.19 GHSA-j9f9-w8pj-32f8",
+      "org.springframework:spring-webmvc:6.2.19 GHSA-pc63-qcmh-9cmg"
+    ]
+  },
+  "dependencies": [
+    {
+      "coord": "org.apache.logging.log4j:log4j-api:2.24.3",
+      "scope": "compile",
+      "vulns": [
+        {
+          "id": "GHSA-qv9r-c865-cp47",
+          "aliases": [
+            "CVE-2026-49844"
+          ],
+          "severity": "MEDIUM",
+          "cvssV3Score": null,
+          "cvssV3Vector": null,
+          "cvssV4Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+          "severitySource": "database_specific.severity",
+          "summary": "Apache Log4j API: Improper encoding of non-finite floating-point values during MapMessage JSON serialization",
+          "fixedIn": [
+            "2.25.5",
+            "2.26.1"
+          ],
+          "affectedRanges": [
+            "introduced 2.13.1 | fixed 2.25.5",
+            "introduced 2.26.0 | fixed 2.26.1"
+          ],
+          "published": "2026-07-11T00:31:48Z",
+          "modified": "2026-09-10T03:50:52.972700022Z"
+        }
+      ]
+    },
+    {
+      "coord": "org.springframework:spring-webmvc:6.2.19",
+      "scope": "compile",
+      "vulns": [
+        {
+          "id": "GHSA-j9f9-w8pj-32f8",
+          "aliases": [
+            "CVE-2026-47890"
+          ],
+          "severity": "CRITICAL",
+          "cvssV3Score": 9.8,
+          "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "cvssV4Vector": null,
+          "severitySource": "CVSS_V3 vector (computed)",
+          "summary": "Spring Framework Server Sent Event stream corruption while rendering fragments",
+          "fixedIn": [
+            "7.0.9"
+          ],
+          "affectedRanges": [
+            "introduced 6.2.0 | last_affected 6.2.19",
+            "introduced 7.0.0 | fixed 7.0.9"
+          ],
+          "published": "2026-08-27T06:31:34Z",
+          "modified": "2026-10-07T13:30:04.802772884Z"
+        },
+        {
+          "id": "GHSA-pc63-qcmh-9cmg",
+          "aliases": [
+            "CVE-2026-47884"
+          ],
+          "severity": "CRITICAL",
+          "cvssV3Score": 9.8,
+          "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "cvssV4Vector": null,
+          "severitySource": "CVSS_V3 vector (computed)",
+          "summary": "Spring Framework Improper Path Limitation in XsltView",
+          "fixedIn": [
+            "7.0.9"
+          ],
+          "affectedRanges": [
+            "introduced 0 | last_affected 5.2.25.RELEASE",
+            "introduced 5.3.0 | last_affected 5.3.49",
+            "introduced 6.0.0 | last_affected 6.0.30",
+            "introduced 6.1.0 | last_affected 6.1.28",
+            "introduced 6.2.0 | last_affected 6.2.19",
+            "introduced 7.0.0 | fixed 7.0.9"
+          ],
+          "published": "2026-08-27T06:31:34Z",
+          "modified": "2026-10-05T23:30:04.884745277Z"
+        }
+      ]
+    },
+    {
+      "coord": "org.apache.commons:commons-lang3:3.17.0",
+      "scope": "compile",
+      "vulns": [
+        {
+          "id": "GHSA-j288-q9x7-2f5v",
+          "aliases": [
+            "CVE-2025-48924"
+          ],
+          "severity": "MEDIUM",
+          "cvssV3Score": 6.5,
+          "cvssV3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+          "cvssV4Vector": null,
+          "severitySource": "CVSS_V3 vector (computed)",
+          "summary": "Apache Commons Lang is vulnerable to Uncontrolled Recursion when processing long inputs",
+          "fixedIn": [
+            "3.18.0"
+          ],
+          "affectedRanges": [
+            "introduced 3.0 | fixed 3.18.0"
+          ],
+          "published": "2025-07-11T15:31:37Z",
+          "modified": "2026-09-10T03:50:26.176912270Z"
+        }
+      ]
+    }
+  ]
+}

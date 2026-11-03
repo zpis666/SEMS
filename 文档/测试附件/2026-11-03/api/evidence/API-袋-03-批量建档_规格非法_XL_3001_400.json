@@ -1,0 +1,42 @@
+{
+  "id": "API-袋-03",
+  "title": "批量建档：规格非法（XL）→ 3001（400）",
+  "endpoint": "POST /api/v1/bags/batch",
+  "timestamp": "2026-11-03T12:41:38.006Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "stationId": 1,
+      "spec": "XL",
+      "count": 1
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "规格只能是 S、M、L"
+    }
+  },
+  "assertions": [
+    {
+      "name": "规格非法：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "规格非法：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

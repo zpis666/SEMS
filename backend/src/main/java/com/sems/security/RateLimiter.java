@@ -3,12 +3,11 @@ package com.sems.security;
 import com.sems.common.BizException;
 import com.sems.common.ErrorCode;
 import com.sems.common.IpUtils;
+import com.sems.common.RedisFailures;
 import com.sems.config.SemsProperties;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.dao.QueryTimeoutException;
-import org.springframework.data.redis.RedisConnectionFailureException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
@@ -46,7 +45,10 @@ public class RateLimiter {
         try {
             allowed = redis.execute(script, List.of(KEY_PREFIX + scope + ":" + key),
                     String.valueOf(limit), String.valueOf(WINDOW_SECONDS));
-        } catch (RedisConnectionFailureException | QueryTimeoutException e) {
+        } catch (RuntimeException e) {
+            if (!RedisFailures.isUnavailable(e)) {
+                throw e;
+            }
             log.warn("限流时 Redis 不可用，放行：scope={}", scope);
             return;
         }

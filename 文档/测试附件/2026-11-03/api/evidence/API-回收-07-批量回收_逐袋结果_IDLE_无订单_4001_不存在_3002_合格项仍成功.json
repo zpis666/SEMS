@@ -1,0 +1,279 @@
+{
+  "id": "API-回收-07",
+  "title": "批量回收（逐袋结果）：IDLE 无订单 → 4001；不存在 → 3002；合格项仍成功",
+  "endpoint": "POST /api/v1/recycles",
+  "timestamp": "2026-11-03T12:42:40.392Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00284-R",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00284-R",
+        "spec": "L",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8674,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030235",
+        "createdAt": "2026-11-03 20:42:38",
+        "updatedAt": "2026-11-03 20:42:39"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00285-4",
+          "orderType": "PICKUP",
+          "clientRequestId": "8a046d77-2738-432c-9fc2-41c75c4e3aa9"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032042406283",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00285-4",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042406283/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "EF56",
+          "parcelCount": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/recycles",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00284-R",
+            "SJB-S-2611-99997-U",
+            "SJB-L-2611-00285-4"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 3,
+            "success": 1,
+            "failed": 2,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00284-R",
+                "success": false,
+                "code": 4001,
+                "message": "袋当前状态不允许该操作"
+              },
+              {
+                "bagCode": "SJB-S-2611-99997-U",
+                "success": false,
+                "code": 3002,
+                "message": "资源不存在"
+              },
+              {
+                "bagCode": "SJB-L-2611-00285-4",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00285-4",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00285-4",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8675,
+            "useCount": 1,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00284-R",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00284-R",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8674,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:39"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "批量回收（HTTP 层成功，逐袋结果）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "批量回收（HTTP 层成功，逐袋结果）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "total=3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "success=1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "failed=2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "IDLE 无订单 → 4001",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    },
+    {
+      "name": "不存在的袋 → 3002",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    },
+    {
+      "name": "合格项 success=true",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "合格项袋 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    },
+    {
+      "name": "IDLE 袋未被改动",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

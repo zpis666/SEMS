@@ -123,9 +123,13 @@ public class AllocationService {
         return new AllocationDetailVO(AllocationVO.of(order), items);
     }
 
-    /** 逐袋出库（T14）；finish=true 时最后点"出库完成"。bagCodes 为空只允许 finish=true。 */
+    /**
+     * 逐袋出库（T14）；finish=true 时最后点"出库完成"。bagCodes 为空只允许 finish=true。
+     * 出库站归属整单先校验（2002，不逐袋，D-SEC-02）。
+     */
     public BatchResult dispatch(Long id, DispatchReq req) {
-        requireOrder(id);
+        AllocationOrder order = requireOrder(id);
+        scope.requireOwnStation(order.getFromStationId());
         List<String> codes = req.bagCodes() == null ? List.of() : req.bagCodes();
         if (codes.isEmpty() && !req.finish()) {
             throw new BizException(ErrorCode.PARAM_INVALID, "袋码清单不能为空");
@@ -156,9 +160,10 @@ public class AllocationService {
         });
     }
 
-    /** 逐袋核收（T15）。 */
+    /** 逐袋核收（T15）。核收站归属整单先校验（2002，不逐袋，D-SEC-02）。 */
     public BatchResult receive(Long id, List<String> bagCodes) {
-        requireOrder(id);
+        AllocationOrder order = requireOrder(id);
+        scope.requireOwnStation(order.getToStationId());
         batchExecutor.validateCodes(bagCodes);
         Operator op = Operator.of(CurrentUser.require());
         AllocationPayload payload = new AllocationPayload(id);

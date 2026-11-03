@@ -1,0 +1,183 @@
+{
+  "command": ".\\mvnw.cmd -B \"-Dsems.build.dir=target-fix\" clean verify",
+  "working_directory": "backend",
+  "finished_at": "2026-11-03T20:08:47+08:00",
+  "exit_code": 0,
+  "build": "SUCCESS",
+  "coverage_gate": "passed",
+  "original_log": "tests/.local/fix-verify3.log",
+  "jar": "backend/target-run/sems-backend-1.0.0.jar",
+  "jar_sha256": "870EAFC37D9F2B247826D39FBEAEECD8AC858C226992A484D47D252A2C4A2755",
+  "suites": {
+    "surefire": {
+      "tests": 499,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "failsafe": {
+      "tests": 125,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "coverage": {
+    "LINE": {
+      "covered": 2857,
+      "missed": 161
+    },
+    "INSTRUCTION": {
+      "covered": 14914,
+      "missed": 810
+    },
+    "COMPLEXITY": {
+      "covered": 1037,
+      "missed": 202
+    },
+    "BRANCH": {
+      "covered": 804,
+      "missed": 194
+    },
+    "CLASS": {
+      "covered": 181,
+      "missed": 1
+    },
+    "METHOD": {
+      "covered": 717,
+      "missed": 21
+    }
+  },
+  "packages": {
+    "com/sems/module/order*": {
+      "METHOD": {
+        "covered": 93,
+        "missed": 1
+      },
+      "BRANCH": {
+        "covered": 79,
+        "missed": 37
+      },
+      "LINE": {
+        "covered": 355,
+        "missed": 22
+      },
+      "CLASS": {
+        "covered": 23,
+        "missed": 0
+      },
+      "INSTRUCTION": {
+        "covered": 1922,
+        "missed": 126
+      },
+      "COMPLEXITY": {
+        "covered": 117,
+        "missed": 35
+      }
+    },
+    "com/sems/module/recycle*": {
+      "METHOD": {
+        "covered": 26,
+        "missed": 4
+      },
+      "BRANCH": {
+        "covered": 30,
+        "missed": 8
+      },
+      "LINE": {
+        "covered": 95,
+        "missed": 9
+      },
+      "CLASS": {
+        "covered": 5,
+        "missed": 1
+      },
+      "INSTRUCTION": {
+        "covered": 477,
+        "missed": 62
+      },
+      "COMPLEXITY": {
+        "covered": 37,
+        "missed": 12
+      }
+    },
+    "com/sems/stock": {
+      "METHOD": {
+        "covered": 23,
+        "missed": 1
+      },
+      "BRANCH": {
+        "covered": 33,
+        "missed": 3
+      },
+      "LINE": {
+        "covered": 108,
+        "missed": 13
+      },
+      "CLASS": {
+        "covered": 3,
+        "missed": 0
+      },
+      "INSTRUCTION": {
+        "covered": 506,
+        "missed": 39
+      },
+      "COMPLEXITY": {
+        "covered": 39,
+        "missed": 3
+      }
+    },
+    "com/sems/statemachine": {
+      "METHOD": {
+        "covered": 78,
+        "missed": 0
+      },
+      "BRANCH": {
+        "covered": 64,
+        "missed": 0
+      },
+      "LINE": {
+        "covered": 248,
+        "missed": 3
+      },
+      "CLASS": {
+        "covered": 14,
+        "missed": 0
+      },
+      "INSTRUCTION": {
+        "covered": 1222,
+        "missed": 8
+      },
+      "COMPLEXITY": {
+        "covered": 110,
+        "missed": 0
+      }
+    },
+    "com/sems/security": {
+      "METHOD": {
+        "covered": 48,
+        "missed": 0
+      },
+      "BRANCH": {
+        "covered": 78,
+        "missed": 5
+      },
+      "LINE": {
+        "covered": 206,
+        "missed": 4
+      },
+      "CLASS": {
+        "covered": 16,
+        "missed": 0
+      },
+      "INSTRUCTION": {
+        "covered": 959,
+        "missed": 17
+      },
+      "COMPLEXITY": {
+        "covered": 86,
+        "missed": 5
+      }
+    }
+  }
+}

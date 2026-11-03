@@ -1,0 +1,657 @@
+{
+  "id": "API-用户-11",
+  "title": "用户列表筛选 status=DISABLED：新注册后禁用，结果含该号且手机号掩码",
+  "endpoint": [
+    "GET /api/v1/users",
+    "PUT /api/v1/users/{id}/status",
+    "POST /api/v1/auth/register"
+  ],
+  "timestamp": "2026-11-03T12:40:38.737Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users?status=DISABLED&pageNum=1&pageSize=100",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 115,
+            "phone": "135****5292",
+            "nickname": "sec-disX",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:46:19",
+            "createdAt": "2026-11-03 16:46:19"
+          },
+          {
+            "id": 127,
+            "phone": "136****1683",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:51",
+            "createdAt": "2026-11-03 16:47:51"
+          },
+          {
+            "id": 327,
+            "phone": "135****3576",
+            "nickname": "sec-wsY",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:55:09",
+            "createdAt": "2026-11-03 16:55:08"
+          },
+          {
+            "id": 343,
+            "phone": "135****9284",
+            "nickname": "sec-disX",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:02:21",
+            "createdAt": "2026-11-03 17:02:20"
+          },
+          {
+            "id": 359,
+            "phone": "136****7282",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:06:06",
+            "createdAt": "2026-11-03 17:06:06"
+          },
+          {
+            "id": 379,
+            "phone": "135****8224",
+            "nickname": "sec-wsY",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:11:12",
+            "createdAt": "2026-11-03 17:11:12"
+          },
+          {
+            "id": 385,
+            "phone": "136****4610",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:17:09",
+            "createdAt": "2026-11-03 17:17:09"
+          },
+          {
+            "id": 417,
+            "phone": "135****3769",
+            "nickname": "sec-disX",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:23:37",
+            "createdAt": "2026-11-03 17:22:49"
+          },
+          {
+            "id": 430,
+            "phone": "136****8897",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:29:07",
+            "createdAt": "2026-11-03 17:29:07"
+          },
+          {
+            "id": 432,
+            "phone": "135****3787",
+            "nickname": "sec-wsY",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:32:24",
+            "createdAt": "2026-11-03 17:32:24"
+          },
+          {
+            "id": 437,
+            "phone": "136****4317",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:34:04",
+            "createdAt": "2026-11-03 17:34:04"
+          },
+          {
+            "id": 454,
+            "phone": "135****0471",
+            "nickname": "sec-disX",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:35:25",
+            "createdAt": "2026-11-03 17:35:25"
+          },
+          {
+            "id": 468,
+            "phone": "135****4011",
+            "nickname": "sec-wsY",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:44:13",
+            "createdAt": "2026-11-03 17:44:12"
+          },
+          {
+            "id": 479,
+            "phone": "135****7138",
+            "nickname": "sec-disX",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:46:05",
+            "createdAt": "2026-11-03 17:46:04"
+          },
+          {
+            "id": 485,
+            "phone": "136****5135",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:46:50",
+            "createdAt": "2026-11-03 17:46:50"
+          },
+          {
+            "id": 506,
+            "phone": "135****4355",
+            "nickname": "sec-wsY",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:54:52",
+            "createdAt": "2026-11-03 17:54:52"
+          },
+          {
+            "id": 511,
+            "phone": "136****4958",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 17:57:26",
+            "createdAt": "2026-11-03 17:57:26"
+          },
+          {
+            "id": 533,
+            "phone": "136****0831",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 18:10:25",
+            "createdAt": "2026-11-03 18:10:25"
+          },
+          {
+            "id": 553,
+            "phone": "136****0565",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 18:20:30",
+            "createdAt": "2026-11-03 18:20:29"
+          },
+          {
+            "id": 8033,
+            "phone": "136****0542",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 19:41:34",
+            "createdAt": "2026-11-03 19:41:34"
+          },
+          {
+            "id": 9373,
+            "phone": "136****1060",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:40:37",
+            "createdAt": "2026-11-03 20:40:37"
+          },
+          {
+            "id": 9375,
+            "phone": "136****7921",
+            "nickname": "待禁用",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "createdAt": "2026-11-03 20:40:38"
+          }
+        ],
+        "total": 22,
+        "pageNum": 1,
+        "pageSize": 100
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "a2fd4316-4693-4ad0-a2ed-84f58bae4666",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7921",
+          "password": "***",
+          "nickname": "待禁用",
+          "captchaId": "a2fd4316-4693-4ad0-a2ed-84f58bae4666",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/users?phone=136****7921&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 9375,
+                "phone": "136****7921",
+                "nickname": "待禁用",
+                "role": "USER",
+                "status": "ENABLED",
+                "mustChangePassword": false,
+                "createdAt": "2026-11-03 20:40:38"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/api/v1/users/9375/status",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "DISABLED"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/users?status=DISABLED&pageNum=1&pageSize=100",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 115,
+                "phone": "135****5292",
+                "nickname": "sec-disX",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 16:46:19",
+                "createdAt": "2026-11-03 16:46:19"
+              },
+              {
+                "id": 127,
+                "phone": "136****1683",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 16:47:51",
+                "createdAt": "2026-11-03 16:47:51"
+              },
+              {
+                "id": 327,
+                "phone": "135****3576",
+                "nickname": "sec-wsY",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 16:55:09",
+                "createdAt": "2026-11-03 16:55:08"
+              },
+              {
+                "id": 343,
+                "phone": "135****9284",
+                "nickname": "sec-disX",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:02:21",
+                "createdAt": "2026-11-03 17:02:20"
+              },
+              {
+                "id": 359,
+                "phone": "136****7282",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:06:06",
+                "createdAt": "2026-11-03 17:06:06"
+              },
+              {
+                "id": 379,
+                "phone": "135****8224",
+                "nickname": "sec-wsY",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:11:12",
+                "createdAt": "2026-11-03 17:11:12"
+              },
+              {
+                "id": 385,
+                "phone": "136****4610",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:17:09",
+                "createdAt": "2026-11-03 17:17:09"
+              },
+              {
+                "id": 417,
+                "phone": "135****3769",
+                "nickname": "sec-disX",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:23:37",
+                "createdAt": "2026-11-03 17:22:49"
+              },
+              {
+                "id": 430,
+                "phone": "136****8897",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:29:07",
+                "createdAt": "2026-11-03 17:29:07"
+              },
+              {
+                "id": 432,
+                "phone": "135****3787",
+                "nickname": "sec-wsY",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:32:24",
+                "createdAt": "2026-11-03 17:32:24"
+              },
+              {
+                "id": 437,
+                "phone": "136****4317",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:34:04",
+                "createdAt": "2026-11-03 17:34:04"
+              },
+              {
+                "id": 454,
+                "phone": "135****0471",
+                "nickname": "sec-disX",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:35:25",
+                "createdAt": "2026-11-03 17:35:25"
+              },
+              {
+                "id": 468,
+                "phone": "135****4011",
+                "nickname": "sec-wsY",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:44:13",
+                "createdAt": "2026-11-03 17:44:12"
+              },
+              {
+                "id": 479,
+                "phone": "135****7138",
+                "nickname": "sec-disX",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:46:05",
+                "createdAt": "2026-11-03 17:46:04"
+              },
+              {
+                "id": 485,
+                "phone": "136****5135",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:46:50",
+                "createdAt": "2026-11-03 17:46:50"
+              },
+              {
+                "id": 506,
+                "phone": "135****4355",
+                "nickname": "sec-wsY",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:54:52",
+                "createdAt": "2026-11-03 17:54:52"
+              },
+              {
+                "id": 511,
+                "phone": "136****4958",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 17:57:26",
+                "createdAt": "2026-11-03 17:57:26"
+              },
+              {
+                "id": 533,
+                "phone": "136****0831",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 18:10:25",
+                "createdAt": "2026-11-03 18:10:25"
+              },
+              {
+                "id": 553,
+                "phone": "136****0565",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 18:20:30",
+                "createdAt": "2026-11-03 18:20:29"
+              },
+              {
+                "id": 8033,
+                "phone": "136****0542",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 19:41:34",
+                "createdAt": "2026-11-03 19:41:34"
+              },
+              {
+                "id": 9373,
+                "phone": "136****1060",
+                "nickname": "禁用用户",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 20:40:37",
+                "createdAt": "2026-11-03 20:40:37"
+              },
+              {
+                "id": 9375,
+                "phone": "136****7921",
+                "nickname": "待禁用",
+                "role": "USER",
+                "status": "DISABLED",
+                "mustChangePassword": false,
+                "createdAt": "2026-11-03 20:40:38"
+              }
+            ],
+            "total": 22,
+            "pageNum": 1,
+            "pageSize": 100
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "注册待禁用用户：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "注册待禁用用户：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "按手机号筛选 total=1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "列表手机号已掩码",
+      "expected": "136****7921",
+      "actual": "136****7921",
+      "pass": true
+    },
+    {
+      "name": "禁用：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "禁用：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "按状态筛选：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按状态筛选：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "全部为 DISABLED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "包含待禁用用户",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

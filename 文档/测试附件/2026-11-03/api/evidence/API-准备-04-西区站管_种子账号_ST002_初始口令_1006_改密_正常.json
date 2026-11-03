@@ -1,0 +1,315 @@
+{
+  "id": "API-准备-04",
+  "title": "西区站管（种子账号，ST002）初始口令 → 1006 → 改密 → 正常",
+  "endpoint": [
+    "POST /api/v1/auth/login",
+    "PUT /api/v1/users/me/password",
+    "GET /api/v1/bags",
+    "POST /api/v1/users/{id}/password-reset"
+  ],
+  "timestamp": "2026-11-03T12:39:36.797Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "138****0002",
+      "password": "***",
+      "captchaId": "7586dd0a-541f-4418-a38a-7da1b0e5d34f",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "token": "***",
+        "expiresIn": 7200,
+        "user": {
+          "id": 3,
+          "phone": "138****0002",
+          "nickname": "西区站管理员",
+          "role": "STATION_ADMIN",
+          "stationId": 2,
+          "mustChangePassword": false
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/users?phone=138****0002&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 3,
+                "phone": "138****0002",
+                "nickname": "西区站管理员",
+                "role": "STATION_ADMIN",
+                "stationId": 2,
+                "status": "ENABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 19:40:33",
+                "createdAt": "2026-11-03 16:10:21"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/users/3/password-reset",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "id": 3,
+            "phone": "138****0002",
+            "initialPassword": "***"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "f77d0f87-248d-481c-a38d-4305d7c46b36",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "138****0002",
+          "password": "***",
+          "captchaId": "f77d0f87-248d-481c-a38d-4305d7c46b36",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 3,
+              "phone": "138****0002",
+              "nickname": "西区站管理员",
+              "role": "STATION_ADMIN",
+              "stationId": 2,
+              "mustChangePassword": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags?pageNum=1&pageSize=1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 1006,
+          "message": "须先修改初始密码"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/api/v1/users/me/password",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "oldPassword": "***",
+          "newPassword": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "7586dd0a-541f-4418-a38a-7da1b0e5d34f",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "138****0002",
+          "password": "***",
+          "captchaId": "7586dd0a-541f-4418-a38a-7da1b0e5d34f",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 3,
+              "phone": "138****0002",
+              "nickname": "西区站管理员",
+              "role": "STATION_ADMIN",
+              "stationId": 2,
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "再次运行：平台可查到该账号",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "再次运行：平台重置初始口令：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "再次运行：平台重置初始口令：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "api-westAdmin：须先改密时业务接口返回 1006",
+      "expected": [
+        403,
+        1006
+      ],
+      "actual": [
+        403,
+        1006
+      ],
+      "pass": true
+    },
+    {
+      "name": "api-westAdmin：改密成功",
+      "expected": [
+        200,
+        0
+      ],
+      "actual": [
+        200,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "api-westAdmin：改密后 mustChangePassword=false",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "角色为站管",
+      "expected": "STATION_ADMIN",
+      "actual": "STATION_ADMIN",
+      "pass": true
+    },
+    {
+      "name": "绑定 ST002",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

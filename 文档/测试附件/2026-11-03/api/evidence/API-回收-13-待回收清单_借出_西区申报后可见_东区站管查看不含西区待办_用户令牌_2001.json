@@ -1,0 +1,359 @@
+{
+  "id": "API-回收-13",
+  "title": "待回收清单：借出→西区申报后可见；东区站管查看不含西区待办；用户令牌 → 2001",
+  "endpoint": [
+    "GET /api/v1/recycles/pending",
+    "POST /api/v1/orders/{orderNo}/return"
+  ],
+  "timestamp": "2026-11-03T12:42:41.006Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/recycles/pending",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00287-Q",
+          "orderType": "PICKUP",
+          "clientRequestId": "e2b9c49d-3afb-4e7f-b5fb-af09e4e3c2f4"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032042406995",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00287-Q",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042406995/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "IJ90",
+          "parcelCount": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042406995/return",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "returnStationId": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/recycles/pending",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "orderNo": "OD202611031657022043",
+              "bagCode": "SJB-L-2611-00009-J",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 16:57:03",
+              "userPhoneMask": "136****9062"
+            },
+            {
+              "orderNo": "OD202611031700000175",
+              "bagCode": "SJB-L-2611-00028-T",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:00:00",
+              "userPhoneMask": "136****1439"
+            },
+            {
+              "orderNo": "OD202611031707113589",
+              "bagCode": "SJB-L-2611-00034-T",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:07:12",
+              "userPhoneMask": "136****0590"
+            },
+            {
+              "orderNo": "OD202611031708105206",
+              "bagCode": "SJB-L-2611-00053-3",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:08:10",
+              "userPhoneMask": "136****3569"
+            },
+            {
+              "orderNo": "OD202611031718151163",
+              "bagCode": "SJB-L-2611-00063-C",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:18:16",
+              "userPhoneMask": "136****6396"
+            },
+            {
+              "orderNo": "OD202611031719137680",
+              "bagCode": "SJB-L-2611-00082-L",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:19:13",
+              "userPhoneMask": "136****8773"
+            },
+            {
+              "orderNo": "OD202611031735100455",
+              "bagCode": "SJB-L-2611-00092-W",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:35:11",
+              "userPhoneMask": "136****1240"
+            },
+            {
+              "orderNo": "OD202611031736081376",
+              "bagCode": "SJB-L-2611-00111-H",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:36:08",
+              "userPhoneMask": "136****7695"
+            },
+            {
+              "orderNo": "OD202611031747564750",
+              "bagCode": "SJB-L-2611-00121-T",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:47:56",
+              "userPhoneMask": "136****1306"
+            },
+            {
+              "orderNo": "OD202611031748547467",
+              "bagCode": "SJB-L-2611-00140-3",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:48:54",
+              "userPhoneMask": "136****1167"
+            },
+            {
+              "orderNo": "OD202611031758316327",
+              "bagCode": "SJB-L-2611-00150-C",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:58:32",
+              "userPhoneMask": "136****3504"
+            },
+            {
+              "orderNo": "OD202611031759297347",
+              "bagCode": "SJB-L-2611-00169-J",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 17:59:29",
+              "userPhoneMask": "136****7541"
+            },
+            {
+              "orderNo": "OD202611031811313284",
+              "bagCode": "SJB-L-2611-00179-U",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 18:11:31",
+              "userPhoneMask": "136****2762"
+            },
+            {
+              "orderNo": "OD202611031812299409",
+              "bagCode": "SJB-L-2611-00198-4",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 18:12:29",
+              "userPhoneMask": "136****2940"
+            },
+            {
+              "orderNo": "OD202611031821359922",
+              "bagCode": "SJB-L-2611-00208-Q",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 18:21:36",
+              "userPhoneMask": "136****6270"
+            },
+            {
+              "orderNo": "OD202611031822340093",
+              "bagCode": "SJB-L-2611-00227-1",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 18:22:34",
+              "userPhoneMask": "136****0637"
+            },
+            {
+              "orderNo": "OD202611031942417208",
+              "bagCode": "SJB-L-2611-00238-L",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 19:42:42",
+              "userPhoneMask": "136****6018"
+            },
+            {
+              "orderNo": "OD202611031943370947",
+              "bagCode": "SJB-L-2611-00257-V",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 19:43:37",
+              "userPhoneMask": "136****2408"
+            },
+            {
+              "orderNo": "OD202611032041433634",
+              "bagCode": "SJB-L-2611-00268-G",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 20:41:44",
+              "userPhoneMask": "136****2752"
+            },
+            {
+              "orderNo": "OD202611032042406995",
+              "bagCode": "SJB-L-2611-00287-Q",
+              "orderType": "PICKUP",
+              "returnDeclaredAt": "2026-11-03 20:42:40",
+              "userPhoneMask": "136****6028"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/recycles/pending",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/recycles/pending",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "申报归还（西区）：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "申报归还（西区）：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "西区清单含本订单",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "东区清单：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "东区清单：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "东区清单不含西区待办",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "用户查清单：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "用户查清单：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

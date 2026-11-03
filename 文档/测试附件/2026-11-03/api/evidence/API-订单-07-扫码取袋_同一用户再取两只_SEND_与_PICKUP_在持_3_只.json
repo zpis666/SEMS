@@ -1,0 +1,215 @@
+{
+  "id": "API-订单-07",
+  "title": "扫码取袋：同一用户再取两只（SEND 与 PICKUP）→ 在持 3 只",
+  "endpoint": "POST /api/v1/orders",
+  "timestamp": "2026-11-03T12:41:43.950Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "orderNo": "OD202611032041434094",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00270-7",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          },
+          {
+            "orderNo": "OD202611032041438345",
+            "orderType": "SEND",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00269-T",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          },
+          {
+            "orderNo": "OD202611032041433634",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00268-G",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          }
+        ],
+        "total": 3,
+        "pageNum": 1,
+        "pageSize": 10,
+        "holdingCount": 3
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00269-T",
+          "orderType": "SEND",
+          "clientRequestId": "fbe7ed63-3cd2-4681-b674-6a849698bd1a"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032041438345",
+            "orderType": "SEND",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00269-T",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00270-7",
+          "orderType": "PICKUP",
+          "clientRequestId": "e6d1356f-18b6-4ba7-ad4e-d680b820fe99"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032041434094",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00270-7",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041434094",
+                "orderType": "PICKUP",
+                "status": "PENDING_USE",
+                "bagCode": "SJB-L-2611-00270-7",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "borrowedAt": "2026-11-03 20:41:43"
+              },
+              {
+                "orderNo": "OD202611032041438345",
+                "orderType": "SEND",
+                "status": "PENDING_USE",
+                "bagCode": "SJB-L-2611-00269-T",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "borrowedAt": "2026-11-03 20:41:43"
+              },
+              {
+                "orderNo": "OD202611032041433634",
+                "orderType": "PICKUP",
+                "status": "PENDING_USE",
+                "bagCode": "SJB-L-2611-00268-G",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "borrowedAt": "2026-11-03 20:41:43"
+              }
+            ],
+            "total": 3,
+            "pageNum": 1,
+            "pageSize": 10,
+            "holdingCount": 3
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋 SEND：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋 SEND：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "取袋 PICKUP：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋 PICKUP：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "在持袋数 = 3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

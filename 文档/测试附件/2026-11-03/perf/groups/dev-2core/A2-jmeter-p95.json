@@ -1,0 +1,57 @@
+{
+  "file": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\perf\\results\\20261103-190114-group-2core\\A2-spike\\jmeter\\spike.jtl",
+  "warmupS": 0,
+  "totalSamples": 500,
+  "measuredSamples": 500,
+  "windowStart": "2026-11-03T11:04:09.249Z",
+  "windowEnd": "2026-11-03T11:04:12.198Z",
+  "windowS": 2.95,
+  "overall": {
+    "samples": 500,
+    "errors": 400,
+    "errorRate": 0.8,
+    "min": 801,
+    "p50": 2264,
+    "p90": 2841,
+    "p95": 2884,
+    "p99": 2919,
+    "max": 2946,
+    "mean": 2199.1,
+    "throughputPerS": 169.55,
+    "responseCodes": {
+      "200": 100,
+      "409": 400
+    },
+    "bizCodes": {
+      "0": 100,
+      "4001": 312,
+      "4002": 49,
+      "4003": 39
+    }
+  },
+  "labels": {
+    "POST /orders (spike)": {
+      "samples": 500,
+      "errors": 400,
+      "errorRate": 0.8,
+      "min": 801,
+      "p50": 2264,
+      "p90": 2841,
+      "p95": 2884,
+      "p99": 2919,
+      "max": 2946,
+      "mean": 2199.1,
+      "throughputPerS": 169.55,
+      "responseCodes": {
+        "200": 100,
+        "409": 400
+      },
+      "bizCodes": {
+        "0": 100,
+        "4001": 312,
+        "4002": 49,
+        "4003": 39
+      }
+    }
+  }
+}

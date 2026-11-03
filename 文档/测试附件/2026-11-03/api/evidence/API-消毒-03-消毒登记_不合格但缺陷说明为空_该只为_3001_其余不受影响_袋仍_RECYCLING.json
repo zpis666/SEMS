@@ -1,0 +1,124 @@
+{
+  "id": "API-消毒-03",
+  "title": "消毒登记：不合格但缺陷说明为空 → 该只为 3001，其余不受影响（袋仍 RECYCLING）",
+  "endpoint": "POST /api/v1/disinfections",
+  "timestamp": "2026-11-03T12:42:41.642Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08358-A",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-M-2611-08358-A",
+        "spec": "M",
+        "status": "RECYCLING",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8680,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030236",
+        "createdAt": "2026-11-03 20:42:41",
+        "updatedAt": "2026-11-03 20:42:41"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "method": "HEAT",
+          "items": [
+            {
+              "bagCode": "SJB-M-2611-08358-A",
+              "result": "FAIL"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "DS202611030486",
+            "total": 1,
+            "success": 0,
+            "failed": 1,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-08358-A",
+                "success": false,
+                "code": 3001,
+                "message": "不合格须填写缺陷说明"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08358-A",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08358-A",
+            "spec": "M",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8680,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030236",
+            "createdAt": "2026-11-03 20:42:41",
+            "updatedAt": "2026-11-03 20:42:41"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "逐袋结果 code = 3001",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "袋仍 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

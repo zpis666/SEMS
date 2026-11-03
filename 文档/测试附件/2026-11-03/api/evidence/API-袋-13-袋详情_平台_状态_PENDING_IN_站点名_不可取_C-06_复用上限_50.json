@@ -1,0 +1,86 @@
+{
+  "id": "API-袋-13",
+  "title": "袋详情（平台）：状态 PENDING_IN、站点名、不可取、C-06 复用上限 50",
+  "endpoint": "GET /api/v1/bags/{bagCode}",
+  "timestamp": "2026-11-03T12:41:41.030Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00263-V",
+        "spec": "L",
+        "status": "PENDING_IN",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8452,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030228",
+        "createdAt": "2026-11-03 20:41:37",
+        "updatedAt": "2026-11-03 20:41:37"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "袋详情：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "袋详情：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "状态 PENDING_IN",
+      "expected": "PENDING_IN",
+      "actual": "PENDING_IN",
+      "pass": true
+    },
+    {
+      "name": "所属站点名",
+      "expected": "东区站",
+      "actual": "东区站",
+      "pass": true
+    },
+    {
+      "name": "不可取 borrowable=false",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "maxUseCount = 50（C-06）",
+      "expected": 50,
+      "actual": 50,
+      "pass": true
+    },
+    {
+      "name": "useCount = 0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "批次号一致",
+      "expected": "BB202611030228",
+      "actual": "BB202611030228",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

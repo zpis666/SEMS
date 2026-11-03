@@ -1,0 +1,163 @@
+{
+  "id": "ST-02-13",
+  "title": "站管 A 对无关调拨单出库 / 核收（袋为 PENDING_IN）→ 整单 403/2002 + DENIED 审计，袋状态不变",
+  "endpoint": [
+    "POST /allocations/{id}/dispatch",
+    "POST /allocations/{id}/receive"
+  ],
+  "timestamp": "2026-11-03T12:50:46.677Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/v1/bags/SJB-M-2611-08365-L",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-M-2611-08365-L",
+        "spec": "M",
+        "status": "PENDING_IN",
+        "stationId": 301,
+        "stationName": "sec-db98f4-B",
+        "borrowable": false,
+        "id": 8695,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030243",
+        "createdAt": "2026-11-03 20:50:33",
+        "updatedAt": "2026-11-03 20:50:33"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/allocations/30/dispatch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08365-L"
+          ],
+          "finish": false
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2002,
+          "message": "无数据权限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/allocations/30/receive",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-08365-L"
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2002,
+          "message": "无数据权限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags/SJB-M-2611-08365-L",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08365-L",
+            "spec": "M",
+            "status": "PENDING_IN",
+            "stationId": 301,
+            "stationName": "sec-db98f4-B",
+            "borrowable": false,
+            "id": 8695,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030243",
+            "createdAt": "2026-11-03 20:50:33",
+            "updatedAt": "2026-11-03 20:50:33"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "出库 HTTP 403 / code 2002",
+      "expected": {
+        "status": 403,
+        "code": 2002
+      },
+      "actual": {
+        "status": 403,
+        "code": 2002
+      },
+      "pass": true
+    },
+    {
+      "name": "核收 HTTP 403 / code 2002",
+      "expected": {
+        "status": 403,
+        "code": 2002
+      },
+      "actual": {
+        "status": 403,
+        "code": 2002
+      },
+      "pass": true
+    },
+    {
+      "name": "DENIED 审计 2002 POST /api/v1/allocations/30/dispatch（本账号 9390，新增恰好 1 条，实际 1）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "DENIED 审计 2002 POST /api/v1/allocations/30/receive（本账号 9390，新增恰好 1 条，实际 1）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "袋状态仍为 PENDING_IN",
+      "expected": "PENDING_IN",
+      "actual": "PENDING_IN",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

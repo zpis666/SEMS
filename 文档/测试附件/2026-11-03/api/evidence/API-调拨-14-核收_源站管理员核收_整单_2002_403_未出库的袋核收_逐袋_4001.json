@@ -1,0 +1,159 @@
+{
+  "id": "API-调拨-14",
+  "title": "核收：源站管理员核收 → 整单 2002（403）；未出库的袋核收 → 逐袋 4001",
+  "endpoint": "POST /api/v1/allocations/{id}/receive",
+  "timestamp": "2026-11-03T12:44:46.401Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/allocations/28/receive",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "bagCodes": [
+        "SJB-L-2611-00292-E"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "total": 1,
+        "success": 0,
+        "failed": 1,
+        "items": [
+          {
+            "bagCode": "SJB-L-2611-00292-E",
+            "success": false,
+            "code": 4001,
+            "message": "袋当前状态不允许该操作"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28/receive",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00291-4"
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2002,
+          "message": "无数据权限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00291-4",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00291-4",
+            "spec": "L",
+            "status": "TRANSFERRING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8685,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030239",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:46"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28/receive",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00292-E"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 0,
+            "failed": 1,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00292-E",
+                "success": false,
+                "code": 4001,
+                "message": "袋当前状态不允许该操作"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "源站核收（源站不是目标站）：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "源站核收（源站不是目标站）：业务码 code",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    },
+    {
+      "name": "袋仍 TRANSFERRING",
+      "expected": "TRANSFERRING",
+      "actual": "TRANSFERRING",
+      "pass": true
+    },
+    {
+      "name": "未出库的 IDLE 袋核收 → 4001（4.3 未登记组合先于明细校验）",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

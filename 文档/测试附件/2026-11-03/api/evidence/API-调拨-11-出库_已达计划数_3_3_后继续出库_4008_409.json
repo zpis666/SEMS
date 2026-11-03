@@ -1,0 +1,131 @@
+{
+  "id": "API-调拨-11",
+  "title": "出库：已达计划数（3/3）后继续出库 → 4008（409）",
+  "endpoint": "POST /api/v1/allocations/{id}/dispatch",
+  "timestamp": "2026-11-03T12:44:46.152Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00292-E",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00292-E",
+        "spec": "L",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8686,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030239",
+        "createdAt": "2026-11-03 20:44:45",
+        "updatedAt": "2026-11-03 20:44:45"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28/dispatch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00292-E"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 0,
+            "failed": 1,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00292-E",
+                "success": false,
+                "code": 4008,
+                "message": "调拨单状态或明细不允许该操作"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00292-E",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00292-E",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8686,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030239",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "批量：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "批量：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "超计划 → 4008",
+      "expected": 4008,
+      "actual": 4008,
+      "pass": true
+    },
+    {
+      "name": "袋 4 仍 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

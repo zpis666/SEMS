@@ -1,0 +1,181 @@
+{
+  "id": "API-袋-37",
+  "title": "袋台账：batchNo 筛选 → 结果均属该批次且包含本轮 200 只（批次号重号时可多于 200，见发现）",
+  "endpoint": "GET /api/v1/bags",
+  "timestamp": "2026-11-03T12:41:42.343Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags?batchNo=BB202611030230&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 8654,
+            "bagCode": "SJB-M-2611-08355-B",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8653,
+            "bagCode": "SJB-M-2611-08354-1",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8652,
+            "bagCode": "SJB-M-2611-08353-N",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8651,
+            "bagCode": "SJB-M-2611-08352-C",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8650,
+            "bagCode": "SJB-M-2611-08351-2",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8649,
+            "bagCode": "SJB-M-2611-08350-P",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8648,
+            "bagCode": "SJB-M-2611-08349-B",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8647,
+            "bagCode": "SJB-M-2611-08348-1",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8646,
+            "bagCode": "SJB-M-2611-08347-N",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          },
+          {
+            "id": 8645,
+            "bagCode": "SJB-M-2611-08346-C",
+            "spec": "M",
+            "stationId": 2,
+            "stationName": "西区站",
+            "status": "PENDING_IN",
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030230",
+            "createdAt": "2026-11-03 20:41:39"
+          }
+        ],
+        "total": 200,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "按批次：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按批次：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "total ≥ 本轮 200 只",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "批次号一致（首页）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "接口 total 与数据库同批次行数一致",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

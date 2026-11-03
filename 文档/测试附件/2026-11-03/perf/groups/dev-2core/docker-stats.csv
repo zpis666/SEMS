@@ -1,0 +1,331 @@
+time,container,cpu,mem
+19:01:15,sems-v1-mysql,6.13%,501.7MiB / 7.383GiB
+19:01:15,sems-v1-redis,5.84%,6.637MiB / 7.383GiB
+19:01:15,sems-backend-java,threads=72,rss=358MiB
+19:01:21,sems-v1-mysql,29.69%,501.5MiB / 7.383GiB
+19:01:21,sems-v1-redis,3.01%,6.496MiB / 7.383GiB
+19:01:21,sems-backend-java,threads=71,rss=364MiB
+19:01:28,sems-v1-mysql,10.30%,501.8MiB / 7.383GiB
+19:01:28,sems-v1-redis,7.98%,6.367MiB / 7.383GiB
+19:01:28,sems-backend-java,threads=84,rss=378MiB
+19:01:35,sems-v1-mysql,13.85%,501.8MiB / 7.383GiB
+19:01:35,sems-v1-redis,95.33%,7.254MiB / 7.383GiB
+19:01:35,sems-backend-java,threads=81,rss=391MiB
+19:01:42,sems-v1-mysql,14.38%,502.5MiB / 7.383GiB
+19:01:42,sems-v1-redis,81.51%,6.781MiB / 7.383GiB
+19:01:42,sems-backend-java,threads=81,rss=391MiB
+19:01:48,sems-v1-mysql,12.12%,502.4MiB / 7.383GiB
+19:01:48,sems-v1-redis,84.87%,14.8MiB / 7.383GiB
+19:01:48,sems-backend-java,threads=81,rss=394MiB
+19:01:54,sems-v1-mysql,13.42%,501.8MiB / 7.383GiB
+19:01:54,sems-v1-redis,70.51%,12.14MiB / 7.383GiB
+19:01:54,sems-backend-java,threads=81,rss=394MiB
+19:02:01,sems-v1-mysql,33.79%,502.6MiB / 7.383GiB
+19:02:01,sems-v1-redis,97.20%,6.812MiB / 7.383GiB
+19:02:01,sems-backend-java,threads=81,rss=20MiB
+19:02:08,sems-v1-mysql,17.54%,502.2MiB / 7.383GiB
+19:02:08,sems-v1-redis,106.33%,16.73MiB / 7.383GiB
+19:02:08,sems-backend-java,threads=81,rss=136MiB
+19:02:15,sems-v1-mysql,15.12%,502.4MiB / 7.383GiB
+19:02:15,sems-v1-redis,76.48%,10.8MiB / 7.383GiB
+19:02:15,sems-backend-java,threads=80,rss=210MiB
+19:02:22,sems-v1-mysql,21.28%,502.8MiB / 7.383GiB
+19:02:22,sems-v1-redis,122.60%,11.95MiB / 7.383GiB
+19:02:22,sems-backend-java,threads=80,rss=220MiB
+19:02:29,sems-v1-mysql,59.55%,502.4MiB / 7.383GiB
+19:02:29,sems-v1-redis,6.12%,6.875MiB / 7.383GiB
+19:02:29,sems-backend-java,threads=261,rss=305MiB
+19:02:36,sems-v1-mysql,7.69%,504.1MiB / 7.383GiB
+19:02:36,sems-v1-redis,0.34%,6.738MiB / 7.383GiB
+19:02:36,sems-backend-java,threads=259,rss=306MiB
+19:02:43,sems-v1-mysql,38.18%,503.7MiB / 7.383GiB
+19:02:43,sems-v1-redis,0.27%,6.656MiB / 7.383GiB
+19:02:43,sems-backend-java,threads=260,rss=442MiB
+19:02:49,sems-v1-mysql,31.44%,504.2MiB / 7.383GiB
+19:02:49,sems-v1-redis,1.38%,6.633MiB / 7.383GiB
+19:02:49,sems-backend-java,threads=259,rss=442MiB
+19:02:55,sems-v1-mysql,12.96%,508.9MiB / 7.383GiB
+19:02:55,sems-v1-redis,8.11%,7.094MiB / 7.383GiB
+19:02:55,sems-backend-java,threads=259,rss=443MiB
+19:03:02,sems-v1-mysql,11.70%,504.7MiB / 7.383GiB
+19:03:02,sems-v1-redis,73.54%,18.82MiB / 7.383GiB
+19:03:02,sems-backend-java,threads=260,rss=443MiB
+19:03:08,sems-v1-mysql,17.31%,504.3MiB / 7.383GiB
+19:03:08,sems-v1-redis,90.49%,14.02MiB / 7.383GiB
+19:03:08,sems-backend-java,threads=260,rss=445MiB
+19:03:15,sems-v1-mysql,14.16%,504.7MiB / 7.383GiB
+19:03:15,sems-v1-redis,95.38%,14.27MiB / 7.383GiB
+19:03:15,sems-backend-java,threads=260,rss=445MiB
+19:03:22,sems-v1-mysql,20.44%,505MiB / 7.383GiB
+19:03:22,sems-v1-redis,133.89%,6.762MiB / 7.383GiB
+19:03:22,sems-backend-java,threads=262,rss=447MiB
+19:03:29,sems-v1-mysql,14.77%,504.7MiB / 7.383GiB
+19:03:29,sems-v1-redis,81.71%,10.59MiB / 7.383GiB
+19:03:29,sems-backend-java,threads=262,rss=447MiB
+19:03:35,sems-v1-mysql,13.80%,505.1MiB / 7.383GiB
+19:03:35,sems-v1-redis,87.92%,17.89MiB / 7.383GiB
+19:03:35,sems-backend-java,threads=262,rss=450MiB
+19:03:42,sems-v1-mysql,7.20%,504.8MiB / 7.383GiB
+19:03:42,sems-v1-redis,63.83%,7.234MiB / 7.383GiB
+19:03:42,sems-backend-java,threads=262,rss=450MiB
+19:03:49,sems-v1-mysql,20.42%,505.1MiB / 7.383GiB
+19:03:49,sems-v1-redis,73.18%,6.891MiB / 7.383GiB
+19:03:49,sems-backend-java,threads=262,rss=450MiB
+19:03:57,sems-v1-mysql,14.70%,505.8MiB / 7.383GiB
+19:03:57,sems-v1-redis,105.46%,13.73MiB / 7.383GiB
+19:03:57,sems-backend-java,threads=262,rss=450MiB
+19:04:03,sems-v1-mysql,0.82%,505.8MiB / 7.383GiB
+19:04:03,sems-v1-redis,0.27%,6.484MiB / 7.383GiB
+19:04:03,sems-backend-java,threads=262,rss=460MiB
+19:04:09,sems-v1-mysql,59.97%,506MiB / 7.383GiB
+19:04:09,sems-v1-redis,7.66%,6.703MiB / 7.383GiB
+19:04:09,sems-backend-java,threads=262,rss=460MiB
+19:04:16,sems-v1-mysql,25.59%,507.1MiB / 7.383GiB
+19:04:16,sems-v1-redis,5.59%,6.297MiB / 7.383GiB
+19:04:16,sems-backend-java,threads=261,rss=471MiB
+19:04:23,sems-v1-mysql,32.42%,513.6MiB / 7.383GiB
+19:04:23,sems-v1-redis,1.34%,6.691MiB / 7.383GiB
+19:04:23,sems-backend-java,threads=261,rss=471MiB
+19:04:29,sems-v1-mysql,19.07%,508.4MiB / 7.383GiB
+19:04:29,sems-v1-redis,80.41%,24.71MiB / 7.383GiB
+19:04:29,sems-backend-java,threads=264,rss=506MiB
+19:04:35,sems-v1-mysql,15.02%,508.4MiB / 7.383GiB
+19:04:35,sems-v1-redis,94.44%,18.68MiB / 7.383GiB
+19:04:35,sems-backend-java,threads=262,rss=506MiB
+19:04:42,sems-v1-mysql,24.73%,507.4MiB / 7.383GiB
+19:04:42,sems-v1-redis,96.50%,26.58MiB / 7.383GiB
+19:04:42,sems-backend-java,threads=262,rss=506MiB
+19:04:49,sems-v1-mysql,14.22%,508.5MiB / 7.383GiB
+19:04:49,sems-v1-redis,98.25%,10.14MiB / 7.383GiB
+19:04:49,sems-backend-java,threads=262,rss=506MiB
+19:04:57,sems-v1-mysql,13.94%,508.3MiB / 7.383GiB
+19:04:57,sems-v1-redis,78.45%,12.56MiB / 7.383GiB
+19:04:57,sems-backend-java,threads=262,rss=506MiB
+19:05:04,sems-v1-mysql,13.18%,507.6MiB / 7.383GiB
+19:05:04,sems-v1-redis,75.10%,16.19MiB / 7.383GiB
+19:05:04,sems-backend-java,threads=260,rss=506MiB
+19:05:11,sems-v1-mysql,18.99%,507.7MiB / 7.383GiB
+19:05:11,sems-v1-redis,54.10%,6.676MiB / 7.383GiB
+19:05:11,sems-backend-java,threads=260,rss=506MiB
+19:05:18,sems-v1-mysql,20.63%,508.6MiB / 7.383GiB
+19:05:18,sems-v1-redis,84.42%,10.88MiB / 7.383GiB
+19:05:18,sems-backend-java,threads=260,rss=506MiB
+19:05:25,sems-v1-mysql,13.27%,508.5MiB / 7.383GiB
+19:05:25,sems-v1-redis,66.77%,9.027MiB / 7.383GiB
+19:05:25,sems-backend-java,threads=260,rss=506MiB
+19:05:31,sems-v1-mysql,19.73%,509MiB / 7.383GiB
+19:05:31,sems-v1-redis,0.26%,6.617MiB / 7.383GiB
+19:05:31,sems-backend-java,threads=260,rss=506MiB
+19:05:37,sems-v1-mysql,25.61%,509.3MiB / 7.383GiB
+19:05:37,sems-v1-redis,0.34%,6.289MiB / 7.383GiB
+19:05:37,sems-backend-java,threads=260,rss=507MiB
+19:05:44,sems-v1-mysql,20.35%,509.8MiB / 7.383GiB
+19:05:44,sems-v1-redis,9.77%,6.582MiB / 7.383GiB
+19:05:44,sems-backend-java,threads=260,rss=508MiB
+19:05:51,sems-v1-mysql,15.50%,510.2MiB / 7.383GiB
+19:05:51,sems-v1-redis,8.09%,6.664MiB / 7.383GiB
+19:05:51,sems-backend-java,threads=259,rss=508MiB
+19:05:57,sems-v1-mysql,10.49%,510.7MiB / 7.383GiB
+19:05:57,sems-v1-redis,8.42%,6.543MiB / 7.383GiB
+19:05:57,sems-backend-java,threads=259,rss=508MiB
+19:06:04,sems-v1-mysql,15.29%,510.4MiB / 7.383GiB
+19:06:04,sems-v1-redis,90.42%,10.83MiB / 7.383GiB
+19:06:04,sems-backend-java,threads=260,rss=509MiB
+19:06:10,sems-v1-mysql,16.13%,510.4MiB / 7.383GiB
+19:06:10,sems-v1-redis,101.07%,19.32MiB / 7.383GiB
+19:06:10,sems-backend-java,threads=260,rss=509MiB
+19:06:17,sems-v1-mysql,12.73%,510.5MiB / 7.383GiB
+19:06:17,sems-v1-redis,85.51%,11.83MiB / 7.383GiB
+19:06:17,sems-backend-java,threads=260,rss=514MiB
+19:06:24,sems-v1-mysql,13.80%,510.7MiB / 7.383GiB
+19:06:24,sems-v1-redis,75.38%,12.94MiB / 7.383GiB
+19:06:24,sems-backend-java,threads=260,rss=514MiB
+19:06:31,sems-v1-mysql,13.76%,510.7MiB / 7.383GiB
+19:06:31,sems-v1-redis,73.51%,9.547MiB / 7.383GiB
+19:06:31,sems-backend-java,threads=260,rss=516MiB
+19:06:37,sems-v1-mysql,14.88%,510.6MiB / 7.383GiB
+19:06:37,sems-v1-redis,96.00%,7.98MiB / 7.383GiB
+19:06:37,sems-backend-java,threads=260,rss=516MiB
+19:06:44,sems-v1-mysql,14.90%,510.7MiB / 7.383GiB
+19:06:44,sems-v1-redis,127.30%,7.297MiB / 7.383GiB
+19:06:44,sems-backend-java,threads=260,rss=516MiB
+19:06:52,sems-v1-mysql,12.30%,511.2MiB / 7.383GiB
+19:06:52,sems-v1-redis,73.37%,7.352MiB / 7.383GiB
+19:06:52,sems-backend-java,threads=260,rss=516MiB
+19:06:58,sems-v1-mysql,17.13%,511.5MiB / 7.383GiB
+19:06:58,sems-v1-redis,94.17%,14.59MiB / 7.383GiB
+19:06:58,sems-backend-java,threads=260,rss=516MiB
+19:07:04,sems-v1-mysql,47.61%,512.3MiB / 7.383GiB
+19:07:04,sems-v1-redis,4.55%,6.965MiB / 7.383GiB
+19:07:04,sems-backend-java,threads=260,rss=516MiB
+19:07:11,sems-v1-mysql,6.38%,512.7MiB / 7.383GiB
+19:07:11,sems-v1-redis,0.26%,6.695MiB / 7.383GiB
+19:07:11,sems-backend-java,threads=259,rss=516MiB
+19:07:18,sems-v1-mysql,40.35%,512.4MiB / 7.383GiB
+19:07:18,sems-v1-redis,3.47%,7.094MiB / 7.383GiB
+19:07:18,sems-backend-java,threads=260,rss=520MiB
+19:07:24,sems-v1-mysql,42.85%,512.7MiB / 7.383GiB
+19:07:24,sems-v1-redis,3.54%,6.301MiB / 7.383GiB
+19:07:24,sems-backend-java,threads=260,rss=522MiB
+19:07:30,sems-v1-mysql,40.30%,512.7MiB / 7.383GiB
+19:07:30,sems-v1-redis,3.55%,6.84MiB / 7.383GiB
+19:07:30,sems-backend-java,threads=260,rss=524MiB
+19:07:37,sems-v1-mysql,43.19%,513MiB / 7.383GiB
+19:07:37,sems-v1-redis,3.12%,6.738MiB / 7.383GiB
+19:07:37,sems-backend-java,threads=260,rss=526MiB
+19:07:44,sems-v1-mysql,42.21%,512.9MiB / 7.383GiB
+19:07:44,sems-v1-redis,3.36%,6.824MiB / 7.383GiB
+19:07:44,sems-backend-java,threads=260,rss=526MiB
+19:07:51,sems-v1-mysql,36.37%,513MiB / 7.383GiB
+19:07:51,sems-v1-redis,7.08%,6.406MiB / 7.383GiB
+19:07:51,sems-backend-java,threads=260,rss=527MiB
+19:07:57,sems-v1-mysql,41.99%,512.7MiB / 7.383GiB
+19:07:57,sems-v1-redis,3.24%,6.727MiB / 7.383GiB
+19:07:57,sems-backend-java,threads=260,rss=527MiB
+19:08:03,sems-v1-mysql,36.74%,512.6MiB / 7.383GiB
+19:08:03,sems-v1-redis,3.29%,6.551MiB / 7.383GiB
+19:08:03,sems-backend-java,threads=260,rss=527MiB
+19:08:09,sems-v1-mysql,39.05%,512.9MiB / 7.383GiB
+19:08:09,sems-v1-redis,3.05%,6.484MiB / 7.383GiB
+19:08:09,sems-backend-java,threads=260,rss=528MiB
+19:08:15,sems-v1-mysql,43.08%,517.6MiB / 7.383GiB
+19:08:15,sems-v1-redis,3.41%,6.395MiB / 7.383GiB
+19:08:15,sems-backend-java,threads=260,rss=528MiB
+19:08:22,sems-v1-mysql,41.47%,513MiB / 7.383GiB
+19:08:22,sems-v1-redis,3.49%,6.359MiB / 7.383GiB
+19:08:22,sems-backend-java,threads=260,rss=528MiB
+19:08:29,sems-v1-mysql,42.69%,513.1MiB / 7.383GiB
+19:08:29,sems-v1-redis,3.37%,6.684MiB / 7.383GiB
+19:08:29,sems-backend-java,threads=260,rss=528MiB
+19:08:35,sems-v1-mysql,41.98%,512.8MiB / 7.383GiB
+19:08:35,sems-v1-redis,3.54%,6.605MiB / 7.383GiB
+19:08:35,sems-backend-java,threads=260,rss=528MiB
+19:08:41,sems-v1-mysql,47.10%,512.9MiB / 7.383GiB
+19:08:41,sems-v1-redis,6.16%,6.086MiB / 7.383GiB
+19:08:41,sems-backend-java,threads=260,rss=528MiB
+19:08:48,sems-v1-mysql,40.86%,513.4MiB / 7.383GiB
+19:08:48,sems-v1-redis,3.40%,6.141MiB / 7.383GiB
+19:08:48,sems-backend-java,threads=260,rss=528MiB
+19:08:54,sems-v1-mysql,43.37%,512.9MiB / 7.383GiB
+19:08:54,sems-v1-redis,3.36%,5.805MiB / 7.383GiB
+19:08:54,sems-backend-java,threads=260,rss=528MiB
+19:09:00,sems-v1-mysql,41.58%,513.4MiB / 7.383GiB
+19:09:00,sems-v1-redis,3.51%,6.211MiB / 7.383GiB
+19:09:00,sems-backend-java,threads=260,rss=528MiB
+19:09:06,sems-v1-mysql,42.59%,512.3MiB / 7.383GiB
+19:09:06,sems-v1-redis,6.31%,6.629MiB / 7.383GiB
+19:09:06,sems-backend-java,threads=260,rss=528MiB
+19:09:12,sems-v1-mysql,48.02%,512.4MiB / 7.383GiB
+19:09:12,sems-v1-redis,3.48%,5.855MiB / 7.383GiB
+19:09:12,sems-backend-java,threads=260,rss=529MiB
+19:09:18,sems-v1-mysql,42.84%,513.5MiB / 7.383GiB
+19:09:18,sems-v1-redis,3.51%,6.078MiB / 7.383GiB
+19:09:18,sems-backend-java,threads=260,rss=529MiB
+19:09:24,sems-v1-mysql,0.64%,513.3MiB / 7.383GiB
+19:09:24,sems-v1-redis,0.30%,6.238MiB / 7.383GiB
+19:09:24,sems-backend-java,threads=260,rss=529MiB
+19:09:30,sems-v1-mysql,0.67%,513MiB / 7.383GiB
+19:09:30,sems-v1-redis,0.27%,6.633MiB / 7.383GiB
+19:09:30,sems-backend-java,threads=259,rss=529MiB
+19:09:37,sems-v1-mysql,4.73%,513MiB / 7.383GiB
+19:09:37,sems-v1-redis,0.30%,5.953MiB / 7.383GiB
+19:09:37,sems-backend-java,threads=259,rss=529MiB
+19:09:43,sems-v1-mysql,18.03%,512.8MiB / 7.383GiB
+19:09:43,sems-v1-redis,0.81%,6.145MiB / 7.383GiB
+19:09:43,sems-backend-java,threads=260,rss=529MiB
+19:09:51,sems-v1-mysql,46.56%,513.5MiB / 7.383GiB
+19:09:51,sems-v1-redis,2.01%,6.742MiB / 7.383GiB
+19:09:51,sems-backend-java,threads=260,rss=529MiB
+19:09:57,sems-v1-mysql,44.81%,513.7MiB / 7.383GiB
+19:09:57,sems-v1-redis,5.11%,6.762MiB / 7.383GiB
+19:09:57,sems-backend-java,threads=260,rss=529MiB
+19:10:03,sems-v1-mysql,45.52%,513.6MiB / 7.383GiB
+19:10:03,sems-v1-redis,2.14%,6.402MiB / 7.383GiB
+19:10:03,sems-backend-java,threads=259,rss=529MiB
+19:10:09,sems-v1-mysql,42.37%,513.9MiB / 7.383GiB
+19:10:09,sems-v1-redis,2.13%,6.582MiB / 7.383GiB
+19:10:09,sems-backend-java,threads=259,rss=529MiB
+19:10:15,sems-v1-mysql,18.26%,513.6MiB / 7.383GiB
+19:10:15,sems-v1-redis,1.96%,6.449MiB / 7.383GiB
+19:10:15,sems-backend-java,threads=260,rss=529MiB
+19:10:22,sems-v1-mysql,30.49%,514.3MiB / 7.383GiB
+19:10:22,sems-v1-redis,1.15%,6.816MiB / 7.383GiB
+19:10:22,sems-backend-java,threads=260,rss=529MiB
+19:10:29,sems-v1-mysql,18.24%,515.1MiB / 7.383GiB
+19:10:29,sems-v1-redis,1.49%,6.52MiB / 7.383GiB
+19:10:29,sems-backend-java,threads=260,rss=529MiB
+19:10:36,sems-v1-mysql,32.46%,514.7MiB / 7.383GiB
+19:10:36,sems-v1-redis,1.45%,5.641MiB / 7.383GiB
+19:10:36,sems-backend-java,threads=259,rss=529MiB
+19:10:43,sems-v1-mysql,35.37%,514.9MiB / 7.383GiB
+19:10:43,sems-v1-redis,1.59%,6.02MiB / 7.383GiB
+19:10:43,sems-backend-java,threads=262,rss=530MiB
+19:10:50,sems-v1-mysql,16.77%,515.2MiB / 7.383GiB
+19:10:50,sems-v1-redis,1.65%,5.863MiB / 7.383GiB
+19:10:50,sems-backend-java,threads=260,rss=530MiB
+19:10:57,sems-v1-mysql,16.36%,515.3MiB / 7.383GiB
+19:10:57,sems-v1-redis,0.93%,6.023MiB / 7.383GiB
+19:10:57,sems-backend-java,threads=260,rss=531MiB
+19:11:03,sems-v1-mysql,16.18%,515.6MiB / 7.383GiB
+19:11:03,sems-v1-redis,0.97%,6.383MiB / 7.383GiB
+19:11:03,sems-backend-java,threads=260,rss=532MiB
+19:11:09,sems-v1-mysql,18.29%,515.9MiB / 7.383GiB
+19:11:09,sems-v1-redis,1.14%,6.25MiB / 7.383GiB
+19:11:09,sems-backend-java,threads=261,rss=532MiB
+19:11:16,sems-v1-mysql,13.77%,516.2MiB / 7.383GiB
+19:11:16,sems-v1-redis,0.97%,6.176MiB / 7.383GiB
+19:11:16,sems-backend-java,threads=261,rss=532MiB
+19:11:22,sems-v1-mysql,9.84%,516.6MiB / 7.383GiB
+19:11:22,sems-v1-redis,3.23%,6.891MiB / 7.383GiB
+19:11:22,sems-backend-java,threads=261,rss=532MiB
+19:11:28,sems-v1-mysql,32.33%,516.8MiB / 7.383GiB
+19:11:28,sems-v1-redis,0.74%,6.227MiB / 7.383GiB
+19:11:28,sems-backend-java,threads=260,rss=532MiB
+19:11:35,sems-v1-mysql,37.16%,516.8MiB / 7.383GiB
+19:11:35,sems-v1-redis,1.91%,6.289MiB / 7.383GiB
+19:11:35,sems-backend-java,threads=260,rss=532MiB
+19:11:41,sems-v1-mysql,36.44%,517.4MiB / 7.383GiB
+19:11:41,sems-v1-redis,1.80%,6.461MiB / 7.383GiB
+19:11:41,sems-backend-java,threads=260,rss=532MiB
+19:11:47,sems-v1-mysql,33.86%,517.5MiB / 7.383GiB
+19:11:47,sems-v1-redis,5.12%,6.48MiB / 7.383GiB
+19:11:47,sems-backend-java,threads=260,rss=532MiB
+19:11:54,sems-v1-mysql,6.96%,518MiB / 7.383GiB
+19:11:54,sems-v1-redis,0.36%,6.531MiB / 7.383GiB
+19:11:54,sems-backend-java,threads=260,rss=532MiB
+19:12:00,sems-v1-mysql,10.70%,517.3MiB / 7.383GiB
+19:12:00,sems-v1-redis,0.39%,6.875MiB / 7.383GiB
+19:12:00,sems-backend-java,threads=260,rss=532MiB
+19:12:07,sems-v1-mysql,0.91%,517.5MiB / 7.383GiB
+19:12:07,sems-v1-redis,0.37%,6.754MiB / 7.383GiB
+19:12:07,sems-backend-java,threads=260,rss=11MiB
+19:12:13,sems-v1-mysql,0.78%,517.6MiB / 7.383GiB
+19:12:13,sems-v1-redis,4.81%,6.82MiB / 7.383GiB
+19:12:13,sems-backend-java,threads=260,rss=12MiB
+19:12:20,sems-v1-mysql,2.37%,517.9MiB / 7.383GiB
+19:12:20,sems-v1-redis,3.20%,6.434MiB / 7.383GiB
+19:12:20,sems-backend-java,threads=260,rss=12MiB
+19:12:27,sems-v1-mysql,0.74%,517.1MiB / 7.383GiB
+19:12:27,sems-v1-redis,3.41%,6.57MiB / 7.383GiB
+19:12:27,sems-backend-java,threads=260,rss=13MiB
+19:12:34,sems-v1-mysql,5.13%,521.7MiB / 7.383GiB
+19:12:34,sems-v1-redis,0.43%,6.332MiB / 7.383GiB
+19:12:34,sems-backend-java,threads=260,rss=32MiB
+19:12:40,sems-v1-mysql,1.05%,516.8MiB / 7.383GiB
+19:12:40,sems-v1-redis,0.48%,6.508MiB / 7.383GiB
+19:12:40,sems-backend-java,threads=260,rss=32MiB
+19:12:47,sems-v1-mysql,1.00%,517.2MiB / 7.383GiB
+19:12:47,sems-v1-redis,0.50%,6.172MiB / 7.383GiB
+19:12:47,sems-backend-java,threads=237,rss=41MiB
+19:12:53,sems-v1-mysql,0.65%,517.2MiB / 7.383GiB
+19:12:53,sems-v1-redis,0.36%,6.043MiB / 7.383GiB
+19:12:53,sems-backend-java,threads=70,rss=49MiB
+19:13:00,sems-v1-mysql,3.34%,517.4MiB / 7.383GiB
+19:13:00,sems-v1-redis,0.34%,6.082MiB / 7.383GiB
+19:13:00,sems-backend-java,threads=70,rss=50MiB
+19:13:07,sems-v1-mysql,0.67%,517.2MiB / 7.383GiB
+19:13:07,sems-v1-redis,0.33%,6.141MiB / 7.383GiB
+19:13:07,sems-backend-java,threads=70,rss=50MiB
+19:13:13,sems-v1-mysql,0.83%,517.1MiB / 7.383GiB
+19:13:13,sems-v1-redis,1.88%,6.277MiB / 7.383GiB
+19:13:13,sems-backend-java,threads=70,rss=51MiB

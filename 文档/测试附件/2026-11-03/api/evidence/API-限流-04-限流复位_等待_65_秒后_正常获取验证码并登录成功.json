@@ -1,0 +1,150 @@
+{
+  "id": "API-限流-04",
+  "title": "限流复位：等待 65 秒后，正常获取验证码并登录成功",
+  "endpoint": [
+    "POST /api/v1/auth/login",
+    "GET /api/v1/auth/captcha"
+  ],
+  "timestamp": "2026-11-03T12:48:04.958Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****3485",
+      "password": "***",
+      "captchaId": "9b657f76-c581-42a1-860c-ca888833c8ee",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "token": "***",
+        "expiresIn": 7200,
+        "user": {
+          "id": 9389,
+          "phone": "136****3485",
+          "nickname": "复位后用户",
+          "role": "USER",
+          "mustChangePassword": false
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "02cb7e49-b42a-4935-95a4-0e8eee2b2074",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****3485",
+          "password": "***",
+          "nickname": "复位后用户",
+          "captchaId": "02cb7e49-b42a-4935-95a4-0e8eee2b2074",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "9b657f76-c581-42a1-860c-ca888833c8ee",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****3485",
+          "password": "***",
+          "captchaId": "9b657f76-c581-42a1-860c-ca888833c8ee",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9389,
+              "phone": "136****3485",
+              "nickname": "复位后用户",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "复位后登录成功并取得令牌",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

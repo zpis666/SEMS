@@ -1,0 +1,38 @@
+{
+  "id": "API-袋-27",
+  "title": "修复完成：袋为 IDLE（无 OPEN 维修记录）→ 4001（409）",
+  "endpoint": "POST /api/v1/bags/{bagCode}/repair-complete",
+  "timestamp": "2026-11-03T12:41:41.932Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V/repair-complete",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4001,
+      "message": "袋当前状态不允许该操作"
+    }
+  },
+  "assertions": [
+    {
+      "name": "无 OPEN 记录：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "无 OPEN 记录：业务码 code",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

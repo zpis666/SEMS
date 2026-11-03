@@ -1,0 +1,35 @@
+{
+  "id": "API-认证-16",
+  "title": "登出：无令牌 → 1001（401）",
+  "endpoint": "POST /api/v1/auth/logout",
+  "timestamp": "2026-11-03T12:40:36.865Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/logout",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "code": 1001,
+      "message": "未登录或令牌无效"
+    }
+  },
+  "assertions": [
+    {
+      "name": "无令牌登出：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "无令牌登出：业务码 code",
+      "expected": 1001,
+      "actual": 1001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

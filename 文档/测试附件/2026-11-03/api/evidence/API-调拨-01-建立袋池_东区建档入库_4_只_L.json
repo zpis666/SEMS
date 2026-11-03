@@ -1,0 +1,165 @@
+{
+  "id": "API-调拨-01",
+  "title": "建立袋池：东区建档入库 4 只（L）",
+  "endpoint": [
+    "POST /api/v1/bags/batch",
+    "POST /api/v1/bags/stock-in"
+  ],
+  "timestamp": "2026-11-03T12:44:45.748Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "bagCodes": [
+        "SJB-L-2611-00289-D",
+        "SJB-L-2611-00290-R",
+        "SJB-L-2611-00291-4",
+        "SJB-L-2611-00292-E"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "total": 4,
+        "success": 4,
+        "failed": 0,
+        "items": [
+          {
+            "bagCode": "SJB-L-2611-00289-D",
+            "success": true,
+            "code": 0,
+            "message": "success"
+          },
+          {
+            "bagCode": "SJB-L-2611-00290-R",
+            "success": true,
+            "code": 0,
+            "message": "success"
+          },
+          {
+            "bagCode": "SJB-L-2611-00291-4",
+            "success": true,
+            "code": 0,
+            "message": "success"
+          },
+          {
+            "bagCode": "SJB-L-2611-00292-E",
+            "success": true,
+            "code": 0,
+            "message": "success"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "L",
+          "count": 4
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030239",
+            "count": 4,
+            "bagCodes": [
+              "SJB-L-2611-00289-D",
+              "SJB-L-2611-00290-R",
+              "SJB-L-2611-00291-4",
+              "SJB-L-2611-00292-E"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00289-D",
+            "SJB-L-2611-00290-R",
+            "SJB-L-2611-00291-4",
+            "SJB-L-2611-00292-E"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 4,
+            "success": 4,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00289-D",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00290-R",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00291-4",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00292-E",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "4 只 IDLE 袋",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

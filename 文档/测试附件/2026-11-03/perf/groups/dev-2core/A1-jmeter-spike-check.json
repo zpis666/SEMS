@@ -1,0 +1,53 @@
+{
+  "mode": "spike",
+  "jtl": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\perf\\results\\20261103-190114-group-2core\\A1-spike\\jmeter\\spike.jtl",
+  "station": "jmeter",
+  "stationId": 191,
+  "bags": 100,
+  "samples": 500,
+  "codes": {
+    "0": 98,
+    "4001": 293,
+    "4002": 49,
+    "4003": 60
+  },
+  "successes": 98,
+  "idle": 2,
+  "checks": [
+    {
+      "name": "首轮 JMeter：取样数 = 用户数（每人一次）",
+      "pass": true,
+      "detail": {
+        "samples": 500,
+        "users": 500
+      }
+    },
+    {
+      "name": "首轮 JMeter：成功数 ≤ 袋数",
+      "pass": true,
+      "detail": {
+        "successes": 98,
+        "bags": 100
+      }
+    },
+    {
+      "name": "首轮 JMeter：其余仅 4001/4002/4003",
+      "pass": true,
+      "detail": {
+        "0": 98,
+        "4001": 293,
+        "4002": 49,
+        "4003": 60
+      }
+    },
+    {
+      "name": "首轮 JMeter：DB IDLE = 袋数 − 成功数",
+      "pass": true,
+      "detail": {
+        "idle": 2,
+        "expected": 2
+      }
+    }
+  ],
+  "passed": true
+}

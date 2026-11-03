@@ -28,6 +28,8 @@ class OpenApiContractIT extends AbstractIT {
     private static final List<String> VERBS = List.of("get", "post", "put", "delete", "patch");
     private static final Pattern HAN = Pattern.compile("\\p{IsHan}");
     private static final Path EXPORT = Path.of("..", "文档", "openapi.json");
+    private static final String LOCAL_URL = "http://localhost:8080";
+    private static final Pattern RANDOM_PORT = Pattern.compile("localhost:\\d{5}");
 
     @Autowired
     private TestRestTemplate rest;
@@ -62,19 +64,36 @@ class OpenApiContractIT extends AbstractIT {
         assertThat(problems).isEmpty();
         assertThat(operations).isEqualTo(OPERATION_COUNT);
 
-        export(root);
+        String json = export(root);
+        assertThat(RANDOM_PORT.matcher(json).find()).isFalse();
+        assertThat(mapper.readTree(json).path("servers").path(0).path("url").asText()).isEqualTo(LOCAL_URL);
+    }
+
+    @Test
+    void stockRecordQueryDirectionAcceptsOnlyInAndOut() throws IOException {
+        ResponseEntity<String> response = rest.getForEntity("/v3/api-docs", String.class);
+        assertThat(response.getBody()).isNotBlank();
+
+        JsonNode direction = mapper.readTree(response.getBody()).path("components").path("schemas")
+                .path("StockRecordQuery").path("properties").path("direction");
+        List<String> values = new ArrayList<>();
+        direction.path("enum").forEach(node -> values.add(node.asText()));
+        assertThat(values).containsExactly("IN", "OUT");
     }
 
     private static <T> Iterable<T> iterable(java.util.Iterator<T> it) {
         return () -> it;
     }
 
-    private void export(JsonNode root) throws IOException {
+    /** 导出前把 servers 固定为本地开发地址，随机端口不进入交付文档；返回写入的文本。 */
+    private String export(JsonNode root) throws IOException {
         ObjectNode copy = ((ObjectNode) root).deepCopy();
+        copy.putArray("servers").addObject().put("url", LOCAL_URL).put("description", "本地开发");
         String json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(copy) + System.lineSeparator();
         Path target = EXPORT.toAbsolutePath().normalize();
         if (Files.isDirectory(target.getParent())) {
             Files.writeString(target, json, StandardCharsets.UTF_8);
         }
+        return json;
     }
 }

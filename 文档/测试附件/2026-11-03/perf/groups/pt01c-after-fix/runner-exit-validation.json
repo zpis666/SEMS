@@ -1,0 +1,70 @@
+{
+  "command": "pwsh -NoLogo -NoProfile -File tests/.local/pt01c-stub-validation/run-tests.ps1",
+  "exit_code": 0,
+  "mode": "isolated stubs; no real Docker, HTTP, process mutation or load",
+  "script": "tests/perf/run-pt01c.ps1",
+  "script_sha256": "E4D7EBA44790A9821BD65C28A196D9324D45B86C0FD42A9D6E0CAC0BF5C1C47A",
+  "real_load_rerun": false,
+  "cases": [
+    {
+      "Case": "success",
+      "ChildExit": 0,
+      "Overall": 0,
+      "StubNodePhases": true,
+      "StageCodesRecordedAndMatched": true,
+      "RestoreBeforeVerify": true,
+      "VerifyBeforeSummary": true,
+      "Passed": true
+    },
+    {
+      "Case": "burst-fail",
+      "ChildExit": 1,
+      "Overall": 1,
+      "StubNodePhases": true,
+      "StageCodesRecordedAndMatched": true,
+      "RestoreBeforeVerify": true,
+      "VerifyBeforeSummary": true,
+      "Passed": true
+    },
+    {
+      "Case": "verify-fail",
+      "ChildExit": 1,
+      "Overall": 1,
+      "StubNodePhases": true,
+      "StageCodesRecordedAndMatched": true,
+      "RestoreBeforeVerify": true,
+      "VerifyBeforeSummary": true,
+      "Passed": true
+    },
+    {
+      "Case": "summarize-fail",
+      "ChildExit": 1,
+      "Overall": 1,
+      "StubNodePhases": true,
+      "StageCodesRecordedAndMatched": true,
+      "RestoreBeforeVerify": true,
+      "VerifyBeforeSummary": true,
+      "Passed": true
+    },
+    {
+      "Case": "docker-start-fail",
+      "ChildExit": 1,
+      "Overall": 1,
+      "StubNodePhases": true,
+      "StageCodesRecordedAndMatched": true,
+      "RestoreBeforeVerify": true,
+      "VerifyBeforeSummary": true,
+      "Passed": true
+    },
+    {
+      "Case": "health-fail",
+      "ChildExit": 1,
+      "Overall": 1,
+      "StubNodePhases": true,
+      "StageCodesRecordedAndMatched": true,
+      "RestoreBeforeVerify": true,
+      "VerifyBeforeSummary": true,
+      "Passed": true
+    }
+  ]
+}

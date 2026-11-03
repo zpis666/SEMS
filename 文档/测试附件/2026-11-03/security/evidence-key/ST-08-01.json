@@ -1,0 +1,35 @@
+{
+  "id": "ST-08-01",
+  "title": "局域网直连 198.18.0.1（非 127.0.0.1）携带伪造 X-Forwarded-For/X-Real-IP：审计 IP 为真实源地址",
+  "endpoint": "GET /audit-logs",
+  "timestamp": "2026-11-03T09:54:35.727Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "USER 访问平台接口 HTTP 403 / code 2001",
+      "expected": {
+        "status": 403,
+        "code": 2001
+      },
+      "actual": {
+        "status": 403,
+        "code": 2001
+      },
+      "pass": true
+    },
+    {
+      "name": "本次请求的 DENIED 审计恰好 1 条",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "审计 IP = 真实源地址（非伪造值、非 127.0.0.1）",
+      "expected": "198.18.0.1",
+      "actual": "198.18.0.1",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

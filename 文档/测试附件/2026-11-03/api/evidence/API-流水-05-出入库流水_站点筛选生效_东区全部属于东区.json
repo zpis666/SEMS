@@ -1,0 +1,134 @@
+{
+  "id": "API-流水-05",
+  "title": "出入库流水：站点筛选生效（东区全部属于东区）",
+  "endpoint": "GET /api/v1/stock-records",
+  "timestamp": "2026-11-03T12:44:47.248Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stock-records?stationId=2&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [],
+        "total": 0,
+        "pageNum": 1,
+        "pageSize": 20
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?stationId=1&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "SCRAP",
+                "fromStatus": "IDLE",
+                "toStatus": "SCRAPPED",
+                "direction": "OUT",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "MAINTENANCE",
+                "refNo": "92"
+              },
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "STOCK_IN",
+                "fromStatus": "PENDING_IN",
+                "toStatus": "IDLE",
+                "direction": "IN",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "NONE"
+              }
+            ],
+            "total": 2,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?stationId=2&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [],
+            "total": 0,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "按站点：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按站点：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "2 条",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "全部东区",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "西区站点筛选 0 条",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

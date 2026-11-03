@@ -1,0 +1,116 @@
+{
+  "id": "API-订单-18",
+  "title": "启用登记（SEND）：运单号（同公司）重复 → 4007（409）",
+  "endpoint": [
+    "POST /api/v1/orders/{orderNo}/start"
+  ],
+  "timestamp": "2026-11-03T12:41:44.605Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041449027/start",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "expressCompany": "SF",
+      "trackingNo": "SF***75",
+      "recipientName": "李四",
+      "recipientPhone": "139****1234"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4007,
+      "message": "运单号重复"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00274-G",
+          "orderType": "SEND",
+          "clientRequestId": "1ba2f001-7e39-466e-bff8-16b52c2016e7"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032041449027",
+            "orderType": "SEND",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00274-G",
+            "userId": 9383,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:44"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041449027/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "expressCompany": "SF",
+          "trackingNo": "SF***75",
+          "recipientName": "李四",
+          "recipientPhone": "139****1234"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4007,
+          "message": "运单号重复"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "乙用户取 SEND 袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "乙用户取 SEND 袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "运单号重复：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "运单号重复：业务码 code",
+      "expected": 4007,
+      "actual": 4007,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

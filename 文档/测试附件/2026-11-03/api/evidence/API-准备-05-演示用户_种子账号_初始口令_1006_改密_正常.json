@@ -1,0 +1,305 @@
+{
+  "id": "API-准备-05",
+  "title": "演示用户（种子账号）初始口令 → 1006 → 改密 → 正常",
+  "endpoint": [
+    "POST /api/v1/auth/login",
+    "PUT /api/v1/users/me/password",
+    "GET /api/v1/bags",
+    "POST /api/v1/users/{id}/password-reset"
+  ],
+  "timestamp": "2026-11-03T12:39:37.422Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "139****0001",
+      "password": "***",
+      "captchaId": "fc43b52a-8174-428e-9683-575b598ea281",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "token": "***",
+        "expiresIn": 7200,
+        "user": {
+          "id": 4,
+          "phone": "139****0001",
+          "nickname": "演示用户",
+          "role": "USER",
+          "mustChangePassword": false
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/users?phone=139****0001&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 4,
+                "phone": "139****0001",
+                "nickname": "演示用户",
+                "role": "USER",
+                "status": "ENABLED",
+                "mustChangePassword": false,
+                "lastLoginAt": "2026-11-03 19:40:34",
+                "createdAt": "2026-11-03 16:10:21"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/users/4/password-reset",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "id": 4,
+            "phone": "139****0001",
+            "initialPassword": "***"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "bcb85468-623a-4419-aec7-3659e19714d1",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "139****0001",
+          "password": "***",
+          "captchaId": "bcb85468-623a-4419-aec7-3659e19714d1",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 4,
+              "phone": "139****0001",
+              "nickname": "演示用户",
+              "role": "USER",
+              "mustChangePassword": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags?pageNum=1&pageSize=1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 1006,
+          "message": "须先修改初始密码"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/api/v1/users/me/password",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "oldPassword": "***",
+          "newPassword": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "fc43b52a-8174-428e-9683-575b598ea281",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "139****0001",
+          "password": "***",
+          "captchaId": "fc43b52a-8174-428e-9683-575b598ea281",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 4,
+              "phone": "139****0001",
+              "nickname": "演示用户",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "再次运行：平台可查到该账号",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "再次运行：平台重置初始口令：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "再次运行：平台重置初始口令：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "api-demoUser：须先改密时业务接口返回 1006",
+      "expected": [
+        403,
+        1006
+      ],
+      "actual": [
+        403,
+        1006
+      ],
+      "pass": true
+    },
+    {
+      "name": "api-demoUser：改密成功",
+      "expected": [
+        200,
+        0
+      ],
+      "actual": [
+        200,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "api-demoUser：改密后 mustChangePassword=false",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "角色为用户",
+      "expected": "USER",
+      "actual": "USER",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,14 +1,18 @@
 package com.sems.unit.security;
 
 import com.sems.security.TokenBlacklist;
+import io.lettuce.core.RedisCommandExecutionException;
+import io.lettuce.core.RedisException;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.redis.RedisConnectionFailureException;
+import org.springframework.data.redis.RedisSystemException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 
 import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -45,6 +49,25 @@ class TokenBlacklistTest {
         when(redis.hasKey(anyString())).thenThrow(new RedisConnectionFailureException("down"));
 
         assertThat(new TokenBlacklist(redis).isDenied("jti-1")).isFalse();
+    }
+
+    @Test
+    void rejectedCommandWhileDisconnectedFailsOpen() {
+        StringRedisTemplate redis = mock(StringRedisTemplate.class);
+        when(redis.hasKey(anyString())).thenThrow(new RedisSystemException("断线",
+                new RedisException("Currently not connected. Commands are rejected.")));
+
+        assertThat(new TokenBlacklist(redis).isDenied("jti-1")).isFalse();
+    }
+
+    @Test
+    void serverErrorReplyIsNotSwallowed() {
+        StringRedisTemplate redis = mock(StringRedisTemplate.class);
+        when(redis.hasKey(anyString())).thenThrow(new RedisSystemException("ERR",
+                new RedisCommandExecutionException("ERR")));
+
+        assertThatThrownBy(() -> new TokenBlacklist(redis).isDenied("jti-1"))
+                .isInstanceOf(RedisSystemException.class);
     }
 
     @Test

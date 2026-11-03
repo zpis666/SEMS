@@ -8,7 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
-/** 订单筛选（A36 管理侧，A34 仅用 status）。时间按 borrowed_at 过滤。 */
+/** 订单筛选，A34（我的订单）与 A36（订单查询）共用。时间按 borrowed_at 过滤。 */
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class OrderQuery extends PageQuery {
@@ -26,7 +26,7 @@ public class OrderQuery extends PageQuery {
     /** true 即 overdue_flag=1。 */
     private Boolean overdue;
 
-    /** 平台可选；站管忽略，强制本站相关。 */
+    /** 借、还、回收站点之一匹配。A36 中站管忽略此参数，强制本站相关。 */
     private Long stationId;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)

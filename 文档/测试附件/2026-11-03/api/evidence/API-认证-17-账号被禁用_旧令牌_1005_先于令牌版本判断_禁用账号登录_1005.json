@@ -1,0 +1,251 @@
+{
+  "id": "API-认证-17",
+  "title": "账号被禁用：旧令牌 → 1005（先于令牌版本判断）；禁用账号登录 → 1005",
+  "endpoint": [
+    "PUT /api/v1/users/{id}/status",
+    "GET /api/v1/users/me",
+    "POST /api/v1/auth/login"
+  ],
+  "timestamp": "2026-11-03T12:40:37.474Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****1060",
+      "password": "***",
+      "captchaId": "a82d8ee4-a565-46f2-9c5b-c0f2254655ad",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "code": 1005,
+      "message": "账号已禁用"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "d1048333-6869-4777-a060-806070b9691b",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****1060",
+          "password": "***",
+          "nickname": "禁用用户",
+          "captchaId": "d1048333-6869-4777-a060-806070b9691b",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "474a556f-7631-4046-86e9-e20649471e5a",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****1060",
+          "password": "***",
+          "captchaId": "474a556f-7631-4046-86e9-e20649471e5a",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9373,
+              "phone": "136****1060",
+              "nickname": "禁用用户",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/api/v1/users/9373/status",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "DISABLED"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/users/me",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1005,
+          "message": "账号已禁用"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "a82d8ee4-a565-46f2-9c5b-c0f2254655ad",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****1060",
+          "password": "***",
+          "captchaId": "a82d8ee4-a565-46f2-9c5b-c0f2254655ad",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1005,
+          "message": "账号已禁用"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "平台禁用账号：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "平台禁用账号：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "禁用后旧令牌访问：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "禁用后旧令牌访问：业务码 code",
+      "expected": 1005,
+      "actual": 1005,
+      "pass": true
+    },
+    {
+      "name": "禁用账号登录（密码正确）：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "禁用账号登录（密码正确）：业务码 code",
+      "expected": 1005,
+      "actual": 1005,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

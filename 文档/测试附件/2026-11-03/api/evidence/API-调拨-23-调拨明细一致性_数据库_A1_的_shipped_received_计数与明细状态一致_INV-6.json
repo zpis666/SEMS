@@ -1,0 +1,29 @@
+{
+  "id": "API-调拨-23",
+  "title": "调拨明细一致性（数据库）：A1 的 shipped/received 计数与明细状态一致（INV-6）",
+  "endpoint": "GET /api/v1/allocations/{id}",
+  "timestamp": "2026-11-03T12:44:46.979Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "已出库数 = 明细数",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "已核收数 = RECEIVED 明细数",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "LOST 明细 = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

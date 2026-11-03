@@ -1,0 +1,36 @@
+{
+  "id": "ST-03-02",
+  "title": "令牌伪造：篡改载荷 role=PLATFORM_ADMIN，并用正确密钥重签（与 sys_user 角色不一致） → 1001",
+  "endpoint": "GET /users/me",
+  "timestamp": "2026-11-03T09:45:23.702Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/v1/users/me",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "code": 1001,
+      "message": "未登录或令牌无效"
+    }
+  },
+  "assertions": [
+    {
+      "name": "HTTP 401 / code 1001",
+      "expected": {
+        "status": 401,
+        "code": 1001
+      },
+      "actual": {
+        "status": 401,
+        "code": 1001
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

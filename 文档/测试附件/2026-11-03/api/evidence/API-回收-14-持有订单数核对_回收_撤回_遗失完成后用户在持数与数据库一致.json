@@ -1,0 +1,161 @@
+{
+  "id": "API-回收-14",
+  "title": "持有订单数核对：回收/撤回/遗失完成后用户在持数与数据库一致",
+  "endpoint": "GET /api/v1/orders/mine",
+  "timestamp": "2026-11-03T12:42:41.024Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "orderNo": "OD202611032042406995",
+            "orderType": "PICKUP",
+            "status": "RETURNING",
+            "bagCode": "SJB-L-2611-00287-Q",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "returnStationId": 2,
+            "overdueFlag": false,
+            "pickupCodes": "IJ90",
+            "parcelCount": 1,
+            "borrowedAt": "2026-11-03 20:42:40",
+            "startedAt": "2026-11-03 20:42:40",
+            "returnDeclaredAt": "2026-11-03 20:42:40"
+          },
+          {
+            "orderNo": "OD202611032042408240",
+            "orderType": "PICKUP",
+            "status": "LOST",
+            "bagCode": "SJB-L-2611-00286-E",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "pickupCodes": "GH78",
+            "parcelCount": 1,
+            "lostReason": "接口测试：找回用例；已找回：2026-11-03 20:42:40 东区站",
+            "borrowedAt": "2026-10-19 20:42:40",
+            "startedAt": "2026-11-03 20:42:40",
+            "lostAt": "2026-11-03 20:42:40"
+          },
+          {
+            "orderNo": "OD202611032042409983",
+            "orderType": "PICKUP",
+            "status": "FINISHED",
+            "bagCode": "SJB-L-2611-00284-R",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "recycleStationId": 1,
+            "overdueFlag": false,
+            "pickupCodes": "KL12",
+            "parcelCount": 1,
+            "borrowedAt": "2026-11-03 20:42:40",
+            "startedAt": "2026-11-03 20:42:40",
+            "finishedAt": "2026-11-03 20:42:40"
+          },
+          {
+            "orderNo": "OD202611032042406283",
+            "orderType": "PICKUP",
+            "status": "FINISHED",
+            "bagCode": "SJB-L-2611-00285-4",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "recycleStationId": 1,
+            "overdueFlag": false,
+            "pickupCodes": "EF56",
+            "parcelCount": 1,
+            "borrowedAt": "2026-11-03 20:42:40",
+            "startedAt": "2026-11-03 20:42:40",
+            "finishedAt": "2026-11-03 20:42:40"
+          },
+          {
+            "orderNo": "OD202611032042409104",
+            "orderType": "SEND",
+            "status": "FINISHED",
+            "bagCode": "SJB-L-2611-00283-F",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "returnStationId": 1,
+            "recycleStationId": 1,
+            "overdueFlag": false,
+            "expressCompany": "ZTO",
+            "trackingNo": "ZT***KZ",
+            "recipientName": "王五",
+            "recipientPhoneMask": "137****1111",
+            "borrowedAt": "2026-11-03 20:42:40",
+            "startedAt": "2026-11-03 20:42:40",
+            "returnDeclaredAt": "2026-11-03 20:42:40",
+            "finishedAt": "2026-11-03 20:42:40"
+          },
+          {
+            "orderNo": "OD202611032042390808",
+            "orderType": "PICKUP",
+            "status": "FINISHED",
+            "bagCode": "SJB-L-2611-00282-5",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "recycleStationId": 1,
+            "overdueFlag": false,
+            "pickupCodes": "CD34",
+            "parcelCount": 2,
+            "borrowedAt": "2026-11-03 20:42:39",
+            "startedAt": "2026-11-03 20:42:40",
+            "finishedAt": "2026-11-03 20:42:40"
+          },
+          {
+            "orderNo": "OD202611032042392636",
+            "orderType": "PICKUP",
+            "status": "CANCELLED",
+            "bagCode": "SJB-L-2611-00281-T",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "recycleStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:39",
+            "cancelledAt": "2026-11-03 20:42:39"
+          },
+          {
+            "orderNo": "OD202611032042396559",
+            "orderType": "PICKUP",
+            "status": "FINISHED",
+            "bagCode": "SJB-L-2611-00280-G",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "returnStationId": 2,
+            "recycleStationId": 2,
+            "overdueFlag": false,
+            "pickupCodes": "AB12",
+            "parcelCount": 1,
+            "borrowedAt": "2026-11-03 20:42:39",
+            "startedAt": "2026-11-03 20:42:39",
+            "returnDeclaredAt": "2026-11-03 20:42:39",
+            "finishedAt": "2026-11-03 20:42:39"
+          }
+        ],
+        "total": 8,
+        "pageNum": 1,
+        "pageSize": 10,
+        "holdingCount": 1
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "在持 = 1（仅 o7 RETURNING）",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

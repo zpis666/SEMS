@@ -1,0 +1,41 @@
+# 对照实验：add_header 带与不带 always（一次性容器 nginx:stable-alpine，仅 127.0.0.1:18099，实验后已删除）
+# 日期：2026-11-03；命令：curl.exe -s -o NUL -D - http://127.0.0.1:18099<path> | grep -E '^HTTP/|^X-Plain|^X-Always'
+# 结论：不带 always 的 add_header 不随 404（nginx 自生成）、500、429 响应发出；带 always 则发出。try_files 把 /v3/api-docs 回退为 200。
+
+== /plain/missing
+HTTP/1.1 404 Not Found
+== /always/missing
+HTTP/1.1 404 Not Found
+X-Always: 1
+== /err-plain/x
+HTTP/1.1 500 Internal Server Error
+== /err-always/x
+HTTP/1.1 500 Internal Server Error
+X-Always: 1
+== /lim-plain/a
+HTTP/1.1 404 Not Found
+== /lim-plain/b
+HTTP/1.1 404 Not Found
+== /lim-always/a
+HTTP/1.1 404 Not Found
+X-Always: 1
+== /lim-always/b
+HTTP/1.1 404 Not Found
+X-Always: 1
+== /v3/api-docs
+HTTP/1.1 200 OK
+== /lim-plain/1
+HTTP/1.1 404 Not Found
+== /lim-plain/2
+HTTP/1.1 404 Not Found
+== /lim-plain/3
+HTTP/1.1 429 Too Many Requests
+== /lim-always/1
+HTTP/1.1 404 Not Found
+X-Always: 1
+== /lim-always/2
+HTTP/1.1 404 Not Found
+X-Always: 1
+== /lim-always/3
+HTTP/1.1 429 Too Many Requests
+X-Always: 1

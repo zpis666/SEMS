@@ -1,0 +1,306 @@
+{
+  "id": "API-调拨-09",
+  "title": "出库（T14，分次）：源站出库 E1、E2 → IN_TRANSIT，两只 TRANSFERRING，源站库存 −2",
+  "endpoint": "POST /api/v1/allocations/{id}/dispatch",
+  "timestamp": "2026-11-03T12:44:46.045Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "stationId": 1,
+        "counts": {
+          "PENDING_IN": 2,
+          "IDLE": 158,
+          "DELIVERING": 51,
+          "RECYCLING": 51,
+          "TRANSFERRING": 2,
+          "REPAIRING": 10,
+          "SCRAPPED": 40,
+          "LOST": 17
+        },
+        "available": 158,
+        "warnThreshold": 10,
+        "belowWarning": false
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 2,
+              "IDLE": 160,
+              "DELIVERING": 51,
+              "RECYCLING": 51,
+              "TRANSFERRING": 0,
+              "REPAIRING": 10,
+              "SCRAPPED": 40,
+              "LOST": 17
+            },
+            "available": 160,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28/dispatch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00289-D",
+            "SJB-L-2611-00290-R"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 2,
+            "success": 2,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00289-D",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00290-R",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/allocations/28",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "id": 28,
+              "allocationNo": "AL202611030021",
+              "fromStationId": 1,
+              "toStationId": 2,
+              "plannedCount": 3,
+              "shippedCount": 2,
+              "receivedCount": 0,
+              "status": "IN_TRANSIT",
+              "dispatchFinished": false,
+              "dispatchedAt": "2026-11-03 20:44:45",
+              "remark": "接口测试调拨",
+              "createdAt": "2026-11-03 20:44:45"
+            },
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00289-D",
+                "status": "SHIPPED",
+                "shippedAt": "2026-11-03 20:44:45"
+              },
+              {
+                "bagCode": "SJB-L-2611-00290-R",
+                "status": "SHIPPED",
+                "shippedAt": "2026-11-03 20:44:45"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00289-D",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00289-D",
+            "spec": "L",
+            "status": "TRANSFERRING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8683,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030239",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00290-R",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00290-R",
+            "spec": "L",
+            "status": "TRANSFERRING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8684,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030239",
+            "createdAt": "2026-11-03 20:44:45",
+            "updatedAt": "2026-11-03 20:44:45"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 2,
+              "IDLE": 158,
+              "DELIVERING": 51,
+              "RECYCLING": 51,
+              "TRANSFERRING": 2,
+              "REPAIRING": 10,
+              "SCRAPPED": 40,
+              "LOST": 17
+            },
+            "available": 158,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "出库：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "出库：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "批次 success=2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "调拨单 IN_TRANSIT",
+      "expected": "IN_TRANSIT",
+      "actual": "IN_TRANSIT",
+      "pass": true
+    },
+    {
+      "name": "已出库 2",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "袋 1 TRANSFERRING",
+      "expected": "TRANSFERRING",
+      "actual": "TRANSFERRING",
+      "pass": true
+    },
+    {
+      "name": "袋 2 TRANSFERRING",
+      "expected": "TRANSFERRING",
+      "actual": "TRANSFERRING",
+      "pass": true
+    },
+    {
+      "name": "东区可用库存 −2",
+      "expected": -2,
+      "actual": -2,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

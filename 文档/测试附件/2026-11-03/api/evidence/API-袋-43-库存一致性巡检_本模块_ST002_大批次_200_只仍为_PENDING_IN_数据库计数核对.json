@@ -1,0 +1,17 @@
+{
+  "id": "API-袋-43",
+  "title": "库存一致性巡检（本模块）：ST002 大批次 200 只仍为 PENDING_IN，数据库计数核对",
+  "endpoint": "GET /api/v1/bags",
+  "timestamp": "2026-11-03T12:41:42.606Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "数据库：批次内 PENDING_IN = 200",
+      "expected": "200",
+      "actual": "200",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

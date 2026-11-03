@@ -1,0 +1,137 @@
+{
+  "id": "API-盘点-08",
+  "title": "盘点记录查询：站管仅见本站；东区站管查站点 C → 收敛为本站（不泄露 C 的记录）；用户 → 2001",
+  "endpoint": "GET /api/v1/inventory-checks",
+  "timestamp": "2026-11-03T12:44:45.623Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/inventory-checks?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/inventory-checks?pageNum=1&pageSize=100",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [],
+            "total": 0,
+            "pageNum": 1,
+            "pageSize": 100
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/inventory-checks?stationId=297&pageNum=1&pageSize=100",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [],
+            "total": 0,
+            "pageNum": 1,
+            "pageSize": 100
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/inventory-checks?pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "西区站管查询：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "西区站管查询：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "西区站管结果不含站点 C 的盘点",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "东区站管带 C 的 stationId：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "东区站管带 C 的 stationId：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "返回记录不含站点 C（数据不越权）",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "用户查盘点：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "用户查盘点：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

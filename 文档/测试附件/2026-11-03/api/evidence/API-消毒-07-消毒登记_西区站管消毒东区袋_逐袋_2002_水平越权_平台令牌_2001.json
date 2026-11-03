@@ -1,0 +1,159 @@
+{
+  "id": "API-消毒-07",
+  "title": "消毒登记：西区站管消毒东区袋 → 逐袋 2002（水平越权）；平台令牌 → 2001",
+  "endpoint": "POST /api/v1/disinfections",
+  "timestamp": "2026-11-03T12:42:41.735Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/disinfections",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "method": "UV",
+      "items": [
+        {
+          "bagCode": "SJB-M-2611-08358-A",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "method": "SPRAY",
+          "items": [
+            {
+              "bagCode": "SJB-M-2611-08358-A",
+              "result": "PASS"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "DS202611030488",
+            "total": 1,
+            "success": 0,
+            "failed": 1,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-08358-A",
+                "success": false,
+                "code": 2002,
+                "message": "无数据权限"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2611-08358-A",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-08358-A",
+            "spec": "M",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8680,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030236",
+            "createdAt": "2026-11-03 20:42:41",
+            "updatedAt": "2026-11-03 20:42:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/disinfections",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "method": "UV",
+          "items": [
+            {
+              "bagCode": "SJB-M-2611-08358-A",
+              "result": "PASS"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "逐袋结果 code = 2002",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    },
+    {
+      "name": "袋仍 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    },
+    {
+      "name": "平台登记消毒：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "平台登记消毒：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

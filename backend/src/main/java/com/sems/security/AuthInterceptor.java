@@ -41,6 +41,8 @@ public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+        // 0. 清除本线程残留的身份：上一请求在第 6~8 步抛异常时 afterCompletion 不会执行（D-SEC-01）
+        CurrentUser.clear();
         // 1. 非控制器方法（静态资源、错误页）放行；记录耗时起点，并把 @AuditLog 交给安全事件审计
         if (!(handler instanceof HandlerMethod method)) {
             return true;

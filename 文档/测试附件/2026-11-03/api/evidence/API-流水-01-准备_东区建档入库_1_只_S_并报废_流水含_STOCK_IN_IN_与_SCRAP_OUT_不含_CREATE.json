@@ -1,0 +1,180 @@
+{
+  "id": "API-流水-01",
+  "title": "准备：东区建档入库 1 只（S）并报废 → 流水含 STOCK_IN（IN）与 SCRAP（OUT），不含 CREATE",
+  "endpoint": [
+    "POST /api/v1/bags/batch",
+    "POST /api/v1/bags/stock-in",
+    "POST /api/v1/bags/{bagCode}/scrap"
+  ],
+  "timestamp": "2026-11-03T12:44:47.111Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-00036-N",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-S-2611-00036-N",
+        "spec": "S",
+        "status": "SCRAPPED",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8687,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030240",
+        "createdAt": "2026-11-03 20:44:47",
+        "updatedAt": "2026-11-03 20:44:47"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/batch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationId": 1,
+          "spec": "S",
+          "count": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "batchNo": "BB202611030240",
+            "count": 1,
+            "bagCodes": [
+              "SJB-S-2611-00036-N"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-S-2611-00036-N"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-S-2611-00036-N",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-00036-N/scrap",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "reason": "流水用例报废"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-00036-N",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-S-2611-00036-N",
+            "spec": "S",
+            "status": "SCRAPPED",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8687,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030240",
+            "createdAt": "2026-11-03 20:44:47",
+            "updatedAt": "2026-11-03 20:44:47"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "报废：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "报废：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "袋 SCRAPPED",
+      "expected": "SCRAPPED",
+      "actual": "SCRAPPED",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

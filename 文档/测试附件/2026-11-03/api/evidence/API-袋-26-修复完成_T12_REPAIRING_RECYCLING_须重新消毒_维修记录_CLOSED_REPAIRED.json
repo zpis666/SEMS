@@ -1,0 +1,169 @@
+{
+  "id": "API-袋-26",
+  "title": "修复完成（T12）：REPAIRING → RECYCLING（须重新消毒）；维修记录 CLOSED / REPAIRED",
+  "endpoint": "POST /api/v1/bags/{bagCode}/repair-complete",
+  "timestamp": "2026-11-03T12:41:41.919Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/maintenance-records?bagCode=SJB-L-2611-00264-7&type=REPAIR&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 84,
+            "bagId": 8453,
+            "bagCode": "SJB-L-2611-00264-7",
+            "stationId": 1,
+            "type": "REPAIR",
+            "description": "外壳破损",
+            "status": "CLOSED",
+            "result": "REPAIRED",
+            "reporterId": 2,
+            "handlerId": 2,
+            "closedAt": "2026-11-03 20:41:41",
+            "createdAt": "2026-11-03 20:41:41",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00264-7/repair-complete",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "remark": "已修复"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00264-7",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00264-7",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8453,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030228",
+            "createdAt": "2026-11-03 20:41:37",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/maintenance-records?bagCode=SJB-L-2611-00264-7&type=REPAIR&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 84,
+                "bagId": 8453,
+                "bagCode": "SJB-L-2611-00264-7",
+                "stationId": 1,
+                "type": "REPAIR",
+                "description": "外壳破损",
+                "status": "CLOSED",
+                "result": "REPAIRED",
+                "reporterId": 2,
+                "handlerId": 2,
+                "closedAt": "2026-11-03 20:41:41",
+                "createdAt": "2026-11-03 20:41:41",
+                "updatedAt": "2026-11-03 20:41:41"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "修复完成：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "修复完成：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "状态 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    },
+    {
+      "name": "维修记录 CLOSED",
+      "expected": "CLOSED",
+      "actual": "CLOSED",
+      "pass": true
+    },
+    {
+      "name": "维修结果 REPAIRED",
+      "expected": "REPAIRED",
+      "actual": "REPAIRED",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

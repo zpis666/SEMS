@@ -1,0 +1,36 @@
+{
+  "id": "API-袋-17",
+  "title": "流转追溯：他站站管（西区）→ 2002（403）",
+  "endpoint": "GET /api/v1/bags/{bagCode}/trace",
+  "timestamp": "2026-11-03T12:41:41.453Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V/trace",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2002,
+      "message": "无数据权限"
+    }
+  },
+  "assertions": [
+    {
+      "name": "他站追溯：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "他站追溯：业务码 code",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

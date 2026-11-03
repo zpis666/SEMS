@@ -1,0 +1,36 @@
+{
+  "id": "API-袋-09",
+  "title": "按批次下载二维码：站管令牌 → 2001（403）",
+  "endpoint": "GET /api/v1/bags/qrcodes",
+  "timestamp": "2026-11-03T12:41:40.971Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/qrcodes?batchNo=BB202611030230",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "assertions": [
+    {
+      "name": "站管下载：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "站管下载：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

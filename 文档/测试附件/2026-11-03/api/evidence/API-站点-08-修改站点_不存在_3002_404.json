@@ -1,0 +1,44 @@
+{
+  "id": "API-站点-08",
+  "title": "修改站点：不存在 → 3002（404）",
+  "endpoint": "PUT /api/v1/stations/{id}",
+  "timestamp": "2026-11-03T12:41:37.534Z",
+  "request": {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8080/api/v1/stations/999999999",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "stationCode": "AQ000001",
+      "name": "api-不存在-309951",
+      "address": "x",
+      "openHours": "",
+      "warnThreshold": 1
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "code": 3002,
+      "message": "站点不存在"
+    }
+  },
+  "assertions": [
+    {
+      "name": "站点不存在：HTTP 状态",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "name": "站点不存在：业务码 code",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

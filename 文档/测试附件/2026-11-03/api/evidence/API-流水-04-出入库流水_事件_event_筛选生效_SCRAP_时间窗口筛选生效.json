@@ -1,0 +1,159 @@
+{
+  "id": "API-流水-04",
+  "title": "出入库流水：事件 event 筛选生效（SCRAP）；时间窗口筛选生效",
+  "endpoint": "GET /api/v1/stock-records",
+  "timestamp": "2026-11-03T12:44:47.221Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stock-records?beginTime=2099-01-01T00%3A00%3A00&endTime=2099-12-31T23%3A59%3A59&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [],
+        "total": 0,
+        "pageNum": 1,
+        "pageSize": 20
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?event=SCRAP&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "SCRAP",
+                "fromStatus": "IDLE",
+                "toStatus": "SCRAPPED",
+                "direction": "OUT",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "MAINTENANCE",
+                "refNo": "92"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?beginTime=2026-11-03T19%3A44%3A47&endTime=2026-11-03T21%3A44%3A47&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "SCRAP",
+                "fromStatus": "IDLE",
+                "toStatus": "SCRAPPED",
+                "direction": "OUT",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "MAINTENANCE",
+                "refNo": "92"
+              },
+              {
+                "createdAt": "2026-11-03 20:44:47",
+                "bagCode": "SJB-S-2611-00036-N",
+                "event": "STOCK_IN",
+                "fromStatus": "PENDING_IN",
+                "toStatus": "IDLE",
+                "direction": "IN",
+                "stationId": 1,
+                "operatorId": 2,
+                "operatorRole": "STATION_ADMIN",
+                "refType": "NONE"
+              }
+            ],
+            "total": 2,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stock-records?beginTime=2099-01-01T00%3A00%3A00&endTime=2099-12-31T23%3A59%3A59&bagCode=SJB-S-2611-00036-N&pageNum=1&pageSize=20",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [],
+            "total": 0,
+            "pageNum": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "按事件 SCRAP：1 条",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "时间窗口含 2 条",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "未来窗口 0 条",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

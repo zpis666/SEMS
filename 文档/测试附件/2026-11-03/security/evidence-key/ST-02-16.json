@@ -1,0 +1,165 @@
+{
+  "id": "ST-02-16",
+  "title": "站 B 的 IDLE 袋由站管 A 调拨出库 → 不得成功（逐袋 2002），袋状态保持 IDLE",
+  "endpoint": [
+    "POST /bags/stock-in",
+    "POST /allocations/{id}/dispatch"
+  ],
+  "timestamp": "2026-11-03T09:45:23.634Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/v1/bags/SJB-M-2611-01470-0",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-M-2611-01470-0",
+        "spec": "M",
+        "status": "IDLE",
+        "stationId": 120,
+        "stationName": "sec-6c953d-B",
+        "borrowable": true,
+        "id": 1600,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030016",
+        "createdAt": "2026-11-03 17:45:06",
+        "updatedAt": "2026-11-03 17:45:23"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-01470-0"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-01470-0",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/allocations/16/dispatch",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-M-2611-01470-0"
+          ],
+          "finish": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 0,
+            "failed": 1,
+            "items": [
+              {
+                "bagCode": "SJB-M-2611-01470-0",
+                "success": false,
+                "code": 2002,
+                "message": "无数据权限"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags/SJB-M-2611-01470-0",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-M-2611-01470-0",
+            "spec": "M",
+            "status": "IDLE",
+            "stationId": 120,
+            "stationName": "sec-6c953d-B",
+            "borrowable": true,
+            "id": 1600,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030016",
+            "createdAt": "2026-11-03 17:45:06",
+            "updatedAt": "2026-11-03 17:45:23"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "前置：站管 B 入库成功（IDLE）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "站管 A 出库该袋：逐袋结果 code 2002",
+      "expected": 2002,
+      "actual": 2002,
+      "pass": true
+    },
+    {
+      "name": "袋状态仍为 IDLE（未被调拨出库）",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,456 @@
+{
+  "id": "API-订单-02",
+  "title": "扫码取袋（PICKUP）成功：订单 PENDING_USE，袋 DELIVERING，本站可用库存 −1，在持袋数 1",
+  "endpoint": [
+    "POST /api/v1/orders",
+    "GET /api/v1/orders/mine"
+  ],
+  "timestamp": "2026-11-03T12:41:43.761Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "orderNo": "OD202611032041433634",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00268-G",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 10,
+        "holdingCount": 1
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "34b2d49e-b94c-42e6-883d-9823874494aa",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2752",
+          "password": "***",
+          "nickname": "取袋用户甲",
+          "captchaId": "34b2d49e-b94c-42e6-883d-9823874494aa",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "fc28d104-00e4-4df9-8bed-49ac1738935a",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2752",
+          "password": "***",
+          "captchaId": "fc28d104-00e4-4df9-8bed-49ac1738935a",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9382,
+              "phone": "136****2752",
+              "nickname": "取袋用户甲",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "7831c1e1-7137-4dcc-952d-6360cf47262c",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****0489",
+          "password": "***",
+          "nickname": "取袋用户乙",
+          "captchaId": "7831c1e1-7137-4dcc-952d-6360cf47262c",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "5981effb-89c7-49f1-83d1-8241f7d996c9",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****0489",
+          "password": "***",
+          "captchaId": "5981effb-89c7-49f1-83d1-8241f7d996c9",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9383,
+              "phone": "136****0489",
+              "nickname": "取袋用户乙",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 2,
+              "IDLE": 158,
+              "DELIVERING": 46,
+              "RECYCLING": 45,
+              "TRANSFERRING": 0,
+              "REPAIRING": 9,
+              "SCRAPPED": 39,
+              "LOST": 16
+            },
+            "available": 158,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00268-G",
+          "orderType": "PICKUP",
+          "clientRequestId": "fb92b26c-7a4b-4f0b-9644-79f6968d2875"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032041433634",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00268-G",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:41:43"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00268-G",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00268-G",
+            "spec": "L",
+            "status": "DELIVERING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8658,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030234",
+            "createdAt": "2026-11-03 20:41:42",
+            "updatedAt": "2026-11-03 20:41:43"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 2,
+              "IDLE": 157,
+              "DELIVERING": 47,
+              "RECYCLING": 45,
+              "TRANSFERRING": 0,
+              "REPAIRING": 9,
+              "SCRAPPED": 39,
+              "LOST": 16
+            },
+            "available": 157,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041433634",
+                "orderType": "PICKUP",
+                "status": "PENDING_USE",
+                "bagCode": "SJB-L-2611-00268-G",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "borrowedAt": "2026-11-03 20:41:43"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10,
+            "holdingCount": 1
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "订单号格式 OD+14位时间+4位随机",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "状态 PENDING_USE",
+      "expected": "PENDING_USE",
+      "actual": "PENDING_USE",
+      "pass": true
+    },
+    {
+      "name": "袋码",
+      "expected": "SJB-L-2611-00268-G",
+      "actual": "SJB-L-2611-00268-G",
+      "pass": true
+    },
+    {
+      "name": "袋状态 DELIVERING",
+      "expected": "DELIVERING",
+      "actual": "DELIVERING",
+      "pass": true
+    },
+    {
+      "name": "可用库存 −1",
+      "expected": -1,
+      "actual": -1,
+      "pass": true
+    },
+    {
+      "name": "在持袋数 holdingCount = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

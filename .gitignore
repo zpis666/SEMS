@@ -26,3 +26,11 @@ Thumbs.db
 # Claude Code 本地运行文件
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
+
+# 测试资产（SDS 12.9）：原始证据与本地账号/日志不入库；精选结果放 文档/测试附件/
+tests/.local/
+tests/evidence/*
+!tests/evidence/README.md
+tests/perf/results/*
+!tests/perf/results/README.md
+tests/nginx/.certs/

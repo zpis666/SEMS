@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-11-03T21:11:07.2936416+08:00",
+  "redaction": {
+    "textFiles": 351,
+    "jwt": 0,
+    "bearerToken": 0,
+    "unmaskedPassword": 0,
+    "phone": 0,
+    "envSecret": 0,
+    "phoneInFileName": 0,
+    "documentationBearerPrefixMentions": 3
+  },
+  "redactionNote": "Three Markdown files mention the literal scan prefix; no actual Bearer token was found.",
+  "bundles": [
+    {
+      "name": "api",
+      "files": 257,
+      "bytes": 3564244.0,
+      "within5MiB": true
+    },
+    {
+      "name": "baseline",
+      "files": 6,
+      "bytes": 57029.0,
+      "within5MiB": true
+    },
+    {
+      "name": "nginx",
+      "files": 25,
+      "bytes": 979805.0,
+      "within5MiB": true
+    },
+    {
+      "name": "perf",
+      "files": 60,
+      "bytes": 177024.0,
+      "within5MiB": true
+    },
+    {
+      "name": "security",
+      "files": 28,
+      "bytes": 223699.0,
+      "within5MiB": true
+    }
+  ],
+  "api": {
+    "endpointCheckOk": true,
+    "failed": 0,
+    "endpoints": 57,
+    "passed": 251,
+    "consistencyClean": true,
+    "cases": 251
+  },
+  "security": {
+    "cases": 159,
+    "failed": 0,
+    "passed": 159
+  },
+  "nginx": {
+    "failed": 0,
+    "passed": 29,
+    "total": 29
+  },
+  "temporaryListenerCount": 0,
+  "jar_sha256": "870EAFC37D9F2B247826D39FBEAEECD8AC858C226992A484D47D252A2C4A2755",
+  "reportPlaceholderCount": 0
+}

@@ -1,0 +1,38 @@
+{
+  "mode": "borrow",
+  "jtl": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\perf\\results\\20261103-190114-group-2core\\B-group\\borrow\\borrow.jtl",
+  "station": "borrow",
+  "stationId": 217,
+  "bags": 100,
+  "samples": 4076,
+  "failed": 0,
+  "idle": 100,
+  "delivering": 0,
+  "checks": [
+    {
+      "name": "取袋-撤回：全部取样成功（无业务拒绝、无 HTTP 错误）",
+      "pass": true,
+      "detail": {
+        "failed": {}
+      }
+    },
+    {
+      "name": "取袋-撤回：测试结束后 IDLE = 袋数",
+      "pass": true,
+      "advisory": true,
+      "detail": {
+        "idle": 100,
+        "bags": 100
+      }
+    },
+    {
+      "name": "取袋-撤回：测试结束后无残留 DELIVERING",
+      "pass": true,
+      "advisory": true,
+      "detail": {
+        "delivering": 0
+      }
+    }
+  ],
+  "passed": true
+}

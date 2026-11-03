@@ -1,0 +1,17 @@
+{
+  "id": "API-订单-41",
+  "title": "并发 4002 观测记录：burst 结果（来自 API-订单-10）",
+  "endpoint": "POST /api/v1/orders",
+  "timestamp": "2026-11-03T12:41:45.532Z",
+  "request": null,
+  "response": null,
+  "assertions": [
+    {
+      "name": "burst 已执行（至少返回 5 个结果）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

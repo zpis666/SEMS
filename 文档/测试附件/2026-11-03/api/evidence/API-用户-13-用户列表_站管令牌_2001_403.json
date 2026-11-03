@@ -1,0 +1,36 @@
+{
+  "id": "API-用户-13",
+  "title": "用户列表：站管令牌 → 2001（403）",
+  "endpoint": "GET /api/v1/users",
+  "timestamp": "2026-11-03T12:40:38.762Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "assertions": [
+    {
+      "name": "站管访问用户列表：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "站管访问用户列表：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

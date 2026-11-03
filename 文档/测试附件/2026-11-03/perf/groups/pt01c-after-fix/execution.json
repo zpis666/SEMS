@@ -1,0 +1,50 @@
+{
+  "test": "V4 PT-01c 修复后复测",
+  "command": "E:/AI/XiangMu/SEMS/.claude/worktrees/test-regression/tests/perf/run-pt01c.ps1 -CpuMode 2core",
+  "runDirectory": "tests/perf/results/20261103-203223-prod-like-2core-pt01c",
+  "runnerReturnCode": 0,
+  "burstExitCode": 1,
+  "verifyExitCode": 1,
+  "redisRecovery": {
+    "dockerStartExitCode": 0,
+    "scriptHealth": "healthy",
+    "externalFinalState": "running healthy",
+    "verifyPingPong": true,
+    "captchaCode": 0
+  },
+  "burst": {
+    "users": 500,
+    "bags": 100,
+    "successes": 100,
+    "codes": {
+      "0": 100,
+      "4001": 332,
+      "4002": 43,
+      "-1": 25
+    },
+    "p50Ms": 4386,
+    "p95Ms": 5273,
+    "failedChecks": [
+      "首轮（Redis 停止）：其余仅 4001 / 4002"
+    ]
+  },
+  "verify": {
+    "idle": 0,
+    "orders": 100,
+    "consistencyViolations": 0,
+    "redisUnavailableWarnLines": 1093,
+    "errorLines": 0
+  },
+  "transferFailure": {
+    "code": -1,
+    "status": 0,
+    "count": 25,
+    "cause": "request() fetch catch; per-request cause was not persisted, so transport root cause remains unlocated"
+  },
+  "backendShutdown": {
+    "stopped": true,
+    "listenerCount8083": 0,
+    "pidFilePresent": false,
+    "jmeterJavaProcesses": 0
+  }
+}

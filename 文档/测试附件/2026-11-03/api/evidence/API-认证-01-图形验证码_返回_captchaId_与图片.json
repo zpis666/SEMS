@@ -1,0 +1,51 @@
+{
+  "id": "API-认证-01",
+  "title": "图形验证码：返回 captchaId 与图片",
+  "endpoint": "GET /api/v1/auth/captcha",
+  "timestamp": "2026-11-03T12:39:38.404Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "captchaId": "0dad37a6-a8ae-4adb-a583-9ad721271fb3",
+        "imageBase64": "[base64 图片已省略]"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "获取验证码：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "获取验证码：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "captchaId 非空",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "imageBase64 非空",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

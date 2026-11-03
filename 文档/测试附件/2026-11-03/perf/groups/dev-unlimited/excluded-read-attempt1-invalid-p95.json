@@ -1,0 +1,96 @@
+{
+  "file": "E:\\AI\\XiangMu\\SEMS\\.claude\\worktrees\\test-regression\\tests\\perf\\results\\20261103-184324-group-unlimited\\B-group\\read\\read.jtl",
+  "warmupS": 10,
+  "totalSamples": 77095,
+  "measuredSamples": 71664,
+  "windowStart": "2026-11-03T10:47:53.160Z",
+  "windowEnd": "2026-11-03T10:49:53.031Z",
+  "windowS": 119.87,
+  "overall": {
+    "samples": 71664,
+    "errors": 16078,
+    "errorRate": 0.2244,
+    "min": 2,
+    "p50": 86,
+    "p90": 105,
+    "p95": 111,
+    "p99": 130,
+    "max": 194,
+    "mean": 83.1,
+    "throughputPerS": 597.84,
+    "responseCodes": {
+      "200": 55586,
+      "Non HTTP response code: java.net.BindException": 16078
+    }
+  },
+  "labels": {
+    "GET /bags（台账）": {
+      "samples": 17918,
+      "errors": 3920,
+      "errorRate": 0.2188,
+      "min": 2,
+      "p50": 100,
+      "p90": 112,
+      "p95": 122,
+      "p99": 136,
+      "max": 188,
+      "mean": 96.7,
+      "throughputPerS": 149.48,
+      "responseCodes": {
+        "200": 13998,
+        "Non HTTP response code: java.net.BindException": 3920
+      }
+    },
+    "GET /orders/mine": {
+      "samples": 17916,
+      "errors": 4092,
+      "errorRate": 0.2284,
+      "min": 2,
+      "p50": 95,
+      "p90": 109,
+      "p95": 117,
+      "p99": 135,
+      "max": 194,
+      "mean": 93.3,
+      "throughputPerS": 149.46,
+      "responseCodes": {
+        "200": 13824,
+        "Non HTTP response code: java.net.BindException": 4092
+      }
+    },
+    "GET /stations": {
+      "samples": 17916,
+      "errors": 4266,
+      "errorRate": 0.2381,
+      "min": 2,
+      "p50": 69,
+      "p90": 87,
+      "p95": 89,
+      "p99": 98,
+      "max": 169,
+      "mean": 70.5,
+      "throughputPerS": 149.46,
+      "responseCodes": {
+        "200": 13650,
+        "Non HTTP response code: java.net.BindException": 4266
+      }
+    },
+    "GET /stock-records（流水）": {
+      "samples": 17914,
+      "errors": 3800,
+      "errorRate": 0.2121,
+      "min": 2,
+      "p50": 72,
+      "p90": 87,
+      "p95": 89,
+      "p99": 101,
+      "max": 164,
+      "mean": 71.8,
+      "throughputPerS": 149.44,
+      "responseCodes": {
+        "200": 14114,
+        "Non HTTP response code: java.net.BindException": 3800
+      }
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "id": "ST-05-14",
+  "title": "排序白名单：orderBy 注入载荷一律 3001（同接口正常排序仍可用）",
+  "endpoint": "GET /bags",
+  "timestamp": "2026-11-03T09:46:26.480Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=1+OR+1%3D1&pageNum=1&pageSize=5",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "排序字段不合法"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=createdAt%2Cdesc&pageNum=1&pageSize=5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 1605,
+                "bagCode": "SJB-M-2611-01475-K",
+                "spec": "M",
+                "stationId": 122,
+                "stationName": "api-站点C-057054",
+                "status": "IDLE",
+                "useCount": 0,
+                "maxUseCount": 50,
+                "batchNo": "BB202611030084",
+                "createdAt": "2026-11-03 17:45:51"
+              },
+              {
+                "id": 1604,
+                "bagCode": "SJB-M-2611-01474-9",
+                "spec": "M",
+                "stationId": 122,
+                "stationName": "api-站点C-057054",
+                "status": "IDLE",
+                "useCount": 0,
+                "maxUseCount": 50,
+                "batchNo": "BB202611030084",
+                "createdAt": "2026-11-03 17:45:51"
+              },
+              {
+                "id": 1603,
+                "bagCode": "SJB-M-2611-01473-X",
+                "spec": "M",
+                "stationId": 122,
+                "stationName": "api-站点C-057054",
+                "status": "IDLE",
+                "useCount": 0,
+                "maxUseCount": 50,
+                "batchNo": "BB202611030084",
+                "createdAt": "2026-11-03 17:45:51"
+              },
+              {
+                "id": 1602,
+                "bagCode": "SJB-M-2611-01472-L",
+                "spec": "M",
+                "stationId": 122,
+                "stationName": "api-站点C-057054",
+                "status": "IDLE",
+                "useCount": 0,
+                "maxUseCount": 50,
+                "batchNo": "BB202611030084",
+                "createdAt": "2026-11-03 17:45:51"
+              },
+              {
+                "id": 1601,
+                "bagCode": "SJB-M-2611-01471-A",
+                "spec": "M",
+                "stationId": 120,
+                "stationName": "sec-6c953d-B",
+                "status": "PENDING_IN",
+                "useCount": 0,
+                "maxUseCount": 50,
+                "batchNo": "BB202611030016",
+                "createdAt": "2026-11-03 17:45:06"
+              }
+            ],
+            "total": 1605,
+            "pageNum": 1,
+            "pageSize": 5
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=bag_code%3BDROP+TABLE+bag&pageNum=1&pageSize=5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "排序字段不合法"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=createdAt%2Cdesc%3BDROP+TABLE+bag&pageNum=1&pageSize=5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "排序字段不合法"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=id+desc%2C%28SELECT+SLEEP%285%29%29&pageNum=1&pageSize=5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "排序字段不合法"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=created_at%2Cdesc&pageNum=1&pageSize=5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "排序字段不合法"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8082/api/v1/bags?orderBy=1+OR+1%3D1&pageNum=1&pageSize=5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "排序字段不合法"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "合法排序 code 0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "orderBy=bag_code;DROP TABLE bag：3001（6ms）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "orderBy=createdAt,desc;DROP TABLE bag：3001（6ms）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "orderBy=id desc,(SELECT SLEEP(5))：3001（6ms）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "orderBy=created_at,desc：3001（6ms）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "orderBy=1 OR 1=1：3001（6ms）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

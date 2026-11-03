@@ -1,0 +1,322 @@
+{
+  "id": "API-回收-06",
+  "title": "寄件主链（站点直投回收）：SEND 启用 → 归还至本站 ST001 → 本站回收 → RECYCLING",
+  "endpoint": [
+    "POST /api/v1/orders",
+    "POST /api/v1/orders/{orderNo}/start",
+    "POST /api/v1/orders/{orderNo}/return",
+    "POST /api/v1/recycles"
+  ],
+  "timestamp": "2026-11-03T12:42:40.263Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00283-F",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00283-F",
+        "spec": "L",
+        "status": "RECYCLING",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false,
+        "id": 8673,
+        "useCount": 1,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030235",
+        "createdAt": "2026-11-03 20:42:38",
+        "updatedAt": "2026-11-03 20:42:40"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00283-F",
+          "orderType": "SEND",
+          "clientRequestId": "2357c24d-17f8-47e4-a783-f2b3ba0ee48a"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032042409104",
+            "orderType": "SEND",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00283-F",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042409104/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "expressCompany": "ZTO",
+          "trackingNo": "ZT***KZ",
+          "recipientName": "王五",
+          "recipientPhone": "137****1111"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042409104/return",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "returnStationId": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/recycles",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00283-F"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00283-F",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042409104",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032042409104",
+              "orderType": "SEND",
+              "status": "FINISHED",
+              "bagCode": "SJB-L-2611-00283-F",
+              "userId": 9385,
+              "borrowStationId": 1,
+              "returnStationId": 1,
+              "recycleStationId": 1,
+              "overdueFlag": false,
+              "expressCompany": "ZTO",
+              "trackingNo": "ZT***KZ",
+              "recipientName": "王五",
+              "recipientPhoneMask": "137****1111",
+              "borrowedAt": "2026-11-03 20:42:40",
+              "startedAt": "2026-11-03 20:42:40",
+              "returnDeclaredAt": "2026-11-03 20:42:40",
+              "finishedAt": "2026-11-03 20:42:40"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "START_USE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "DECLARE_RETURN",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "RECYCLE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "RECYCLING",
+                "stationId": 1,
+                "operatorRole": "STATION_ADMIN"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00283-F",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00283-F",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8673,
+            "useCount": 1,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋 SEND：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋 SEND：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "启用 SEND：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "启用 SEND：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "归还至本站：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "归还至本站：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "本站回收：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "本站回收：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "订单 FINISHED",
+      "expected": "FINISHED",
+      "actual": "FINISHED",
+      "pass": true
+    },
+    {
+      "name": "袋 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

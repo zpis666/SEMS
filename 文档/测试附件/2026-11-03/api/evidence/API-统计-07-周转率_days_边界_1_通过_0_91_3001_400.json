@@ -1,0 +1,2208 @@
+{
+  "id": "API-统计-07",
+  "title": "周转率：days 边界 1 通过；0 / 91 → 3001（400）",
+  "endpoint": "GET /api/v1/stats/turnover",
+  "timestamp": "2026-11-03T12:44:47.692Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/stats/turnover?days=91",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "days 须在 1~90 之间"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/turnover?days=1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "stationId": 1,
+              "stationName": "东区站",
+              "finishedCount": 541,
+              "circulatingCount": 271,
+              "turnover": 2
+            },
+            {
+              "stationId": 2,
+              "stationName": "西区站",
+              "finishedCount": 0,
+              "circulatingCount": 26,
+              "turnover": 0
+            },
+            {
+              "stationId": 3,
+              "stationName": "sec-644eb2-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 4,
+              "stationName": "sec-644eb2-B",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 5,
+              "stationName": "sec-644eb2-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 6,
+              "stationName": "冒烟站ADFWBBH",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 7,
+              "stationName": "冒烟站BDFWBBH",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 8,
+              "stationName": "perf-spike-PFMW0FX70Q15",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 9,
+              "stationName": "perf-jmeter-PFMW0FX86M20",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 10,
+              "stationName": "perf-pt01b-PFMW0FX94477",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 11,
+              "stationName": "perf-borrow-PFMW0FXA1W86",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 12,
+              "stationName": "perf-pt02a-PFMW0FXB1A80",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 13,
+              "stationName": "perf-pt02b-PFMW0FXBQQ59",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 14,
+              "stationName": "perf-pt03-PFMW0FXCG146",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 15,
+              "stationName": "perf-pt04-PFMW0FXDDC59",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 16,
+              "stationName": "冒烟站ADFY8L6",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 17,
+              "stationName": "冒烟站BDFY8L6",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 18,
+              "stationName": "冒烟站AMFYRUO",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 19,
+              "stationName": "冒烟站BMFYRUO",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 20,
+              "stationName": "perf-spike-PFMW0FYX4636",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 21,
+              "stationName": "perf-jmeter-PFMW0FYY0798",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 22,
+              "stationName": "perf-pt01b-PFMW0FYYUV33",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 23,
+              "stationName": "perf-borrow-PFMW0FYZPK8",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 24,
+              "stationName": "perf-pt02a-PFMW0FZ0L72",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 25,
+              "stationName": "perf-pt02b-PFMW0FZ1A657",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 26,
+              "stationName": "perf-pt03-PFMW0FZ1YK12",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 27,
+              "stationName": "perf-pt04-PFMW0FZ2VE44",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 28,
+              "stationName": "sec-0eb8db-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 29,
+              "stationName": "sec-0eb8db-B",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 30,
+              "stationName": "sec-0eb8db-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 31,
+              "stationName": "api-站点C-189270",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 32,
+              "stationName": "api-站点D-189270",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 33,
+              "stationName": "api-站点C-744396",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 34,
+              "stationName": "api-站点D-744396",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 35,
+              "stationName": "perf-spike-PFMW0G4EIB66",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 36,
+              "stationName": "perf-jmeter-PFMW0G4FGR88",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 37,
+              "stationName": "perf-pt01b-PFMW0G4HMN31",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 38,
+              "stationName": "perf-borrow-PFMW0G4ISR84",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 39,
+              "stationName": "perf-pt02a-PFMW0G4JT226",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 40,
+              "stationName": "perf-pt02b-PFMW0G4KNO66",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 41,
+              "stationName": "perf-pt03-PFMW0G4LIF32",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 42,
+              "stationName": "perf-pt04-PFMW0G4MIJ32",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 43,
+              "stationName": "api-站点C-236265",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 44,
+              "stationName": "api-站点D-236265",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 45,
+              "stationName": "perf-spike-PFMW0G6CTD59",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 46,
+              "stationName": "perf-jmeter-PFMW0G6DS219",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 47,
+              "stationName": "perf-pt01b-PFMW0G6EQ817",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 48,
+              "stationName": "perf-borrow-PFMW0G6FNI14",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 49,
+              "stationName": "perf-pt02a-PFMW0G6GM720",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 50,
+              "stationName": "perf-pt02b-PFMW0G6HEB55",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 51,
+              "stationName": "perf-pt03-PFMW0G6I6A93",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 52,
+              "stationName": "perf-pt04-PFMW0G6J4K85",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 53,
+              "stationName": "api-站点E-802406",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 54,
+              "stationName": "冒烟站ADG86XH",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 55,
+              "stationName": "冒烟站BDG86XH",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 56,
+              "stationName": "冒烟站AMG8MUE",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 57,
+              "stationName": "冒烟站BMG8MUE",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 58,
+              "stationName": "perf-spike-PFMW0G8SQF21",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 59,
+              "stationName": "perf-jmeter-PFMW0G8U5J45",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 60,
+              "stationName": "perf-pt01b-PFMW0G8VAX55",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 61,
+              "stationName": "perf-borrow-PFMW0G8WKH77",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 62,
+              "stationName": "perf-pt02a-PFMW0G8Y0C92",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 63,
+              "stationName": "perf-pt02b-PFMW0G8Z1N55",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 64,
+              "stationName": "perf-pt03-PFMW0G905879",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 65,
+              "stationName": "perf-pt04-PFMW0G91K155",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 66,
+              "stationName": "api-站点C-738207",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 67,
+              "stationName": "api-站点D-738207",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 68,
+              "stationName": "perf-spike-PFMW0GATVJ83",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 69,
+              "stationName": "perf-jmeter-PFMW0GAV4G41",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 70,
+              "stationName": "perf-pt01b-PFMW0GAW4R15",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 71,
+              "stationName": "perf-borrow-PFMW0GAX0Q87",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 72,
+              "stationName": "perf-pt02a-PFMW0GAXWE22",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 73,
+              "stationName": "perf-pt02b-PFMW0GAYMH96",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 74,
+              "stationName": "perf-pt03-PFMW0GAZBN27",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 75,
+              "stationName": "perf-pt04-PFMW0GB08H31",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 76,
+              "stationName": "api-站点C-681670",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 77,
+              "stationName": "api-站点D-681670",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 78,
+              "stationName": "api-站点C-634032",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 79,
+              "stationName": "api-站点D-634032",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 80,
+              "stationName": "sec-81a523-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 81,
+              "stationName": "sec-81a523-B",
+              "finishedCount": 0,
+              "circulatingCount": 2,
+              "turnover": 0
+            },
+            {
+              "stationId": 82,
+              "stationName": "sec-81a523-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 83,
+              "stationName": "冒烟站ADGLZCR",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 84,
+              "stationName": "冒烟站BDGLZCR",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 85,
+              "stationName": "冒烟站AMGMD4K",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 86,
+              "stationName": "冒烟站BMGMD4K",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 87,
+              "stationName": "api-站点C-818883",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 88,
+              "stationName": "api-站点D-818883",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 89,
+              "stationName": "api-站点E-697262",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 90,
+              "stationName": "冒烟站ADGS675",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 91,
+              "stationName": "冒烟站BDGS675",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 92,
+              "stationName": "冒烟站AMGSILF",
+              "finishedCount": 2,
+              "circulatingCount": 2,
+              "turnover": 1
+            },
+            {
+              "stationId": 93,
+              "stationName": "冒烟站BMGSILF",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 94,
+              "stationName": "api-站点C-487886",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 95,
+              "stationName": "api-站点D-487886",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 96,
+              "stationName": "api-站点E-709691",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 97,
+              "stationName": "sec-e86b01-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 98,
+              "stationName": "sec-e86b01-B",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 99,
+              "stationName": "sec-e86b01-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 100,
+              "stationName": "sec-b32ea6-A",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 101,
+              "stationName": "sec-b32ea6-B",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 102,
+              "stationName": "sec-b32ea6-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 103,
+              "stationName": "sec-2b7e58-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 104,
+              "stationName": "sec-2b7e58-B",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 105,
+              "stationName": "sec-2b7e58-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 106,
+              "stationName": "sec-608150-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 107,
+              "stationName": "sec-608150-B",
+              "finishedCount": 0,
+              "circulatingCount": 2,
+              "turnover": 0
+            },
+            {
+              "stationId": 108,
+              "stationName": "sec-608150-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 109,
+              "stationName": "api-站点C-134445",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 110,
+              "stationName": "api-站点D-134445",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 111,
+              "stationName": "api-站点C-235154",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 112,
+              "stationName": "api-站点D-235154",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 113,
+              "stationName": "sec-3bd012-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 114,
+              "stationName": "sec-3bd012-B",
+              "finishedCount": 0,
+              "circulatingCount": 2,
+              "turnover": 0
+            },
+            {
+              "stationId": 115,
+              "stationName": "sec-3bd012-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 116,
+              "stationName": "api-站点E-761641",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 117,
+              "stationName": "api-站点C-935111",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 118,
+              "stationName": "api-站点D-935111",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 119,
+              "stationName": "sec-6c953d-A",
+              "finishedCount": 0,
+              "circulatingCount": 3,
+              "turnover": 0
+            },
+            {
+              "stationId": 120,
+              "stationName": "sec-6c953d-B",
+              "finishedCount": 0,
+              "circulatingCount": 2,
+              "turnover": 0
+            },
+            {
+              "stationId": 121,
+              "stationName": "sec-6c953d-C",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 122,
+              "stationName": "api-站点C-057054",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 123,
+              "stationName": "api-站点D-057054",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 124,
+              "stationName": "api-站点E-556239",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 125,
+              "stationName": "api-站点C-139953",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 126,
+              "stationName": "api-站点D-139953",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 127,
+              "stationName": "api-站点E-959468",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 128,
+              "stationName": "api-站点C-414679",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 129,
+              "stationName": "api-站点D-414679",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 130,
+              "stationName": "api-站点E-557758",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 131,
+              "stationName": "api-站点C-244452",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 132,
+              "stationName": "api-站点D-244452",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 133,
+              "stationName": "api-站点E-120487",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 134,
+              "stationName": "perf-spike-PFMW0K4R7616",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 135,
+              "stationName": "perf-jmeter-PFMW0K4S5T40",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 136,
+              "stationName": "perf-pt01b-PFMW0K4SZI13",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 137,
+              "stationName": "perf-borrow-PFMW0K4TSZ45",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 138,
+              "stationName": "perf-pt02a-PFMW0K4UMD8",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 139,
+              "stationName": "perf-pt02b-PFMW0K4VA523",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 140,
+              "stationName": "perf-pt03-PFMW0K4VZO61",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 141,
+              "stationName": "perf-pt04-PFMW0K4WVI82",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 142,
+              "stationName": "perf-spike-PFMW0K5ABE7",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 143,
+              "stationName": "perf-jmeter-PFMW0K5B6H87",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 144,
+              "stationName": "perf-pt01b-PFMW0K5BZG52",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 145,
+              "stationName": "perf-borrow-PFMW0K5CRZ55",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 146,
+              "stationName": "perf-pt02a-PFMW0K5DKC5",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 147,
+              "stationName": "perf-pt02b-PFMW0K5E8H16",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 148,
+              "stationName": "perf-pt03-PFMW0K5EW47",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 149,
+              "stationName": "perf-pt04-PFMW0K5FPK77",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 150,
+              "stationName": "perf-spike-PFMW0K7FS666",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 151,
+              "stationName": "perf-jmeter-PFMW0K7GO97",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 152,
+              "stationName": "perf-pt01b-PFMW0K7HHL55",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 153,
+              "stationName": "perf-borrow-PFMW0K7ICN87",
+              "finishedCount": 0,
+              "circulatingCount": 10,
+              "turnover": 0
+            },
+            {
+              "stationId": 154,
+              "stationName": "perf-pt02a-PFMW0K7J6848",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 155,
+              "stationName": "perf-pt02b-PFMW0K7JTZ69",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 156,
+              "stationName": "perf-pt03-PFMW0K7KHW99",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 157,
+              "stationName": "perf-pt04-PFMW0K7LB961",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 158,
+              "stationName": "perf-spike-PFMW0K7VOQ77",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 159,
+              "stationName": "perf-jmeter-PFMW0K7XW995",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 160,
+              "stationName": "perf-pt01b-PFMW0K7ZXX0",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 161,
+              "stationName": "perf-borrow-PFMW0K820Y20",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 162,
+              "stationName": "perf-pt02a-PFMW0K843J47",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 163,
+              "stationName": "perf-pt02b-PFMW0K84RA39",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 164,
+              "stationName": "perf-pt03-PFMW0K85G834",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 165,
+              "stationName": "perf-pt04-PFMW0K868693",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 166,
+              "stationName": "perf-spike-PFMW0K9APZ94",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 167,
+              "stationName": "perf-jmeter-PFMW0K9CTT40",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 168,
+              "stationName": "perf-pt01b-PFMW0K9EV439",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 169,
+              "stationName": "perf-borrow-PFMW0K9GZI84",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 170,
+              "stationName": "perf-pt02a-PFMW0K9IZQ60",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 171,
+              "stationName": "perf-pt02b-PFMW0K9JN159",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 172,
+              "stationName": "perf-pt03-PFMW0K9KA35",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 173,
+              "stationName": "perf-pt04-PFMW0K9L1V67",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 174,
+              "stationName": "perf-spike-PFMW0KAOJP31",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 175,
+              "stationName": "perf-jmeter-PFMW0KAQL222",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 176,
+              "stationName": "perf-pt01b-PFMW0KASN769",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 177,
+              "stationName": "perf-borrow-PFMW0KAUPS93",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 178,
+              "stationName": "perf-pt02a-PFMW0KAWQB89",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 179,
+              "stationName": "perf-pt02b-PFMW0KAXDD97",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 180,
+              "stationName": "perf-pt03-PFMW0KAY0117",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 181,
+              "stationName": "perf-pt04-PFMW0KAYS015",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 182,
+              "stationName": "perf-spike-PFMW0KC2EG22",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 183,
+              "stationName": "perf-jmeter-PFMW0KC4J017",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 184,
+              "stationName": "perf-pt01b-PFMW0KC6LK97",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 185,
+              "stationName": "perf-borrow-PFMW0KC8O554",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 186,
+              "stationName": "perf-pt02a-PFMW0KCATX33",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 187,
+              "stationName": "perf-pt02b-PFMW0KCBI910",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 188,
+              "stationName": "perf-pt03-PFMW0KCC5P30",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 189,
+              "stationName": "perf-pt04-PFMW0KCCXR94",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 190,
+              "stationName": "perf-spike-PFMW0KUTMU73",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 191,
+              "stationName": "perf-jmeter-PFMW0KUVXX20",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 192,
+              "stationName": "perf-pt01b-PFMW0KUY266",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 193,
+              "stationName": "perf-borrow-PFMW0KV01019",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 194,
+              "stationName": "perf-pt02a-PFMW0KV1ZS42",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 195,
+              "stationName": "perf-pt02b-PFMW0KV2MU98",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 196,
+              "stationName": "perf-pt03-PFMW0KV3A592",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 197,
+              "stationName": "perf-pt04-PFMW0KV42H43",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 198,
+              "stationName": "perf-spike-PFMW0KWRS290",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 199,
+              "stationName": "perf-jmeter-PFMW0KWTQE3",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 200,
+              "stationName": "perf-pt01b-PFMW0KWVPL37",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 201,
+              "stationName": "perf-borrow-PFMW0KWXNC80",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 202,
+              "stationName": "perf-pt02a-PFMW0KWZJK30",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 203,
+              "stationName": "perf-pt02b-PFMW0KX06044",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 204,
+              "stationName": "perf-pt03-PFMW0KX0SF92",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 205,
+              "stationName": "perf-pt04-PFMW0KX1K346",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 206,
+              "stationName": "perf-spike-PFMW0KYO9316",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 207,
+              "stationName": "perf-jmeter-PFMW0KYQ5R44",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 208,
+              "stationName": "perf-pt01b-PFMW0KYS4444",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 209,
+              "stationName": "perf-borrow-PFMW0KYTYX61",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 210,
+              "stationName": "perf-pt02a-PFMW0KYVYP17",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 211,
+              "stationName": "perf-pt02b-PFMW0KYWLM76",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 212,
+              "stationName": "perf-pt03-PFMW0KYX8076",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 213,
+              "stationName": "perf-pt04-PFMW0KYXYX88",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 214,
+              "stationName": "perf-spike-PFMW0L0LOC0",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 215,
+              "stationName": "perf-jmeter-PFMW0L0O2A67",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 216,
+              "stationName": "perf-pt01b-PFMW0L0QGL63",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 217,
+              "stationName": "perf-borrow-PFMW0L0SNG6",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 218,
+              "stationName": "perf-pt02a-PFMW0L0USF90",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 219,
+              "stationName": "perf-pt02b-PFMW0L0VFY47",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 220,
+              "stationName": "perf-pt03-PFMW0L0W3G1",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 221,
+              "stationName": "perf-pt04-PFMW0L0WW795",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 222,
+              "stationName": "perf-spike-PFMW0LFIG084",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 223,
+              "stationName": "perf-jmeter-PFMW0LFLKW10",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 224,
+              "stationName": "perf-pt01b-PFMW0LFNY866",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 225,
+              "stationName": "perf-borrow-PFMW0LFQ7C5",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 226,
+              "stationName": "perf-pt02a-PFMW0LFSIZ15",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 227,
+              "stationName": "perf-pt02b-PFMW0LFT9155",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 228,
+              "stationName": "perf-pt03-PFMW0LFU0X29",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 229,
+              "stationName": "perf-pt04-PFMW0LFUWQ15",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 230,
+              "stationName": "perf-pt05-01-PFMW0LKU4891",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 231,
+              "stationName": "perf-pt05-02-PFMW0LKVEH46",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 232,
+              "stationName": "perf-spike-PFMW0LL38H88",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 233,
+              "stationName": "perf-jmeter-PFMW0LL58O14",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 234,
+              "stationName": "perf-pt01b-PFMW0LL73W95",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 235,
+              "stationName": "perf-borrow-PFMW0LL90A50",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 236,
+              "stationName": "perf-pt02a-PFMW0LLAU056",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 237,
+              "stationName": "perf-pt02b-PFMW0LLBI10",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 238,
+              "stationName": "perf-pt03-PFMW0LLC7K77",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 239,
+              "stationName": "perf-pt04-PFMW0LLCYI64",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 240,
+              "stationName": "perf-pt05-01-PFMW0LTF4D67",
+              "finishedCount": 1,
+              "circulatingCount": 1,
+              "turnover": 1
+            },
+            {
+              "stationId": 241,
+              "stationName": "perf-pt05-02-PFMW0LTG8O80",
+              "finishedCount": 1,
+              "circulatingCount": 1,
+              "turnover": 1
+            },
+            {
+              "stationId": 242,
+              "stationName": "perf-pt05-03-PFMW0LTHEG62",
+              "finishedCount": 1,
+              "circulatingCount": 1,
+              "turnover": 1
+            },
+            {
+              "stationId": 243,
+              "stationName": "perf-pt05-04-PFMW0LTIIK7",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 244,
+              "stationName": "perf-pt05-05-PFMW0LTJNC93",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 245,
+              "stationName": "perf-pt05-06-PFMW0LTKQN83",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 246,
+              "stationName": "perf-pt05-07-PFMW0LTLUR2",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 247,
+              "stationName": "perf-pt05-08-PFMW0LTMZZ40",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 248,
+              "stationName": "perf-pt05-09-PFMW0LTO3F81",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 249,
+              "stationName": "perf-pt05-10-PFMW0LTP7M60",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 250,
+              "stationName": "perf-pt05-11-PFMW0LTQC239",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 251,
+              "stationName": "perf-pt05-12-PFMW0LTRFJ16",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 252,
+              "stationName": "perf-pt05-13-PFMW0LTSIZ53",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 253,
+              "stationName": "perf-pt05-14-PFMW0LTTN499",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 254,
+              "stationName": "perf-pt05-15-PFMW0LTUSJ44",
+              "finishedCount": 1,
+              "circulatingCount": 1,
+              "turnover": 1
+            },
+            {
+              "stationId": 255,
+              "stationName": "perf-pt05-16-PFMW0LTVW219",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 256,
+              "stationName": "perf-pt05-17-PFMW0LTWZL83",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 257,
+              "stationName": "perf-pt05-18-PFMW0LTY4843",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 258,
+              "stationName": "perf-pt05-19-PFMW0LTZ8436",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 259,
+              "stationName": "perf-pt05-20-PFMW0LU0BT60",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 260,
+              "stationName": "perf-pt05-21-PFMW0LU1F518",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 261,
+              "stationName": "perf-pt05-22-PFMW0LU2HZ36",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 262,
+              "stationName": "perf-pt05-23-PFMW0LU3LM2",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 263,
+              "stationName": "perf-pt05-24-PFMW0LU4QO64",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 264,
+              "stationName": "perf-pt05-25-PFMW0LU5UQ6",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 265,
+              "stationName": "perf-pt05-26-PFMW0LU6YM33",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 266,
+              "stationName": "perf-pt05-27-PFMW0LU82Z9",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 267,
+              "stationName": "perf-pt05-28-PFMW0LU97M95",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 268,
+              "stationName": "perf-pt05-29-PFMW0LUAB847",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 269,
+              "stationName": "perf-pt05-30-PFMW0LUBEI4",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 270,
+              "stationName": "perf-spike-PFMW0LWJDM64",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 271,
+              "stationName": "perf-jmeter-PFMW0LWL1F2",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 272,
+              "stationName": "perf-pt01b-PFMW0LWMMR18",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 273,
+              "stationName": "perf-borrow-PFMW0LWO772",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 274,
+              "stationName": "perf-pt02a-PFMW0LWPSU41",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 275,
+              "stationName": "perf-pt02b-PFMW0LWQER12",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 276,
+              "stationName": "perf-pt03-PFMW0LWR0G98",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 277,
+              "stationName": "perf-pt04-PFMW0LWRPG42",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 278,
+              "stationName": "api-站点C-612007",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 279,
+              "stationName": "api-站点D-612007",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 280,
+              "stationName": "api-站点E-573246",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 281,
+              "stationName": "perf-spike-PFMW0O436C71",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 282,
+              "stationName": "perf-jmeter-PFMW0O46TT2",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 283,
+              "stationName": "perf-pt01b-PFMW0O49PW40",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 284,
+              "stationName": "perf-borrow-PFMW0O4CBG12",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 285,
+              "stationName": "perf-pt02a-PFMW0O4EUH30",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 286,
+              "stationName": "perf-pt02b-PFMW0O4FMI82",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 287,
+              "stationName": "perf-pt03-PFMW0O4GIV44",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 288,
+              "stationName": "perf-pt04-PFMW0O4HEI82",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 289,
+              "stationName": "perf-spike-PFMW0O8GLC4",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 290,
+              "stationName": "perf-jmeter-PFMW0O8I9J84",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 291,
+              "stationName": "perf-pt01b-PFMW0O8JW365",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 292,
+              "stationName": "perf-borrow-PFMW0O8LKK28",
+              "finishedCount": 0,
+              "circulatingCount": 100,
+              "turnover": 0
+            },
+            {
+              "stationId": 293,
+              "stationName": "perf-pt02a-PFMW0O8N8B73",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 294,
+              "stationName": "perf-pt02b-PFMW0O8NUP48",
+              "finishedCount": 0,
+              "circulatingCount": 1,
+              "turnover": 0
+            },
+            {
+              "stationId": 295,
+              "stationName": "perf-pt03-PFMW0O8OGO98",
+              "finishedCount": 0,
+              "circulatingCount": 11,
+              "turnover": 0
+            },
+            {
+              "stationId": 296,
+              "stationName": "perf-pt04-PFMW0O8P6W99",
+              "finishedCount": 0,
+              "circulatingCount": 5,
+              "turnover": 0
+            },
+            {
+              "stationId": 297,
+              "stationName": "api-站点C-545098",
+              "finishedCount": 0,
+              "circulatingCount": 4,
+              "turnover": 0
+            },
+            {
+              "stationId": 298,
+              "stationName": "api-站点D-545098",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            },
+            {
+              "stationId": 299,
+              "stationName": "api-站点E-111325",
+              "finishedCount": 0,
+              "circulatingCount": 0,
+              "turnover": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/turnover?days=0",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "days 须在 1~90 之间"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stats/turnover?days=91",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "days 须在 1~90 之间"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "days=1：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "days=1：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "days=0：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "days=0：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    },
+    {
+      "name": "days=91：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "days=91：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

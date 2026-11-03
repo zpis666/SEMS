@@ -1,0 +1,112 @@
+{
+  "id": "API-订单-08",
+  "title": "扫码取袋：超过 C-01（在持已 3 只，第 4 只）→ 4004（409）",
+  "endpoint": "POST /api/v1/orders",
+  "timestamp": "2026-11-03T12:41:44.002Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00271-H",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00271-H",
+        "spec": "L",
+        "status": "IDLE",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": true,
+        "id": 8661,
+        "useCount": 0,
+        "maxUseCount": 50,
+        "batchNo": "BB202611030234",
+        "createdAt": "2026-11-03 20:41:42",
+        "updatedAt": "2026-11-03 20:41:42"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00271-H",
+          "orderType": "PICKUP",
+          "clientRequestId": "dc29b565-4240-4667-bfae-fdf40f37f23f"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4004,
+          "message": "在持袋数已达上限"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00271-H",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00271-H",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8661,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030234",
+            "createdAt": "2026-11-03 20:41:42",
+            "updatedAt": "2026-11-03 20:41:42"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "第 4 只：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "第 4 只：业务码 code",
+      "expected": 4004,
+      "actual": 4004,
+      "pass": true
+    },
+    {
+      "name": "第 4 只袋仍 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,84 @@
+{
+  "id": "API-袋-15",
+  "title": "袋详情：袋码不存在 → 3002（404）；袋码格式非法 → 3001（400）",
+  "endpoint": "GET /api/v1/bags/{bagCode}",
+  "timestamp": "2026-11-03T12:41:41.427Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00001-A",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "袋码格式或校验位不正确"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-99999-G",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 3002,
+          "message": "袋不存在"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00001-A",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "袋码格式或校验位不正确"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "不存在：HTTP 状态",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "name": "不存在：业务码 code",
+      "expected": 3002,
+      "actual": 3002,
+      "pass": true
+    },
+    {
+      "name": "非法格式：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "非法格式：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,149 @@
+{
+  "id": "ST-09-01",
+  "title": "畸形请求：非法 JSON、错误 Content-Type、超大请求体 → 4xx 且无堆栈/类名/SQL/路径",
+  "endpoint": "POST /auth/login",
+  "timestamp": "2026-11-03T13:00:01.662Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8082/api/v1/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": "[精选证据省略超大测试载荷；完整原始证据保留，大小与哈希见 selection.omitted_payloads]"
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "参数校验失败"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": "{\"phone\": "
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "参数校验失败"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "text/plain"
+        },
+        "body": "{\"phone\":\"138****0000\"}"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "参数校验失败"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8082/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": "[精选证据省略超大测试载荷；完整原始证据保留，大小与哈希见 selection.omitted_payloads]"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "参数校验失败"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "非法 JSON：业务码与 HTTP 状态按 ADR-08 对应（实际 400/3001）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "非法 JSON：响应不含堆栈/类名/SQL/路径（命中项）",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "错误 Content-Type：业务码与 HTTP 状态按 ADR-08 对应（实际 400/3001）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "错误 Content-Type：响应不含堆栈/类名/SQL/路径（命中项）",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "超大请求体：业务码与 HTTP 状态按 ADR-08 对应（实际 400/3001）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "超大请求体：响应不含堆栈/类名/SQL/路径（命中项）",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "错误 Content-Type：HTTP 400 / code 3001（客户端错误，不得为 5000）",
+      "expected": {
+        "status": 400,
+        "code": 3001
+      },
+      "actual": {
+        "status": 400,
+        "code": 3001
+      },
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "selection": {
+    "kind": "oversized request payload summary",
+    "original": "tests/evidence/security/20261103-205028/ST-09-01-畸形请求_非法_JSON_错误_Content-Type_超大请求体_4xx_且无堆栈_类名_SQL_路径.json",
+    "original_json_sha256": "DFF5D1E668CBDDF6C240890E182E1163A2417A201E14A8A0399933290C120368",
+    "omitted_payloads": [
+      {
+        "path": "$.request.body",
+        "sha256": "7AAAB8BE604CF73F796EA3836DC9F7F9E320E63313A6DB99A69F3F2B211DFCB2",
+        "utf8_bytes": 6291456,
+        "characters": 6291456
+      },
+      {
+        "path": "$.steps[2].request.body",
+        "sha256": "7AAAB8BE604CF73F796EA3836DC9F7F9E320E63313A6DB99A69F3F2B211DFCB2",
+        "utf8_bytes": 6291456,
+        "characters": 6291456
+      }
+    ],
+    "note": "Only two oversized request body strings are replaced; responses, assertions and pass result are unchanged."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-11-03T11:31:43.040Z",
+  "finishedAt": "2026-11-03T11:32:13.243Z",
+  "successes": 0,
+  "codes": {
+    "-1": 500
+  },
+  "latency": {
+    "n": 500,
+    "min": 30047,
+    "p50": 30069,
+    "p90": 30110,
+    "p95": 30111,
+    "p99": 30112,
+    "max": 30113
+  },
+  "idleAfterBurst": 100,
+  "ordersAfterBurst": 0,
+  "checks": [
+    {
+      "name": "burst 前置：Redis 不可达（已停止）",
+      "pass": true
+    },
+    {
+      "name": "首轮（Redis 停止）：成功数恰为袋数",
+      "pass": false,
+      "detail": {
+        "successes": 0,
+        "bags": 100
+      }
+    },
+    {
+      "name": "首轮（Redis 停止）：其余仅 4001 / 4002",
+      "pass": false,
+      "detail": {
+        "-1": 500
+      }
+    },
+    {
+      "name": "首轮（Redis 停止）：DB IDLE = 袋数 − 成功数",
+      "pass": true,
+      "detail": {
+        "idle": 100
+      }
+    }
+  ],
+  "passed": false
+}

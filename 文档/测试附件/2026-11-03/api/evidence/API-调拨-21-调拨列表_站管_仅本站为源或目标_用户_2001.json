@@ -1,0 +1,327 @@
+{
+  "id": "API-调拨-21",
+  "title": "调拨列表（站管）：仅本站为源或目标；用户 → 2001",
+  "endpoint": "GET /api/v1/allocations",
+  "timestamp": "2026-11-03T12:44:46.812Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/allocations?pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "code": 2001,
+      "message": "无操作权限"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/allocations?pageNum=1&pageSize=100",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "id": 29,
+                "allocationNo": "AL202611030022",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 20:44:46"
+              },
+              {
+                "id": 28,
+                "allocationNo": "AL202611030021",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 20:44:45",
+                "completedAt": "2026-11-03 20:44:46",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 20:44:45"
+              },
+              {
+                "id": 27,
+                "allocationNo": "AL202611030020",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 19:45:42"
+              },
+              {
+                "id": 26,
+                "allocationNo": "AL202611030019",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 19:45:41",
+                "completedAt": "2026-11-03 19:45:41",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 19:45:41"
+              },
+              {
+                "id": 25,
+                "allocationNo": "AL202611030018",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 18:24:38"
+              },
+              {
+                "id": 24,
+                "allocationNo": "AL202611030017",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 18:24:37",
+                "completedAt": "2026-11-03 18:24:38",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 18:24:37"
+              },
+              {
+                "id": 23,
+                "allocationNo": "AL202611030016",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 18:14:33"
+              },
+              {
+                "id": 22,
+                "allocationNo": "AL202611030015",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 18:14:33",
+                "completedAt": "2026-11-03 18:14:33",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 18:14:33"
+              },
+              {
+                "id": 21,
+                "allocationNo": "AL202611030014",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 18:01:33"
+              },
+              {
+                "id": 20,
+                "allocationNo": "AL202611030013",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 18:01:33",
+                "completedAt": "2026-11-03 18:01:33",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 18:01:33"
+              },
+              {
+                "id": 19,
+                "allocationNo": "AL202611030012",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 17:50:58"
+              },
+              {
+                "id": 18,
+                "allocationNo": "AL202611030011",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 17:50:57",
+                "completedAt": "2026-11-03 17:50:57",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 17:50:57"
+              },
+              {
+                "id": 9,
+                "allocationNo": "AL202611030007",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 17:21:17"
+              },
+              {
+                "id": 8,
+                "allocationNo": "AL202611030006",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 17:21:16",
+                "completedAt": "2026-11-03 17:21:17",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 17:21:16"
+              },
+              {
+                "id": 5,
+                "allocationNo": "AL202611030005",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 1,
+                "shippedCount": 0,
+                "receivedCount": 0,
+                "status": "CANCELLED",
+                "dispatchFinished": false,
+                "remark": "待取消",
+                "createdAt": "2026-11-03 17:10:14"
+              },
+              {
+                "id": 4,
+                "allocationNo": "AL202611030004",
+                "fromStationId": 1,
+                "toStationId": 2,
+                "plannedCount": 3,
+                "shippedCount": 3,
+                "receivedCount": 2,
+                "status": "COMPLETED",
+                "dispatchFinished": true,
+                "dispatchedAt": "2026-11-03 17:10:13",
+                "completedAt": "2026-11-03 17:10:14",
+                "remark": "接口测试调拨",
+                "createdAt": "2026-11-03 17:10:13"
+              }
+            ],
+            "total": 16,
+            "pageNum": 1,
+            "pageSize": 100
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/allocations?pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 2001,
+          "message": "无操作权限"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "西区站管：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "西区站管：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "全部与西区相关",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "包含 A1",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "用户查调拨：HTTP 状态",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "用户查调拨：业务码 code",
+      "expected": 2001,
+      "actual": 2001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

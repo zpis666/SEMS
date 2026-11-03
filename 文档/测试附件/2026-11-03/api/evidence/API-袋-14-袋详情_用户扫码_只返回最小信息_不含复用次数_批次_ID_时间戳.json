@@ -1,0 +1,217 @@
+{
+  "id": "API-袋-14",
+  "title": "袋详情（用户扫码）：只返回最小信息（不含复用次数、批次、ID、时间戳）",
+  "endpoint": "GET /api/v1/bags/{bagCode}",
+  "timestamp": "2026-11-03T12:41:41.406Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "bagCode": "SJB-L-2611-00263-V",
+        "spec": "L",
+        "status": "PENDING_IN",
+        "stationId": 1,
+        "stationName": "东区站",
+        "borrowable": false
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "0747fcea-b3e1-426d-b3e9-ceae0a0c5c99",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2604",
+          "password": "***",
+          "nickname": "扫码用户",
+          "captchaId": "0747fcea-b3e1-426d-b3e9-ceae0a0c5c99",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "ca8cec13-a899-4a8a-b118-7f5204e0c32c",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2604",
+          "password": "***",
+          "captchaId": "ca8cec13-a899-4a8a-b118-7f5204e0c32c",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9381,
+              "phone": "136****2604",
+              "nickname": "扫码用户",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00263-V",
+            "spec": "L",
+            "status": "PENDING_IN",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "用户查袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "用户查袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "不返回 id",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "不返回 useCount",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "不返回 maxUseCount",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "不返回 batchNo",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "不返回 createdAt",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "不返回 updatedAt",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "袋码",
+      "expected": "SJB-L-2611-00263-V",
+      "actual": "SJB-L-2611-00263-V",
+      "pass": true
+    },
+    {
+      "name": "状态 PENDING_IN",
+      "expected": "PENDING_IN",
+      "actual": "PENDING_IN",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

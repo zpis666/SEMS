@@ -1,0 +1,148 @@
+{
+  "id": "API-订单-23",
+  "title": "申报归还：归还站点已停用（站点 D）→ 4009（409）",
+  "endpoint": "POST /api/v1/orders/{orderNo}/return",
+  "timestamp": "2026-11-03T12:41:44.828Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "order": {
+          "orderNo": "OD202611032041443526",
+          "orderType": "PICKUP",
+          "status": "IN_USE",
+          "bagCode": "SJB-L-2611-00271-H",
+          "userId": 9382,
+          "borrowStationId": 1,
+          "overdueFlag": false,
+          "pickupCodes": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "parcelCount": 10,
+          "borrowedAt": "2026-11-03 20:41:44",
+          "startedAt": "2026-11-03 20:41:44"
+        },
+        "timeline": [
+          {
+            "time": "2026-11-03 20:41:44",
+            "event": "BORROW",
+            "fromStatus": "IDLE",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          },
+          {
+            "time": "2026-11-03 20:41:44",
+            "event": "START_USE",
+            "fromStatus": "DELIVERING",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526/return",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "returnStationId": 298
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 4009,
+          "message": "站点已停用"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041443526",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032041443526",
+              "orderType": "PICKUP",
+              "status": "IN_USE",
+              "bagCode": "SJB-L-2611-00271-H",
+              "userId": 9382,
+              "borrowStationId": 1,
+              "overdueFlag": false,
+              "pickupCodes": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "parcelCount": 10,
+              "borrowedAt": "2026-11-03 20:41:44",
+              "startedAt": "2026-11-03 20:41:44"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:41:44",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:41:44",
+                "event": "START_USE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "归还到停用站：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "归还到停用站：业务码 code",
+      "expected": 4009,
+      "actual": 4009,
+      "pass": true
+    },
+    {
+      "name": "订单仍 IN_USE",
+      "expected": "IN_USE",
+      "actual": "IN_USE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

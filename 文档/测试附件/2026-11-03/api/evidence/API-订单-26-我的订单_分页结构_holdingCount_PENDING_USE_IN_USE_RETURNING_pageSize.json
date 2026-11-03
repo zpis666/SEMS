@@ -1,0 +1,158 @@
+{
+  "id": "API-订单-26",
+  "title": "我的订单：分页结构、holdingCount（PENDING_USE/IN_USE/RETURNING）、pageSize=101 → 3001",
+  "endpoint": "GET /api/v1/orders/mine",
+  "timestamp": "2026-11-03T12:41:44.900Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=101",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "每页条数不能超过 100"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041443526",
+                "orderType": "PICKUP",
+                "status": "IN_USE",
+                "bagCode": "SJB-L-2611-00271-H",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "pickupCodes": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "parcelCount": 10,
+                "borrowedAt": "2026-11-03 20:41:44",
+                "startedAt": "2026-11-03 20:41:44"
+              },
+              {
+                "orderNo": "OD202611032041434094",
+                "orderType": "PICKUP",
+                "status": "CANCELLED",
+                "bagCode": "SJB-L-2611-00270-7",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "borrowedAt": "2026-11-03 20:41:43",
+                "cancelledAt": "2026-11-03 20:41:44"
+              },
+              {
+                "orderNo": "OD202611032041438345",
+                "orderType": "SEND",
+                "status": "IN_USE",
+                "bagCode": "SJB-L-2611-00269-T",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "overdueFlag": false,
+                "expressCompany": "SF",
+                "trackingNo": "SF***75",
+                "recipientName": "张三",
+                "recipientPhoneMask": "138****1234",
+                "borrowedAt": "2026-11-03 20:41:43",
+                "startedAt": "2026-11-03 20:41:44"
+              },
+              {
+                "orderNo": "OD202611032041433634",
+                "orderType": "PICKUP",
+                "status": "RETURNING",
+                "bagCode": "SJB-L-2611-00268-G",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "returnStationId": 2,
+                "overdueFlag": false,
+                "pickupCodes": "12345,67890",
+                "parcelCount": 2,
+                "borrowedAt": "2026-11-03 20:41:43",
+                "startedAt": "2026-11-03 20:41:44",
+                "returnDeclaredAt": "2026-11-03 20:41:44"
+              }
+            ],
+            "total": 4,
+            "pageNum": 1,
+            "pageSize": 10,
+            "holdingCount": 3
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/mine?pageNum=1&pageSize=101",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 3001,
+          "message": "每页条数不能超过 100"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "我的订单：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "我的订单：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "分页字段齐全",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "在持 = 3（o1 RETURNING、o2 IN_USE、o4 IN_USE）",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "pageSize 越界：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "pageSize 越界：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

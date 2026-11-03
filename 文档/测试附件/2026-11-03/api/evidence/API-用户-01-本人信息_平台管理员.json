@@ -1,0 +1,58 @@
+{
+  "id": "API-用户-01",
+  "title": "本人信息（平台管理员）",
+  "endpoint": "GET /api/v1/users/me",
+  "timestamp": "2026-11-03T12:40:37.490Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users/me",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "id": 5,
+        "phone": "136****3690",
+        "nickname": "api测试管理员",
+        "role": "PLATFORM_ADMIN",
+        "status": "ENABLED",
+        "mustChangePassword": false,
+        "lastLoginAt": "2026-11-03 20:39:35",
+        "createdAt": "2026-11-03 16:14:23"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "本人信息：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "本人信息：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "角色 PLATFORM_ADMIN",
+      "expected": "PLATFORM_ADMIN",
+      "actual": "PLATFORM_ADMIN",
+      "pass": true
+    },
+    {
+      "name": "id 与登录一致",
+      "expected": 5,
+      "actual": 5,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,358 @@
+{
+  "id": "API-袋-18",
+  "title": "新袋入库（T01）：ST001 站管入库 3 只 → IDLE；本站可用库存 +3；追溯出现 STOCK_IN",
+  "endpoint": "POST /api/v1/bags/stock-in",
+  "timestamp": "2026-11-03T12:41:41.573Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V/trace",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": [
+        {
+          "createdAt": "2026-11-03 20:41:37",
+          "toStatus": "PENDING_IN",
+          "event": "CREATE",
+          "stationId": 1,
+          "stationName": "东区站",
+          "operatorNickname": "api测试管理员",
+          "operatorRole": "PLATFORM_ADMIN",
+          "refType": "NONE"
+        },
+        {
+          "createdAt": "2026-11-03 20:41:41",
+          "fromStatus": "PENDING_IN",
+          "toStatus": "IDLE",
+          "event": "STOCK_IN",
+          "stationId": 1,
+          "stationName": "东区站",
+          "operatorNickname": "东区站管理员",
+          "operatorRole": "STATION_ADMIN",
+          "refType": "NONE"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 4,
+              "IDLE": 144,
+              "DELIVERING": 46,
+              "RECYCLING": 45,
+              "TRANSFERRING": 0,
+              "REPAIRING": 9,
+              "SCRAPPED": 37,
+              "LOST": 16
+            },
+            "available": 144,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/bags/stock-in",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00263-V",
+            "SJB-L-2611-00264-7",
+            "SJB-L-2611-00265-H"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 3,
+            "success": 3,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00263-V",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00264-7",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              },
+              {
+                "bagCode": "SJB-L-2611-00265-H",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/stations/1/inventory",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "stationId": 1,
+            "counts": {
+              "PENDING_IN": 1,
+              "IDLE": 147,
+              "DELIVERING": 46,
+              "RECYCLING": 45,
+              "TRANSFERRING": 0,
+              "REPAIRING": 9,
+              "SCRAPPED": 37,
+              "LOST": 16
+            },
+            "available": 147,
+            "warnThreshold": 10,
+            "belowWarning": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00263-V",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8452,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030228",
+            "createdAt": "2026-11-03 20:41:37",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00264-7",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00264-7",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8453,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030228",
+            "createdAt": "2026-11-03 20:41:37",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00265-H",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00265-H",
+            "spec": "L",
+            "status": "IDLE",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": true,
+            "id": 8454,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030228",
+            "createdAt": "2026-11-03 20:41:37",
+            "updatedAt": "2026-11-03 20:41:41"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V/trace",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": [
+            {
+              "createdAt": "2026-11-03 20:41:37",
+              "toStatus": "PENDING_IN",
+              "event": "CREATE",
+              "stationId": 1,
+              "stationName": "东区站",
+              "operatorNickname": "api测试管理员",
+              "operatorRole": "PLATFORM_ADMIN",
+              "refType": "NONE"
+            },
+            {
+              "createdAt": "2026-11-03 20:41:41",
+              "fromStatus": "PENDING_IN",
+              "toStatus": "IDLE",
+              "event": "STOCK_IN",
+              "stationId": 1,
+              "stationName": "东区站",
+              "operatorNickname": "东区站管理员",
+              "operatorRole": "STATION_ADMIN",
+              "refType": "NONE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "入库：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "入库：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "total=3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "success=3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "failed=0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "可用库存增量 +3",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2611-00263-V 状态 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2611-00264-7 状态 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2611-00265-H 状态 IDLE",
+      "expected": "IDLE",
+      "actual": "IDLE",
+      "pass": true
+    },
+    {
+      "name": "追溯含 STOCK_IN",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,181 @@
+{
+  "test": "PT-02/03/04",
+  "startedAt": "2026-11-03T12:37:05.804Z",
+  "finishedAt": "2026-11-03T12:37:08.272Z",
+  "pt02a": {
+    "codes": {
+      "0": 1,
+      "4001": 47,
+      "4003": 2
+    },
+    "successes": 1,
+    "redisBefore": 1,
+    "redisAfter": 0,
+    "idleAfter": 0
+  },
+  "pt02b": {
+    "codes": {
+      "0": 1,
+      "4001": 46,
+      "4002": 3
+    },
+    "successes": 1,
+    "redisBefore": 50,
+    "redisAfter": 49,
+    "idleAfter": 0
+  },
+  "pt03": {
+    "preBorrow": 0,
+    "codes": {
+      "0": 2,
+      "4004": 8
+    },
+    "successes": 2,
+    "holding": 3
+  },
+  "pt04": {
+    "codes": {
+      "0": 5
+    },
+    "distinctOrderNos": 1,
+    "orders": 1,
+    "redis": 4
+  },
+  "checks": [
+    {
+      "name": "PT02A：恰 1 人成功",
+      "pass": true,
+      "detail": {
+        "successes": 1
+      }
+    },
+    {
+      "name": "PT02A：其余只为 4001/4002/4003",
+      "pass": true,
+      "detail": {
+        "0": 1,
+        "4001": 47,
+        "4003": 2
+      }
+    },
+    {
+      "name": "PT02A：该袋 DELIVERING（唯一在持）",
+      "pass": true,
+      "detail": {
+        "bagStatus": "DELIVERING"
+      }
+    },
+    {
+      "name": "PT02A：本站订单数 = 1",
+      "pass": true
+    },
+    {
+      "name": "PT02A：SDS 口径\"其余全部 4002\"（待主会话裁决：真实闸门先拦截，其余 4003）",
+      "pass": false,
+      "advisory": true,
+      "detail": {
+        "0": 1,
+        "4001": 47,
+        "4003": 2
+      }
+    },
+    {
+      "name": "PT02B：恰 1 人成功",
+      "pass": true,
+      "detail": {
+        "successes": 1
+      }
+    },
+    {
+      "name": "PT02B：其余只为 4001/4002",
+      "pass": true,
+      "detail": {
+        "0": 1,
+        "4001": 46,
+        "4002": 3
+      }
+    },
+    {
+      "name": "PT02B：该袋 DELIVERING（唯一在持）",
+      "pass": true,
+      "detail": {
+        "bagStatus": "DELIVERING"
+      }
+    },
+    {
+      "name": "PT02B：本站订单数 = 1",
+      "pass": true
+    },
+    {
+      "name": "PT02B：其余只为 4001/4002（库存键偏高，4001 表示读袋时已被其他请求取走）",
+      "pass": true,
+      "detail": {
+        "0": 1,
+        "4001": 46,
+        "4002": 3
+      }
+    },
+    {
+      "name": "PT-03 前置：先借 1 只成功",
+      "pass": true,
+      "detail": {
+        "code": 0
+      }
+    },
+    {
+      "name": "PT-03：成功数 = C-01 − 已持有（2）",
+      "pass": true,
+      "detail": {
+        "successes": 2
+      }
+    },
+    {
+      "name": "PT-03：其余全部 4004",
+      "pass": true,
+      "detail": {
+        "0": 2,
+        "4004": 8
+      }
+    },
+    {
+      "name": "PT-03：最终在持数 = 3",
+      "pass": true,
+      "detail": {
+        "holding": 3
+      }
+    },
+    {
+      "name": "PT-04：5 次均返回成功（回放同一订单）",
+      "pass": true,
+      "detail": {
+        "0": 5
+      }
+    },
+    {
+      "name": "PT-04：同一订单号",
+      "pass": true,
+      "detail": {
+        "distinct": 1
+      }
+    },
+    {
+      "name": "PT-04：只生成 1 个订单",
+      "pass": true,
+      "detail": {
+        "orders": 1
+      }
+    },
+    {
+      "name": "PT-04：Redis 库存只净扣 1（预热 5 → 4）",
+      "pass": true,
+      "detail": {
+        "redis": 4
+      }
+    },
+    {
+      "name": "PT-04：DB IDLE = 4",
+      "pass": true
+    }
+  ],
+  "passed": true
+}

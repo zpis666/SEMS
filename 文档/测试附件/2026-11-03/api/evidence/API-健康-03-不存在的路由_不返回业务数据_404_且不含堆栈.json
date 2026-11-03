@@ -1,0 +1,34 @@
+{
+  "id": "API-健康-03",
+  "title": "不存在的路由 → 不返回业务数据（404，且不含堆栈）",
+  "timestamp": "2026-11-03T12:44:47.938Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/no-such-endpoint",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "code": 3002,
+      "message": "资源不存在"
+    }
+  },
+  "assertions": [
+    {
+      "name": "HTTP 404",
+      "expected": 404,
+      "actual": 404,
+      "pass": true
+    },
+    {
+      "name": "响应不含 stackTrace / trace 字段",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

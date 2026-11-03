@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-03",
+  "线": "T5 基线构建与供应链",
+  "repo": { "branch": "test/v1.0.0-regression", "head": "279011d", "note": "工作区含未提交改动（见 README §5），HEAD 为执行时的提交" },
+  "environment": {
+    "machine": "16 逻辑处理器（AMD Ryzen 7 7735H），15.24 GiB RAM",
+    "os": "Windows 11 Pro 10.0.26300，PowerShell 7",
+    "jdk": "21.0.11（E:\\tools-env\\jdk-21.0.11+10）",
+    "maven": "3.9.11（Maven Wrapper）",
+    "springBoot": "3.5.16",
+    "jacoco": "0.8.13",
+    "surefireFailsafe": "3.5.6",
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "vite": "8.3.5",
+    "vitest": "5.0.5",
+    "docker": "29.8.2",
+    "testcontainers": ["mysql:8.0", "redis:7", "testcontainers/ryuk:0.12.0"]
+  },
+  "backend": {
+    "command": ".\\mvnw.cmd -B \"-Dsems.build.dir=target-baseline\" clean verify",
+    "runs": [
+      { "run": 1, "exit": 0, "wallClock": "16:30:39-16:32:52", "mavenTotal": "02:10", "buildResult": "BUILD SUCCESS", "unit": { "tests": 475, "failures": 0, "errors": 0, "skipped": 0 }, "integration": { "tests": 110, "failures": 0, "errors": 0, "skipped": 0 }, "jacocoCheck": "All coverage checks have been met" },
+      { "run": 2, "exit": 0, "wallClock": "16:47:13-16:49:08", "mavenTotal": "01:52", "buildResult": "BUILD SUCCESS", "unit": { "tests": 475, "failures": 0, "errors": 0, "skipped": 0 }, "integration": { "tests": 110, "failures": 0, "errors": 0, "skipped": 0 }, "jacocoCheck": "All coverage checks have been met" }
+    ],
+    "identicalAcrossRuns": true,
+    "coverage": {
+      "bundleLine": { "covered": 2807, "total": 2982, "percent": 94.13 },
+      "bundleBranch": { "covered": 784, "total": 982, "percent": 79.84 },
+      "statemachineBranch": { "covered": 64, "total": 64, "percent": 100 },
+      "statemachineLine": { "covered": 248, "total": 251, "percent": 98.8 },
+      "moduleOrderLine": { "covered": 339, "total": 376, "percent": 90.16 },
+      "moduleRecycleLine": { "covered": 95, "total": 104, "percent": 91.35 },
+      "stockLine": { "covered": 112, "total": 126, "percent": 88.89 },
+      "securityLine": { "covered": 197, "total": 201, "percent": 98.01 }
+    },
+    "baselineComparison": { "source": "CLAUDE.md（2026-11-01 实测）", "unit": "475 对 475，一致", "integration": "110 对 110，一致", "bundleLine": "94.1 对 94.13，一致", "statemachineBranch": "100%，一致" }
+  },
+  "frontend": {
+    "npmCi": { "exit": 0, "output": "added 266 packages in 17s" },
+    "lint": { "exit": 0, "runs": 2, "output": "check-style: 通过（扫描 128 个文件）" },
+    "vitest": { "exit": 0, "runs": 2, "files": 38, "tests": 319, "reference": "2026-11-02：38 文件 319 用例" },
+    "build": {
+      "exit": 0,
+      "runs": 2,
+      "buildTime": ["1.12s", "1.27s"],
+      "distFiles": 114,
+      "distBytes": 2463978,
+      "identicalAcrossRuns": true,
+      "largestFiles": [
+        { "file": "assets/element-plus-BQZia0SB.js", "bytes": 999345 },
+        { "file": "assets/echarts-B9s9601B.js", "bytes": 554322 },
+        { "file": "assets/element-plus-NojSDrl8.css", "bytes": 360171 },
+        { "file": "assets/CameraScanner-a88uS74M.js", "bytes": 135076 },
+        { "file": "assets/index-Bfs63eS_.js", "bytes": 107347 }
+      ]
+    }
+  },
+  "npmAudit": {
+    "registry": "https://registry.npmjs.org/",
+    "prodOnly": { "exit": 0, "total": 0, "moderate": 0, "high": 0, "critical": 0 },
+    "allDeps": { "exitAudit": 0, "exitJson": 1, "total": 11, "moderate": 11, "high": 0, "critical": 0, "rootAdvisories": ["GHSA-g3hv-75wg-m249 (minimatch, range <11.0.1)", "GHSA-3g3m-2fjr-6pw4 (glob, range >=9.0.0 <=14.0.1)"], "inProductionBundle": false, "fixAvailableIsBreaking": true }
+  },
+  "owaspDependencyCheck": {
+    "status": "not_completed",
+    "command": ".\\mvnw.cmd -B -Psecurity \"-Dsems.build.dir=target-baseline\" org.owasp:dependency-check-maven:12.1.0:check（任务书原命令 -Psecurity verify -DskipTests=false 未执行，见 README §5）",
+    "reason": "NVD 无 API Key，首次下载 418,214 条；10,000/418,214 后于 16:38:46 停滞",
+    "startedAt": "16:31:56",
+    "killedAt": "16:44:20",
+    "elapsedMinutes": 12.4,
+    "javaProcessesLeft": 0
+  },
+  "osvScan": {
+    "script": "tests/supply-chain/osv-scan.mjs",
+    "source": "https://api.osv.dev/v1/querybatch（+ /v1/vulns/{id}）",
+    "scope": "Maven，dependency:list -DincludeScope=runtime（compile + runtime，不含 test）",
+    "runs": [ { "run": 1, "exit": 1, "dependencies": 102, "vulnerableDependencies": 8, "uniqueVulnerabilityIds": 22, "gateHits": 7 }, { "run": 2, "exit": 1, "dependencies": 102, "vulnerableDependencies": 8, "uniqueVulnerabilityIds": 22, "gateHits": 7 } ],
+    "identicalAcrossRuns": true,
+    "bySeverity": { "CRITICAL": 7, "HIGH": 6, "MEDIUM": 9, "LOW": 0, "UNKNOWN": 0 },
+    "maxCvssV3": 9.8,
+    "gateRule": "CVSS v3 基础分 >= 9，或无向量时 database_specific.severity 为 CRITICAL",
+    "gateHitsByDependency": {
+      "org.apache.tomcat.embed:tomcat-embed-core:10.1.55": ["GHSA-9xv2-5v5q-p794", "GHSA-f525-44xv-f2qj", "GHSA-gcx9-497g-6cp6", "GHSA-h3x4-894j-xpx5"],
+      "org.springframework:spring-webmvc:6.2.19": ["GHSA-j9f9-w8pj-32f8", "GHSA-pc63-qcmh-9cmg"],
+      "io.netty:netty-handler:4.1.135.Final": ["GHSA-c4c3-7fpv-j4q5"]
+    }
+  },
+  "hygiene": {
+    "trackedFiles": 638,
+    "trackedArtifactPatternHits": ["deploy/docker/.env.example（占位模板，口令字段为空）"],
+    "pomVersionRanges": 0,
+    "npmCiInSync": true,
+    "evidenceScan": { "files": 319, "envValueLeaks": 0, "bearerHits": 0, "unmaskedPasswordHits": 0 }
+  },
+  "sideEffects": [
+    "OpenApiContractIT 每次构建改写 文档/openapi.json（server url 含随机端口）；已 git checkout 还原为 HEAD"
+  ]
+}

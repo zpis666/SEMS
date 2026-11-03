@@ -1,0 +1,274 @@
+{
+  "id": "API-准备-07",
+  "title": "站点 C 站管：平台建档 → 初始口令 → 1006 → 改密 → 正常",
+  "endpoint": [
+    "POST /api/v1/users",
+    "POST /api/v1/auth/login",
+    "PUT /api/v1/users/me/password"
+  ],
+  "timestamp": "2026-11-03T12:39:38.196Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****2193",
+      "password": "***",
+      "captchaId": "e599bb86-5815-4173-9252-3dffd185ec5e",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "token": "***",
+        "expiresIn": 7200,
+        "user": {
+          "id": 9370,
+          "phone": "136****2193",
+          "nickname": "api-C站管",
+          "role": "STATION_ADMIN",
+          "stationId": 297,
+          "mustChangePassword": false
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/users",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2193",
+          "nickname": "api-C站管",
+          "role": "STATION_ADMIN",
+          "stationId": 297
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "id": 9370,
+            "phone": "136****2193",
+            "initialPassword": "***"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "42de14cc-8788-4313-a079-a389fe927fe8",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2193",
+          "password": "***",
+          "captchaId": "42de14cc-8788-4313-a079-a389fe927fe8",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9370,
+              "phone": "136****2193",
+              "nickname": "api-C站管",
+              "role": "STATION_ADMIN",
+              "stationId": 297,
+              "mustChangePassword": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags?pageNum=1&pageSize=1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 1006,
+          "message": "须先修改初始密码"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/api/v1/users/me/password",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "oldPassword": "***",
+          "newPassword": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "e599bb86-5815-4173-9252-3dffd185ec5e",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****2193",
+          "password": "***",
+          "captchaId": "e599bb86-5815-4173-9252-3dffd185ec5e",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9370,
+              "phone": "136****2193",
+              "nickname": "api-C站管",
+              "role": "STATION_ADMIN",
+              "stationId": 297,
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "创建站管：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "创建站管：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "api-C站管：须先改密时业务接口返回 1006",
+      "expected": [
+        403,
+        1006
+      ],
+      "actual": [
+        403,
+        1006
+      ],
+      "pass": true
+    },
+    {
+      "name": "api-C站管：改密成功",
+      "expected": [
+        200,
+        0
+      ],
+      "actual": [
+        200,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "api-C站管：改密后 mustChangePassword=false",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "绑定站点 C",
+      "expected": 297,
+      "actual": 297,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

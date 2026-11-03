@@ -1,0 +1,10 @@
+[19:30:34] 后端 PID 33364 亲和性：2core，掩码 3
+[19:30:34] 造数（Redis 在线）
+[19:31:41] pre：记录基线（Redis 在线）
+[19:31:42] docker stop sems-v1-redis
+[19:32:13] burst 退出码 1
+[19:32:14] docker start sems-v1-redis 退出码 0
+[19:32:21] 容器 sems-v1-redis 健康状态：healthy
+[19:32:21] verify：PING、验证码接口、DB 终态、一致性巡检
+[19:32:22] verify 退出码 1；结果：E:\AI\XiangMu\SEMS\.claude\worktrees\test-regression\tests\perf\results\20261103-193034-prod-like-2core-pt01c\pt01c.json
+[19:32:22] 汇总：E:\AI\XiangMu\SEMS\.claude\worktrees\test-regression\tests\perf\results\20261103-193034-prod-like-2core-pt01c\summary.md

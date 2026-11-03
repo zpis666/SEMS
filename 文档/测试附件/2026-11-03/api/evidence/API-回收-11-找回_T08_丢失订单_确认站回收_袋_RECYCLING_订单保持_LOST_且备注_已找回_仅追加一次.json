@@ -1,0 +1,389 @@
+{
+  "id": "API-回收-11",
+  "title": "找回（T08）：丢失订单 → 确认站回收，袋 RECYCLING，订单保持 LOST 且备注\"已找回\"仅追加一次",
+  "endpoint": [
+    "POST /api/v1/orders/{orderNo}/lost",
+    "POST /api/v1/recycles",
+    "GET /api/v1/orders/{orderNo}"
+  ],
+  "timestamp": "2026-11-03T12:42:40.860Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042408240",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "order": {
+          "orderNo": "OD202611032042408240",
+          "orderType": "PICKUP",
+          "status": "LOST",
+          "bagCode": "SJB-L-2611-00286-E",
+          "userId": 9385,
+          "borrowStationId": 1,
+          "overdueFlag": false,
+          "pickupCodes": "GH78",
+          "parcelCount": 1,
+          "lostReason": "接口测试：找回用例；已找回：2026-11-03 20:42:40 东区站",
+          "borrowedAt": "2026-10-19 20:42:40",
+          "startedAt": "2026-11-03 20:42:40",
+          "lostAt": "2026-11-03 20:42:40"
+        },
+        "timeline": [
+          {
+            "time": "2026-11-03 20:42:40",
+            "event": "BORROW",
+            "fromStatus": "IDLE",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          },
+          {
+            "time": "2026-11-03 20:42:40",
+            "event": "START_USE",
+            "fromStatus": "DELIVERING",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          },
+          {
+            "time": "2026-11-03 20:42:40",
+            "event": "CONFIRM_LOST",
+            "fromStatus": "DELIVERING",
+            "toStatus": "LOST",
+            "stationId": 1,
+            "operatorRole": "PLATFORM_ADMIN"
+          },
+          {
+            "time": "2026-11-03 20:42:40",
+            "event": "RECYCLE",
+            "fromStatus": "LOST",
+            "toStatus": "RECYCLING",
+            "stationId": 1,
+            "operatorRole": "STATION_ADMIN"
+          }
+        ]
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCode": "SJB-L-2611-00286-E",
+          "orderType": "PICKUP",
+          "clientRequestId": "331d53b0-6d87-42ac-9871-804d244e6548"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "orderNo": "OD202611032042408240",
+            "orderType": "PICKUP",
+            "status": "PENDING_USE",
+            "bagCode": "SJB-L-2611-00286-E",
+            "userId": 9385,
+            "borrowStationId": 1,
+            "overdueFlag": false,
+            "borrowedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042408240/start",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "pickupCodes": "GH78",
+          "parcelCount": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042408240/lost",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "reason": "接口测试：找回用例"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/recycles",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "bagCodes": [
+            "SJB-L-2611-00286-E"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "total": 1,
+            "success": 1,
+            "failed": 0,
+            "items": [
+              {
+                "bagCode": "SJB-L-2611-00286-E",
+                "success": true,
+                "code": 0,
+                "message": "success"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00286-E",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00286-E",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8676,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00286-E",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "bagCode": "SJB-L-2611-00286-E",
+            "spec": "L",
+            "status": "RECYCLING",
+            "stationId": 1,
+            "stationName": "东区站",
+            "borrowable": false,
+            "id": 8676,
+            "useCount": 0,
+            "maxUseCount": 50,
+            "batchNo": "BB202611030235",
+            "createdAt": "2026-11-03 20:42:38",
+            "updatedAt": "2026-11-03 20:42:40"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032042408240",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "order": {
+              "orderNo": "OD202611032042408240",
+              "orderType": "PICKUP",
+              "status": "LOST",
+              "bagCode": "SJB-L-2611-00286-E",
+              "userId": 9385,
+              "borrowStationId": 1,
+              "overdueFlag": false,
+              "pickupCodes": "GH78",
+              "parcelCount": 1,
+              "lostReason": "接口测试：找回用例；已找回：2026-11-03 20:42:40 东区站",
+              "borrowedAt": "2026-10-19 20:42:40",
+              "startedAt": "2026-11-03 20:42:40",
+              "lostAt": "2026-11-03 20:42:40"
+            },
+            "timeline": [
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "BORROW",
+                "fromStatus": "IDLE",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "START_USE",
+                "fromStatus": "DELIVERING",
+                "toStatus": "DELIVERING",
+                "stationId": 1,
+                "operatorRole": "USER"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "CONFIRM_LOST",
+                "fromStatus": "DELIVERING",
+                "toStatus": "LOST",
+                "stationId": 1,
+                "operatorRole": "PLATFORM_ADMIN"
+              },
+              {
+                "time": "2026-11-03 20:42:40",
+                "event": "RECYCLE",
+                "fromStatus": "LOST",
+                "toStatus": "RECYCLING",
+                "stationId": 1,
+                "operatorRole": "STATION_ADMIN"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "取袋：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "取袋：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "确认遗失：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "确认遗失：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "找回回收：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "找回回收：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "袋 RECYCLING",
+      "expected": "RECYCLING",
+      "actual": "RECYCLING",
+      "pass": true
+    },
+    {
+      "name": "袋归属东区（确认站）",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "订单仍 LOST",
+      "expected": "LOST",
+      "actual": "LOST",
+      "pass": true
+    },
+    {
+      "name": "备注含\"已找回\"",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "\"已找回\"仅追加一次",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

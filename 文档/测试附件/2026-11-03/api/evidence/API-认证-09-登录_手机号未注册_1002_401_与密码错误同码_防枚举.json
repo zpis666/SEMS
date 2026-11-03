@@ -1,0 +1,87 @@
+{
+  "id": "API-认证-09",
+  "title": "登录：手机号未注册 → 1002（401，与密码错误同码，防枚举）",
+  "endpoint": "POST /api/v1/auth/login",
+  "timestamp": "2026-11-03T12:40:36.202Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****7649",
+      "password": "***",
+      "captchaId": "4f44bbe3-695b-417f-9d2c-7764e3e088f4",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "code": 1002,
+      "message": "手机号或密码错误"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "4f44bbe3-695b-417f-9d2c-7764e3e088f4",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****7649",
+          "password": "***",
+          "captchaId": "4f44bbe3-695b-417f-9d2c-7764e3e088f4",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 1002,
+          "message": "手机号或密码错误"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "未注册手机号：HTTP 状态",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "未注册手机号：业务码 code",
+      "expected": 1002,
+      "actual": 1002,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

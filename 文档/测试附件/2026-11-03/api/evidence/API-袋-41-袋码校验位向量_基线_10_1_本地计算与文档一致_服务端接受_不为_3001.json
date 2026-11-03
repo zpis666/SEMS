@@ -1,0 +1,166 @@
+{
+  "id": "API-袋-41",
+  "title": "袋码校验位向量（基线 10.1）：本地计算与文档一致；服务端接受（不为 3001）",
+  "endpoint": "GET /api/v1/bags/{bagCode}",
+  "timestamp": "2026-11-03T12:41:42.484Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2612-99999-E",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "code": 3002,
+      "message": "袋不存在"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2609-00001-5",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 3002,
+          "message": "袋不存在"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-M-2609-00002-G",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 3002,
+          "message": "袋不存在"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-S-2611-00123-N",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 3002,
+          "message": "袋不存在"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2612-99999-E",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 3002,
+          "message": "袋不存在"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "SJB-L-2609-00001-5 加权和 = 98",
+      "expected": 98,
+      "actual": 98,
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2609-00001-5 校验位",
+      "expected": "5",
+      "actual": "5",
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2609-00001-5 服务端不判为格式/校验错误",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "SJB-M-2609-00002-G 加权和 = 109",
+      "expected": 109,
+      "actual": 109,
+      "pass": true
+    },
+    {
+      "name": "SJB-M-2609-00002-G 校验位",
+      "expected": "G",
+      "actual": "G",
+      "pass": true
+    },
+    {
+      "name": "SJB-M-2609-00002-G 服务端不判为格式/校验错误",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "SJB-S-2611-00123-N 加权和 = 115",
+      "expected": 115,
+      "actual": 115,
+      "pass": true
+    },
+    {
+      "name": "SJB-S-2611-00123-N 校验位",
+      "expected": "N",
+      "actual": "N",
+      "pass": true
+    },
+    {
+      "name": "SJB-S-2611-00123-N 服务端不判为格式/校验错误",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2612-99999-E 加权和 = 417",
+      "expected": 417,
+      "actual": 417,
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2612-99999-E 校验位",
+      "expected": "E",
+      "actual": "E",
+      "pass": true
+    },
+    {
+      "name": "SJB-L-2612-99999-E 服务端不判为格式/校验错误",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

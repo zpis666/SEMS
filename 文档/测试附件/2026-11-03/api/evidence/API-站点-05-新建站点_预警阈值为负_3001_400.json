@@ -1,0 +1,44 @@
+{
+  "id": "API-站点-05",
+  "title": "新建站点：预警阈值为负 → 3001（400）",
+  "endpoint": "POST /api/v1/stations",
+  "timestamp": "2026-11-03T12:41:37.458Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/stations",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "stationCode": "AY746955",
+      "name": "api-负阈值-242366",
+      "address": "x",
+      "openHours": "",
+      "warnThreshold": -1
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "预警阈值不能小于 0"
+    }
+  },
+  "assertions": [
+    {
+      "name": "负阈值：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "负阈值：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

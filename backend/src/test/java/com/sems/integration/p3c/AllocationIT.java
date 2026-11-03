@@ -3,6 +3,11 @@ package com.sems.integration.p3c;
 import com.sems.security.Role;
 import com.sems.statemachine.BagStatus;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 import java.util.Map;
@@ -20,6 +25,16 @@ class AllocationIT extends P3cIT {
 
     private Map<String, Object> dispatch(long allocationId, Map<String, Object> body, String token) {
         return f.post("/api/v1/allocations/" + allocationId + "/dispatch", body, token);
+    }
+
+    /** 保留 HTTP 状态码的出库调用。 */
+    @SuppressWarnings("rawtypes")
+    private ResponseEntity<Map> dispatchRaw(long allocationId, Map<String, Object> body, String token) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(token);
+        return rest.exchange("/api/v1/allocations/" + allocationId + "/dispatch", HttpMethod.POST,
+                new HttpEntity<>(body, headers), Map.class);
     }
 
     @Test
@@ -50,8 +65,10 @@ class AllocationIT extends P3cIT {
         assertThat(P3cFixture.items(second).get(1).get("code")).isEqualTo(4008);
         assertThat(f.status(b3)).isEqualTo("IDLE");
 
-        Map<String, Object> wrongStation = dispatch(id, Map.of("bagCodes", List.of(b4), "finish", false), toToken);
-        assertThat(P3cFixture.items(wrongStation).get(0).get("code")).isEqualTo(2002);
+        // 核收站管对出库站的调拨单出库：整单在服务层先校验出库站（D-SEC-02），整请求 403、2002，不逐袋返回
+        ResponseEntity<Map> wrongStation = dispatchRaw(id, Map.of("bagCodes", List.of(b4), "finish", false), toToken);
+        assertThat(wrongStation.getStatusCode().value()).isEqualTo(403);
+        assertThat(P3cFixture.code(wrongStation.getBody())).isEqualTo(2002);
         assertThat(f.status(b4)).isEqualTo("IDLE");
 
         Map<String, Object> finish = dispatch(id, Map.of("bagCodes", List.of(), "finish", true), fromToken);

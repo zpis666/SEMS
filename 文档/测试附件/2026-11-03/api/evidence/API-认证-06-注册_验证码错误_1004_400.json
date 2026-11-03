@@ -1,0 +1,89 @@
+{
+  "id": "API-认证-06",
+  "title": "注册：验证码错误 → 1004（400）",
+  "endpoint": "POST /api/v1/auth/register",
+  "timestamp": "2026-11-03T12:39:39.132Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****4163",
+      "password": "***",
+      "nickname": "错验证码",
+      "captchaId": "54af6deb-6136-4447-8c76-7ac1a6ababe1",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 1004,
+      "message": "验证码错误或已过期"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "54af6deb-6136-4447-8c76-7ac1a6ababe1",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****4163",
+          "password": "***",
+          "nickname": "错验证码",
+          "captchaId": "54af6deb-6136-4447-8c76-7ac1a6ababe1",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "错误验证码：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "错误验证码：业务码 code",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

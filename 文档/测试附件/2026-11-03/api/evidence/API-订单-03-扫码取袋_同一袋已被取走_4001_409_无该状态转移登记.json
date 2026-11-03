@@ -1,0 +1,42 @@
+{
+  "id": "API-订单-03",
+  "title": "扫码取袋：同一袋已被取走 → 4001（409，无该状态转移登记）",
+  "endpoint": "POST /api/v1/orders",
+  "timestamp": "2026-11-03T12:41:43.776Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/orders",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "bagCode": "SJB-L-2611-00268-G",
+      "orderType": "PICKUP",
+      "clientRequestId": "2505a94c-3b4e-4d1e-97d2-d412811bc427"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4001,
+      "message": "袋当前状态不允许该操作"
+    }
+  },
+  "assertions": [
+    {
+      "name": "已取走的袋：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "已取走的袋：业务码 code",
+      "expected": 4001,
+      "actual": 4001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

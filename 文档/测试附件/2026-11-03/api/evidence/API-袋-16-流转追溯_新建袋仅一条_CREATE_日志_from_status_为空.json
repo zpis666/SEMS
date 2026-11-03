@@ -1,0 +1,54 @@
+{
+  "id": "API-袋-16",
+  "title": "流转追溯：新建袋仅一条 CREATE 日志（from_status 为空）",
+  "endpoint": "GET /api/v1/bags/{bagCode}/trace",
+  "timestamp": "2026-11-03T12:41:41.441Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00263-V/trace",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": [
+        {
+          "createdAt": "2026-11-03 20:41:37",
+          "toStatus": "PENDING_IN",
+          "event": "CREATE",
+          "stationId": 1,
+          "stationName": "东区站",
+          "operatorNickname": "api测试管理员",
+          "operatorRole": "PLATFORM_ADMIN",
+          "refType": "NONE"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "name": "日志条数 = 1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "事件 CREATE",
+      "expected": "CREATE",
+      "actual": "CREATE",
+      "pass": true
+    },
+    {
+      "name": "来源状态为空",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

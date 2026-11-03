@@ -1,0 +1,132 @@
+{
+  "test": "PT-01c（Redis 停止后首轮）",
+  "stationId": 270,
+  "bags": 100,
+  "users": 500,
+  "pre": {
+    "stationId": 270,
+    "bags": 100,
+    "users": 500,
+    "idle0": 100,
+    "redis0": 100,
+    "logOffset": 3911,
+    "preAt": "2026-11-03T11:31:42.300Z"
+  },
+  "burst": {
+    "startedAt": "2026-11-03T11:31:43.040Z",
+    "finishedAt": "2026-11-03T11:32:13.243Z",
+    "successes": 0,
+    "codes": {
+      "-1": 500
+    },
+    "latency": {
+      "n": 500,
+      "min": 30047,
+      "p50": 30069,
+      "p90": 30110,
+      "p95": 30111,
+      "p99": 30112,
+      "max": 30113
+    },
+    "idleAfterBurst": 100,
+    "ordersAfterBurst": 0,
+    "checks": [
+      {
+        "name": "burst 前置：Redis 不可达（已停止）",
+        "pass": true
+      },
+      {
+        "name": "首轮（Redis 停止）：成功数恰为袋数",
+        "pass": false,
+        "detail": {
+          "successes": 0,
+          "bags": 100
+        }
+      },
+      {
+        "name": "首轮（Redis 停止）：其余仅 4001 / 4002",
+        "pass": false,
+        "detail": {
+          "-1": 500
+        }
+      },
+      {
+        "name": "首轮（Redis 停止）：DB IDLE = 袋数 − 成功数",
+        "pass": true,
+        "detail": {
+          "idle": 100
+        }
+      }
+    ],
+    "passed": false
+  },
+  "verify": {
+    "idle": 3,
+    "orders": 97,
+    "consistency": {
+      "violations": 0,
+      "sample": []
+    },
+    "captchaCode": 0,
+    "redisPong": true
+  },
+  "logWindow": {
+    "redisUnavailableWarnLines": 0,
+    "errorLines": 0,
+    "errorTop": {}
+  },
+  "checks": [
+    {
+      "name": "verify：Redis 已恢复（PING=PONG）",
+      "pass": true
+    },
+    {
+      "name": "verify：验证码接口正常（经 Redis 读写，code=0）",
+      "pass": true,
+      "detail": {
+        "code": 0,
+        "status": 200
+      }
+    },
+    {
+      "name": "verify：后端健康（UP）",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "终态：该站 IDLE = 0",
+      "pass": false,
+      "detail": {
+        "idle": 3
+      }
+    },
+    {
+      "name": "终态：订单数 = 袋数",
+      "pass": false,
+      "detail": {
+        "orders": 97,
+        "bags": 100
+      }
+    },
+    {
+      "name": "终态：一致性巡检（@max_holding=3）无违例",
+      "pass": true,
+      "detail": {
+        "violations": 0,
+        "sample": []
+      }
+    },
+    {
+      "name": "Redis 停止期间 ERROR 日志条数（待主会话裁决是否属于预期降级）",
+      "pass": true,
+      "advisory": true,
+      "detail": {
+        "errors": 0,
+        "top": {}
+      }
+    }
+  ],
+  "passed": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": "API-调拨-04",
+  "title": "创建调拨单：目标站已停用（站点 D）→ 4009（409）",
+  "endpoint": "POST /api/v1/allocations",
+  "timestamp": "2026-11-03T12:44:45.814Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/allocations",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "fromStationId": 1,
+      "toStationId": 298,
+      "plannedCount": 1
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "code": 4009,
+      "message": "站点已停用"
+    }
+  },
+  "assertions": [
+    {
+      "name": "停用站：HTTP 状态",
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    {
+      "name": "停用站：业务码 code",
+      "expected": 4009,
+      "actual": 4009,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

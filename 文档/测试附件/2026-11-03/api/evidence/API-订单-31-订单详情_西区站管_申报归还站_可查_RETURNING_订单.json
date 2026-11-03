@@ -1,0 +1,85 @@
+{
+  "id": "API-订单-31",
+  "title": "订单详情：西区站管（申报归还站）可查 RETURNING 订单",
+  "endpoint": "GET /api/v1/orders/{orderNo}",
+  "timestamp": "2026-11-03T12:41:45.044Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders/OD202611032041433634",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "order": {
+          "orderNo": "OD202611032041433634",
+          "orderType": "PICKUP",
+          "status": "RETURNING",
+          "bagCode": "SJB-L-2611-00268-G",
+          "userId": 9382,
+          "borrowStationId": 1,
+          "returnStationId": 2,
+          "overdueFlag": false,
+          "pickupCodes": "12345,67890",
+          "parcelCount": 2,
+          "borrowedAt": "2026-11-03 20:41:43",
+          "startedAt": "2026-11-03 20:41:44",
+          "returnDeclaredAt": "2026-11-03 20:41:44"
+        },
+        "timeline": [
+          {
+            "time": "2026-11-03 20:41:43",
+            "event": "BORROW",
+            "fromStatus": "IDLE",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          },
+          {
+            "time": "2026-11-03 20:41:44",
+            "event": "START_USE",
+            "fromStatus": "DELIVERING",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          },
+          {
+            "time": "2026-11-03 20:41:44",
+            "event": "DECLARE_RETURN",
+            "fromStatus": "DELIVERING",
+            "toStatus": "DELIVERING",
+            "stationId": 1,
+            "operatorRole": "USER"
+          }
+        ]
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "西区站管：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "西区站管：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "状态 RETURNING",
+      "expected": "RETURNING",
+      "actual": "RETURNING",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

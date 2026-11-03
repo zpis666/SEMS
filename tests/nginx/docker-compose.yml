@@ -1,0 +1,47 @@
+# T4 本机生产同构拓扑（测试用，不用于生产）。Compose 项目名 sems-v1-ngx，只含本文件定义的两个容器；
+# 不触碰 sems-v1-mysql/redis 与旧版 sems-mysql/sems-redis。
+# 口令只经 --env-file（deploy/docker/.env）插值进入后端环境变量，本文件与报告中不出现口令。
+# 由 tests/nginx/verify.mjs 调用：docker compose -p sems-v1-ngx -f tests/nginx/docker-compose.yml --env-file deploy/docker/.env up -d
+name: sems-v1-ngx
+
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: sems-v1-ngx-nginx
+    restart: "no"
+    ports:
+      - "127.0.0.1:18080:80"
+      - "127.0.0.1:18443:443"
+    volumes:
+      # 生产文件以只读方式挂载；conf.d/default.conf 被替换为 SEMS 配置（镜像默认站点与之冲突）
+      - ../../deploy/nginx/nginx.conf.example:/etc/nginx/conf.d/default.conf:ro
+      - ../../deploy/nginx/snippets:/etc/nginx/snippets:ro
+      - ../../frontend/dist:/opt/sems/frontend/dist:ro
+      - ./.certs:/etc/nginx/cert:ro            # 自签证书（脚本生成，gitignore）
+
+  backend:
+    image: eclipse-temurin:21-jre
+    container_name: sems-v1-ngx-backend
+    restart: "no"
+    # 与 nginx 共用网络命名空间：后端 remoteAddr 为 127.0.0.1，X-Real-IP 受信逻辑与生产一致；
+    # 后端不发布任何端口，宿主机无法直连其 8080
+    network_mode: "service:nginx"
+    depends_on:
+      - nginx
+    working_dir: /opt/sems
+    entrypoint: ["sh", "-c"]
+    command: ["mkdir -p /var/log/sems && exec java -Xms256m -Xmx1g -Duser.timezone=Asia/Shanghai -jar /opt/sems/sems-backend.jar"]
+    volumes:
+      - ../../backend/target-run/sems-backend-1.0.0.jar:/opt/sems/sems-backend.jar:ro
+    environment:
+      # SDS 11.2 环境变量；prod profile 下 server.address=127.0.0.1
+      SPRING_PROFILES_ACTIVE: prod
+      SEMS_JWT_SECRET: ${SEMS_JWT_SECRET}
+      SPRING_DATASOURCE_URL: "jdbc:mysql://host.docker.internal:${MYSQL_PORT}/sems?serverTimezone=Asia/Shanghai&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: sems_app
+      SPRING_DATASOURCE_PASSWORD: ${SEMS_APP_DB_PASSWORD}
+      SPRING_DATA_REDIS_HOST: host.docker.internal
+      SPRING_DATA_REDIS_PORT: ${REDIS_PORT}
+      SPRING_DATA_REDIS_DATABASE: "3"            # T4 专用 Redis 库（礼让规则 5）
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      SEMS_QRCODE_BASE_URL: "https://example.edu"

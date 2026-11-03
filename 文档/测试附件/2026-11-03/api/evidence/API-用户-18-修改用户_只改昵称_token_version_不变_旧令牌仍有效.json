@@ -1,0 +1,213 @@
+{
+  "id": "API-用户-18",
+  "title": "修改用户（只改昵称）：token_version 不变，旧令牌仍有效",
+  "endpoint": "PUT /api/v1/users/{id}",
+  "timestamp": "2026-11-03T12:41:35.018Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users/me",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "id": 9377,
+        "phone": "136****9192",
+        "nickname": "新昵称",
+        "role": "USER",
+        "status": "ENABLED",
+        "mustChangePassword": false,
+        "lastLoginAt": "2026-11-03 20:41:34",
+        "createdAt": "2026-11-03 20:40:39"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "972d6712-e2b3-47d8-adfc-b826fe24fada",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****9192",
+          "password": "***",
+          "nickname": "只改昵称",
+          "captchaId": "972d6712-e2b3-47d8-adfc-b826fe24fada",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "f9ac4501-54ec-4bb9-b7e2-f30eaa0e174a",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****9192",
+          "password": "***",
+          "captchaId": "f9ac4501-54ec-4bb9-b7e2-f30eaa0e174a",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "token": "***",
+            "expiresIn": 7200,
+            "user": {
+              "id": 9377,
+              "phone": "136****9192",
+              "nickname": "只改昵称",
+              "role": "USER",
+              "mustChangePassword": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/api/v1/users/9377",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "nickname": "新昵称",
+          "role": "USER"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/users/me",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "id": 9377,
+            "phone": "136****9192",
+            "nickname": "新昵称",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:41:34",
+            "createdAt": "2026-11-03 20:40:39"
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "修改昵称：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "修改昵称：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "旧令牌仍可用：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "旧令牌仍可用：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "昵称已变",
+      "expected": "新昵称",
+      "actual": "新昵称",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

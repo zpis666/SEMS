@@ -1,0 +1,40 @@
+{
+  "id": "API-袋-28",
+  "title": "报废（T13）：报废原因为空 → 3001（400）",
+  "endpoint": "POST /api/v1/bags/{bagCode}/scrap",
+  "timestamp": "2026-11-03T12:41:41.943Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/bags/SJB-L-2611-00264-7/scrap",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "reason": ""
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 3001,
+      "message": "报废原因必填"
+    }
+  },
+  "assertions": [
+    {
+      "name": "原因为空：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "原因为空：业务码 code",
+      "expected": 3001,
+      "actual": 3001,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,95 @@
+{
+  "id": "API-盘点-01",
+  "title": "盘点（全部一致）：扫描站点 C 全部 IDLE 袋 → 账面 = 实盘，无差异",
+  "endpoint": "POST /api/v1/inventory-checks",
+  "timestamp": "2026-11-03T12:44:45.275Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/inventory-checks",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "bagCodes": [
+        "SJB-M-2611-08152-U",
+        "SJB-M-2611-08153-6",
+        "SJB-M-2611-08154-G",
+        "SJB-M-2611-08155-T"
+      ],
+      "remark": "接口测试：全部一致"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "checkNo": "IC202611030033",
+        "stationId": 297,
+        "bookCount": 4,
+        "actualCount": 4,
+        "diffCount": 0,
+        "diff": {
+          "missing": [],
+          "extra": []
+        },
+        "remark": "接口测试：全部一致",
+        "createdAt": "2026-11-03 20:44:45"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "盘点：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "盘点：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "盘点单号 IC+yyyyMMdd+4 位",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "账面数 = 数据库 IDLE 计数",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "name": "实盘数 = 4",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "name": "差异数 = 0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "盘亏为空",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "盘盈为空",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

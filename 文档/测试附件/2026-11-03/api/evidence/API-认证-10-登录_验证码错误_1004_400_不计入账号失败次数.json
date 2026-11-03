@@ -1,0 +1,87 @@
+{
+  "id": "API-认证-10",
+  "title": "登录：验证码错误 → 1004（400），不计入账号失败次数",
+  "endpoint": "POST /api/v1/auth/login",
+  "timestamp": "2026-11-03T12:40:36.458Z",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8080/api/v1/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "phone": "136****8381",
+      "password": "***",
+      "captchaId": "3a4d250d-b9cc-411d-9837-eed16843d133",
+      "captchaCode": "***"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "code": 1004,
+      "message": "验证码错误或已过期"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/auth/captcha",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "captchaId": "3a4d250d-b9cc-411d-9837-eed16843d133",
+            "imageBase64": "[base64 图片已省略]"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "phone": "136****8381",
+          "password": "***",
+          "captchaId": "3a4d250d-b9cc-411d-9837-eed16843d133",
+          "captchaCode": "***"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 1004,
+          "message": "验证码错误或已过期"
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "错误验证码登录：HTTP 状态",
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    {
+      "name": "错误验证码登录：业务码 code",
+      "expected": 1004,
+      "actual": 1004,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

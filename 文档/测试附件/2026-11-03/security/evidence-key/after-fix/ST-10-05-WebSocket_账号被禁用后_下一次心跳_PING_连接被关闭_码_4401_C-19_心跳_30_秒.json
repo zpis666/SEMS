@@ -1,0 +1,61 @@
+{
+  "id": "ST-10-05",
+  "title": "WebSocket：账号被禁用后，下一次心跳（PING）连接被关闭（码 4401，C-19 心跳 30 秒）",
+  "endpoint": [
+    "WS /ws",
+    "PUT /users/{id}/status"
+  ],
+  "timestamp": "2026-11-03T13:00:50.115Z",
+  "request": {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8082/api/v1/users/9408/status",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "status": "DISABLED"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success"
+    }
+  },
+  "assertions": [
+    {
+      "name": "禁用前心跳得到 PONG",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "禁用 code 0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "下一次心跳后连接被关闭",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "关闭码 4401（令牌失效/账号禁用）",
+      "expected": 4401,
+      "actual": 4401,
+      "pass": true
+    },
+    {
+      "name": "禁用后不再返回 PONG（PONG 次数仍为禁用前的 1）",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

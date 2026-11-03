@@ -1,0 +1,13 @@
+{
+  "stamp": "20261103-205017",
+  "started": "2026-11-03T12:50:17.997Z",
+  "finished": "2026-11-03T12:54:50.534Z",
+  "node": "v24.16.0",
+  "docker": "29.8.2",
+  "nginxImage": "nginx/1.30.6",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "skippedSmoke": false,
+  "keepUp": false
+}

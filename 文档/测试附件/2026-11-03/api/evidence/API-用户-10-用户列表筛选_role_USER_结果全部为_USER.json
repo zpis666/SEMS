@@ -1,0 +1,1052 @@
+{
+  "id": "API-用户-10",
+  "title": "用户列表筛选 role=USER：结果全部为 USER",
+  "endpoint": "GET /api/v1/users",
+  "timestamp": "2026-11-03T12:40:38.470Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/users?role=USER&pageNum=1&pageSize=100",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "id": 4,
+            "phone": "139****0001",
+            "nickname": "演示用户",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 20:39:37",
+            "createdAt": "2026-11-03 16:10:21"
+          },
+          {
+            "id": 11,
+            "phone": "135****4796",
+            "nickname": "sec-userA",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:36:55",
+            "createdAt": "2026-11-03 16:36:54"
+          },
+          {
+            "id": 12,
+            "phone": "135****5023",
+            "nickname": "sec-userB",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:36:55",
+            "createdAt": "2026-11-03 16:36:55"
+          },
+          {
+            "id": 13,
+            "phone": "135****4888",
+            "nickname": "sec-userM",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:36:55",
+            "createdAt": "2026-11-03 16:36:55"
+          },
+          {
+            "id": 15,
+            "phone": "139****4350",
+            "nickname": "冒烟用户D",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:42:29",
+            "createdAt": "2026-11-03 16:42:28"
+          },
+          {
+            "id": 24,
+            "phone": "134****6899",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 25,
+            "phone": "134****9541",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 26,
+            "phone": "134****1029",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 27,
+            "phone": "134****1021",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 28,
+            "phone": "134****7590",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 29,
+            "phone": "134****2668",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 30,
+            "phone": "134****8987",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 31,
+            "phone": "134****8112",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 32,
+            "phone": "134****9199",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 33,
+            "phone": "134****8450",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 34,
+            "phone": "134****7452",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 35,
+            "phone": "134****9321",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 36,
+            "phone": "134****0754",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 37,
+            "phone": "134****0503",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 38,
+            "phone": "134****9308",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 39,
+            "phone": "134****9937",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 40,
+            "phone": "134****4727",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 41,
+            "phone": "134****1792",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 42,
+            "phone": "134****8049",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 43,
+            "phone": "134****4408",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:18",
+            "createdAt": "2026-11-03 16:43:17"
+          },
+          {
+            "id": 44,
+            "phone": "134****7474",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 45,
+            "phone": "134****1876",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 46,
+            "phone": "134****7837",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 47,
+            "phone": "134****5958",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 48,
+            "phone": "134****9436",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 49,
+            "phone": "134****9098",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 50,
+            "phone": "134****0585",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 51,
+            "phone": "134****1876",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 52,
+            "phone": "134****3051",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 53,
+            "phone": "134****0084",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:18"
+          },
+          {
+            "id": 54,
+            "phone": "134****8104",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 55,
+            "phone": "134****1170",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 56,
+            "phone": "134****8920",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 57,
+            "phone": "134****9034",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 58,
+            "phone": "134****6301",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:19",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 59,
+            "phone": "134****5486",
+            "nickname": "perf-dedicated",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:20",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 60,
+            "phone": "134****4620",
+            "nickname": "perf-dedicated",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:20",
+            "createdAt": "2026-11-03 16:43:19"
+          },
+          {
+            "id": 62,
+            "phone": "139****4442",
+            "nickname": "冒烟用户D",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:43:58",
+            "createdAt": "2026-11-03 16:43:57"
+          },
+          {
+            "id": 64,
+            "phone": "139****1511",
+            "nickname": "冒烟用户M",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:23",
+            "createdAt": "2026-11-03 16:44:22"
+          },
+          {
+            "id": 73,
+            "phone": "134****7097",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 74,
+            "phone": "134****2512",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 75,
+            "phone": "134****7021",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 76,
+            "phone": "134****5356",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 77,
+            "phone": "134****8831",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 78,
+            "phone": "134****3294",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 79,
+            "phone": "134****6782",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 80,
+            "phone": "134****6945",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 81,
+            "phone": "134****9632",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 82,
+            "phone": "134****8482",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 83,
+            "phone": "134****5424",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 84,
+            "phone": "134****8735",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 85,
+            "phone": "134****5431",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 86,
+            "phone": "134****6924",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 87,
+            "phone": "134****7100",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:37",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 88,
+            "phone": "134****3912",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 89,
+            "phone": "134****4089",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 90,
+            "phone": "134****3280",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 91,
+            "phone": "134****4461",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 92,
+            "phone": "134****9732",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:37"
+          },
+          {
+            "id": 93,
+            "phone": "134****9592",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 94,
+            "phone": "134****1875",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 95,
+            "phone": "134****3633",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 96,
+            "phone": "134****5889",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 97,
+            "phone": "134****6176",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 98,
+            "phone": "134****0224",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 99,
+            "phone": "134****0308",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 100,
+            "phone": "134****2729",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 101,
+            "phone": "134****7621",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 102,
+            "phone": "134****0160",
+            "nickname": "perf-borrow",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:38",
+            "createdAt": "2026-11-03 16:44:38"
+          },
+          {
+            "id": 103,
+            "phone": "134****6689",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 104,
+            "phone": "134****4214",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 105,
+            "phone": "134****0341",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 106,
+            "phone": "134****5557",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 107,
+            "phone": "134****9219",
+            "nickname": "perf-pt02",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 108,
+            "phone": "134****6237",
+            "nickname": "perf-dedicated",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 109,
+            "phone": "134****4565",
+            "nickname": "perf-dedicated",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:44:39",
+            "createdAt": "2026-11-03 16:44:39"
+          },
+          {
+            "id": 112,
+            "phone": "135****7447",
+            "nickname": "sec-userA",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:45:20",
+            "createdAt": "2026-11-03 16:45:19"
+          },
+          {
+            "id": 113,
+            "phone": "135****1759",
+            "nickname": "sec-userB",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:45:20",
+            "createdAt": "2026-11-03 16:45:20"
+          },
+          {
+            "id": 114,
+            "phone": "135****3440",
+            "nickname": "sec-m2",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:54:51",
+            "createdAt": "2026-11-03 16:45:20"
+          },
+          {
+            "id": 115,
+            "phone": "135****5292",
+            "nickname": "sec-disX",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:46:19",
+            "createdAt": "2026-11-03 16:46:19"
+          },
+          {
+            "id": 116,
+            "phone": "135****5091",
+            "nickname": "sec-pwdY",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:46:20",
+            "createdAt": "2026-11-03 16:46:19"
+          },
+          {
+            "id": 118,
+            "phone": "135****5679",
+            "nickname": "sec-rstZ",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:46:25",
+            "createdAt": "2026-11-03 16:46:21"
+          },
+          {
+            "id": 119,
+            "phone": "135****9769",
+            "nickname": "sec-enum",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:18",
+            "createdAt": "2026-11-03 16:46:29"
+          },
+          {
+            "id": 121,
+            "phone": "136****8775",
+            "nickname": "注册用户甲",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:49",
+            "createdAt": "2026-11-03 16:46:52"
+          },
+          {
+            "id": 122,
+            "phone": "135****9695",
+            "nickname": "sec-mass",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:19",
+            "createdAt": "2026-11-03 16:47:19"
+          },
+          {
+            "id": 123,
+            "phone": "135****0832",
+            "nickname": "sec-lockV",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:20",
+            "createdAt": "2026-11-03 16:47:20"
+          },
+          {
+            "id": 124,
+            "phone": "135****7582",
+            "nickname": "sec-replayM",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:49:33",
+            "createdAt": "2026-11-03 16:47:20"
+          },
+          {
+            "id": 125,
+            "phone": "135****5977",
+            "nickname": "sec-burstO",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:21",
+            "createdAt": "2026-11-03 16:47:21"
+          },
+          {
+            "id": 126,
+            "phone": "136****7300",
+            "nickname": "登出用户",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:50",
+            "createdAt": "2026-11-03 16:47:50"
+          },
+          {
+            "id": 127,
+            "phone": "136****1683",
+            "nickname": "禁用用户",
+            "role": "USER",
+            "status": "DISABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:47:51",
+            "createdAt": "2026-11-03 16:47:51"
+          },
+          {
+            "id": 129,
+            "phone": "136****2046",
+            "nickname": "改名前",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "createdAt": "2026-11-03 16:48:25"
+          },
+          {
+            "id": 130,
+            "phone": "136****4250",
+            "nickname": "待禁用",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "createdAt": "2026-11-03 16:48:26"
+          },
+          {
+            "id": 131,
+            "phone": "136****6169",
+            "nickname": "只改昵称",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "createdAt": "2026-11-03 16:48:26"
+          },
+          {
+            "id": 141,
+            "phone": "134****6852",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:48:56",
+            "createdAt": "2026-11-03 16:48:56"
+          },
+          {
+            "id": 142,
+            "phone": "134****0994",
+            "nickname": "perf-spike",
+            "role": "USER",
+            "status": "ENABLED",
+            "mustChangePassword": false,
+            "lastLoginAt": "2026-11-03 16:48:56",
+            "createdAt": "2026-11-03 16:48:56"
+          }
+        ],
+        "total": 9092,
+        "pageNum": 1,
+        "pageSize": 100
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "按角色筛选：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "按角色筛选：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "至少一条",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "全部为 USER",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,140 @@
+{
+  "id": "API-订单-34",
+  "title": "订单查询（平台）：overdue 筛选可用（逾期为标记字段；本轮订单均未标记）",
+  "endpoint": "GET /api/v1/orders",
+  "timestamp": "2026-11-03T12:41:45.241Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/api/v1/orders?overdue=false&orderNo=OD202611032041433634&pageNum=1&pageSize=10",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "records": [
+          {
+            "orderNo": "OD202611032041433634",
+            "orderType": "PICKUP",
+            "status": "RETURNING",
+            "bagCode": "SJB-L-2611-00268-G",
+            "userId": 9382,
+            "borrowStationId": 1,
+            "returnStationId": 2,
+            "overdueFlag": false,
+            "pickupCodes": "12345,67890",
+            "parcelCount": 2,
+            "borrowedAt": "2026-11-03 20:41:43",
+            "startedAt": "2026-11-03 20:41:44",
+            "returnDeclaredAt": "2026-11-03 20:41:44"
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 10
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders?overdue=true&pageNum=1&pageSize=100",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [],
+            "total": 0,
+            "pageNum": 1,
+            "pageSize": 100
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/orders?overdue=false&orderNo=OD202611032041433634&pageNum=1&pageSize=10",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "***"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "records": [
+              {
+                "orderNo": "OD202611032041433634",
+                "orderType": "PICKUP",
+                "status": "RETURNING",
+                "bagCode": "SJB-L-2611-00268-G",
+                "userId": 9382,
+                "borrowStationId": 1,
+                "returnStationId": 2,
+                "overdueFlag": false,
+                "pickupCodes": "12345,67890",
+                "parcelCount": 2,
+                "borrowedAt": "2026-11-03 20:41:43",
+                "startedAt": "2026-11-03 20:41:44",
+                "returnDeclaredAt": "2026-11-03 20:41:44"
+              }
+            ],
+            "total": 1,
+            "pageNum": 1,
+            "pageSize": 10
+          }
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "逾期=true：HTTP 状态",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "逾期=true：业务码 code",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "逾期结果全部 overdueFlag=true",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "本轮订单未被标记（定时任务未触发）",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "逾期=false 含本轮订单",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

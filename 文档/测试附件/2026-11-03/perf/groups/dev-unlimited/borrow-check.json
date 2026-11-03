@@ -1,0 +1,41 @@
+{
+  "mode": "borrow",
+  "jtl": "tests/perf/results/20261103-184324-group-unlimited/B-group/borrow/borrow.jtl",
+  "station": "borrow",
+  "stationId": 185,
+  "bags": 100,
+  "samples": 4120,
+  "failed": 42,
+  "idle": 97,
+  "delivering": 3,
+  "checks": [
+    {
+      "name": "取袋-撤回：全部取样成功（无业务拒绝、无 HTTP 错误）",
+      "pass": false,
+      "detail": {
+        "failed": {
+          "POST /orders:409": 21,
+          "POST /orders/{orderNo}/cancel:404": 21
+        }
+      }
+    },
+    {
+      "name": "取袋-撤回：测试结束后 IDLE = 袋数",
+      "pass": false,
+      "advisory": true,
+      "detail": {
+        "idle": 97,
+        "bags": 100
+      }
+    },
+    {
+      "name": "取袋-撤回：测试结束后无残留 DELIVERING",
+      "pass": false,
+      "advisory": true,
+      "detail": {
+        "delivering": 3
+      }
+    }
+  ],
+  "passed": false
+}
