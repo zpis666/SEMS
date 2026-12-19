@@ -99,62 +99,69 @@ watch(
         v-if="order"
         class="sems-order-drawer"
       >
-        <dl class="sems-order-drawer__fields">
-          <dt>订单号</dt>
-          <dd><CodeText :value="order.orderNo" /></dd>
-          <dt>类型</dt>
-          <dd>{{ enumLabel(ORDER_TYPE, order.orderType) || '—' }}</dd>
-          <dt>状态</dt>
-          <dd>
-            <OrderStatusTag
-              :status="order.status || ''"
-              :overdue="order.overdueFlag === true"
-            />
-          </dd>
-          <dt>袋码</dt>
-          <dd><CodeText :value="order.bagCode || ''" /></dd>
-          <dt>用户</dt>
-          <dd>#{{ order.userId ?? '—' }}</dd>
-          <dt>取袋站点</dt>
-          <dd>{{ stationName(order.borrowStationId) }}</dd>
-          <dt>还袋站点</dt>
-          <dd>{{ order.returnStationId == null ? '—' : stationName(order.returnStationId) }}</dd>
-          <dt>取袋时间</dt>
-          <dd>{{ formatDateTime(order.borrowedAt) }}</dd>
-          <dt>启用时间</dt>
-          <dd>{{ formatDateTime(order.startedAt) }}</dd>
-          <dt>申报归还</dt>
-          <dd>{{ formatDateTime(order.returnDeclaredAt) }}</dd>
-          <dt>完成时间</dt>
-          <dd>{{ formatDateTime(order.finishedAt) }}</dd>
-          <template v-if="order.orderType === 'PICKUP'">
-            <dt>取件码</dt>
-            <dd>{{ order.pickupCodes || '—' }}</dd>
-            <dt>包裹件数</dt>
-            <dd class="sems-num">
-              {{ order.parcelCount ?? '—' }}
+        <section class="sems-order-drawer__section">
+          <h3 class="sems-order-drawer__subtitle">
+            订单信息
+          </h3>
+          <dl class="sems-order-drawer__fields">
+            <dt>订单号</dt>
+            <dd><CodeText :value="order.orderNo" /></dd>
+            <dt>类型</dt>
+            <dd>{{ enumLabel(ORDER_TYPE, order.orderType) || '—' }}</dd>
+            <dt>状态</dt>
+            <dd>
+              <OrderStatusTag
+                :status="order.status || ''"
+                :overdue="order.overdueFlag === true"
+              />
             </dd>
-          </template>
-          <template v-else>
-            <dt>快递公司</dt>
-            <dd>{{ enumLabel(EXPRESS_COMPANY, order.expressCompany) || '—' }}</dd>
-            <dt>运单号</dt>
-            <dd><CodeText :value="order.trackingNo || ''" /></dd>
-            <dt>收件人</dt>
-            <dd>{{ order.recipientName || '—' }}（{{ order.recipientPhoneMask || '—' }}）</dd>
-          </template>
-          <template v-if="order.lostAt">
-            <dt>遗失时间</dt>
-            <dd>{{ formatDateTime(order.lostAt) }}</dd>
-            <dt>遗失说明</dt>
-            <dd>{{ order.lostReason || '—' }}</dd>
-          </template>
-        </dl>
+            <dt>袋码</dt>
+            <dd><CodeText :value="order.bagCode || ''" /></dd>
+            <dt>用户</dt>
+            <dd>#{{ order.userId ?? '—' }}</dd>
+            <dt>取袋站点</dt>
+            <dd>{{ stationName(order.borrowStationId) }}</dd>
+            <dt>还袋站点</dt>
+            <dd>{{ order.returnStationId == null ? '—' : stationName(order.returnStationId) }}</dd>
+            <dt>取袋时间</dt>
+            <dd>{{ formatDateTime(order.borrowedAt) }}</dd>
+            <dt>启用时间</dt>
+            <dd>{{ formatDateTime(order.startedAt) }}</dd>
+            <dt>申报归还</dt>
+            <dd>{{ formatDateTime(order.returnDeclaredAt) }}</dd>
+            <dt>完成时间</dt>
+            <dd>{{ formatDateTime(order.finishedAt) }}</dd>
+            <template v-if="order.orderType === 'PICKUP'">
+              <dt>取件码</dt>
+              <dd>{{ order.pickupCodes || '—' }}</dd>
+              <dt>包裹件数</dt>
+              <dd class="sems-num">
+                {{ order.parcelCount ?? '—' }}
+              </dd>
+            </template>
+            <template v-else>
+              <dt>快递公司</dt>
+              <dd>{{ enumLabel(EXPRESS_COMPANY, order.expressCompany) || '—' }}</dd>
+              <dt>运单号</dt>
+              <dd><CodeText :value="order.trackingNo || ''" /></dd>
+              <dt>收件人</dt>
+              <dd>{{ order.recipientName || '—' }}（{{ order.recipientPhoneMask || '—' }}）</dd>
+            </template>
+            <template v-if="order.lostAt">
+              <dt>遗失时间</dt>
+              <dd>{{ formatDateTime(order.lostAt) }}</dd>
+              <dt>遗失说明</dt>
+              <dd>{{ order.lostReason || '—' }}</dd>
+            </template>
+          </dl>
+        </section>
 
-        <h3 class="sems-order-drawer__subtitle">
-          袋流转时间线
-        </h3>
-        <Timeline :items="timeline" />
+        <section class="sems-order-drawer__section">
+          <h3 class="sems-order-drawer__subtitle">
+            袋流转时间线
+          </h3>
+          <Timeline :items="timeline" />
+        </section>
       </div>
     </PageState>
   </el-drawer>
@@ -168,16 +175,22 @@ watch(
   min-width: 0;
 }
 
+.sems-order-drawer__section {
+  min-width: 0;
+}
+
 .sems-order-drawer__fields {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr);
   gap: var(--sems-space-2) var(--sems-space-3);
   margin: 0;
-  font-size: 14px;
+  font-size: var(--sems-text-base);
 }
 
 .sems-order-drawer__fields dt {
   color: var(--sems-text-secondary);
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading);
 }
 
 .sems-order-drawer__fields dd {
@@ -190,8 +203,10 @@ watch(
 }
 
 .sems-order-drawer__subtitle {
-  margin: 0;
-  font-size: 16px;
+  margin: 0 0 var(--sems-space-3);
+  padding-bottom: var(--sems-space-2);
+  border-bottom: 1px solid var(--sems-border);
+  font-size: var(--sems-text-lg);
   font-weight: 600;
   color: var(--sems-text-primary);
 }

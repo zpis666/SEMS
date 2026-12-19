@@ -53,10 +53,10 @@ function percent(done, planned) {
 }
 
 const columns = [
-  { prop: 'bagCode', label: '袋码', minWidth: 170, slot: 'code', primary: true },
-  { prop: 'status', label: '明细状态', width: 110, slot: 'status' },
-  { prop: 'shippedAt', label: '出库时间', minWidth: 160, formatter: (row) => formatDateTime(row.shippedAt) },
-  { prop: 'receivedAt', label: '核收时间', minWidth: 160, formatter: (row) => formatDateTime(row.receivedAt) },
+  { prop: 'bagCode', label: '袋码', minWidth: 190, slot: 'code', primary: true },
+  { prop: 'status', label: '明细状态', width: 96, slot: 'status' },
+  { prop: 'shippedAt', label: '出库时间', minWidth: 176, formatter: (row) => formatDateTime(row.shippedAt) },
+  { prop: 'receivedAt', label: '核收时间', minWidth: 170, formatter: (row) => formatDateTime(row.receivedAt) },
 ]
 </script>
 
@@ -64,7 +64,7 @@ const columns = [
   <el-drawer
     :model-value="modelValue"
     title="调拨单详情"
-    :size="isMobile ? '100%' : '640px'"
+    :size="isMobile ? '100%' : '720px'"
     @update:model-value="(value) => $emit('update:modelValue', value)"
   >
     <PageState
@@ -93,33 +93,51 @@ const columns = [
             <span class="sems-muted">→</span>
             {{ stations.nameOf(order.toStationId) }}
           </p>
-          <dl class="sems-alloc-detail__fields">
-            <dt>计划数量</dt>
-            <dd class="sems-num">
-              {{ order.plannedCount }}
-            </dd>
-            <dt>已出库</dt>
-            <dd class="sems-num">
-              {{ order.shippedCount ?? 0 }}
-            </dd>
-            <dt>已核收</dt>
-            <dd class="sems-num">
-              {{ order.receivedCount ?? 0 }}
-            </dd>
-            <dt>在途遗失</dt>
-            <dd class="sems-num">
-              {{ lostCount }}
-            </dd>
-            <dt>出库完成</dt>
-            <dd>{{ order.dispatchFinished ? '是' : '否' }}</dd>
-            <dt>创建时间</dt>
-            <dd>{{ formatDateTime(order.createdAt) }}</dd>
-            <dt>出库时间</dt>
-            <dd>{{ formatDateTime(order.dispatchedAt) }}</dd>
-            <dt>完成时间</dt>
-            <dd>{{ formatDateTime(order.completedAt) }}</dd>
-            <dt>备注</dt>
-            <dd>{{ order.remark || '—' }}</dd>
+          <dl class="sems-ledger">
+            <div class="sems-ledger__row">
+              <dt>计划数量</dt>
+              <dd class="sems-num">
+                {{ order.plannedCount }}
+              </dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>已出库</dt>
+              <dd class="sems-num">
+                {{ order.shippedCount ?? 0 }}
+              </dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>已核收</dt>
+              <dd class="sems-num">
+                {{ order.receivedCount ?? 0 }}
+              </dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>在途遗失</dt>
+              <dd class="sems-num">
+                {{ lostCount }}
+              </dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>出库完成</dt>
+              <dd>{{ order.dispatchFinished ? '是' : '否' }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>创建时间</dt>
+              <dd>{{ formatDateTime(order.createdAt) }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>出库时间</dt>
+              <dd>{{ formatDateTime(order.dispatchedAt) }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>完成时间</dt>
+              <dd>{{ formatDateTime(order.completedAt) }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>备注</dt>
+              <dd>{{ order.remark || '—' }}</dd>
+            </div>
           </dl>
         </section>
 
@@ -129,6 +147,7 @@ const columns = [
             <el-progress
               :percentage="percent(order.shippedCount, order.plannedCount)"
               :stroke-width="10"
+              :show-text="false"
             />
             <span class="sems-num sems-muted">{{ order.shippedCount ?? 0 }} / {{ order.plannedCount }}</span>
           </div>
@@ -137,6 +156,7 @@ const columns = [
             <el-progress
               :percentage="percent(order.receivedCount, order.plannedCount)"
               :stroke-width="10"
+              :show-text="false"
             />
             <span class="sems-num sems-muted">{{ order.receivedCount ?? 0 }} / {{ order.plannedCount }}</span>
           </div>
@@ -194,27 +214,9 @@ const columns = [
 
 .sems-alloc-detail__title {
   margin: 0 0 var(--sems-space-3);
-  font-size: 16px;
+  font-size: var(--sems-text-lg);
   font-weight: 600;
   color: var(--sems-text-primary);
-}
-
-.sems-alloc-detail__fields {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--sems-space-2) var(--sems-space-3);
-  margin: 0;
-}
-
-.sems-alloc-detail__fields dt {
-  color: var(--sems-text-secondary);
-}
-
-.sems-alloc-detail__fields dd {
-  margin: 0;
-  min-width: 0;
-  color: var(--sems-text-regular);
-  overflow-wrap: anywhere;
 }
 
 .sems-alloc-detail__bar {

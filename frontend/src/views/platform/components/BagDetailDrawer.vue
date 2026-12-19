@@ -110,24 +110,38 @@ onBeforeUnmount(revokeQr)
         >
           <dl
             v-if="detail.data.value"
-            class="sems-bag-detail__fields"
+            class="sems-ledger"
           >
-            <dt>袋码</dt>
-            <dd><CodeText :value="detail.data.value.bagCode" /></dd>
-            <dt>规格</dt>
-            <dd>{{ enumLabel(BAG_SPEC, detail.data.value.spec) }}</dd>
-            <dt>状态</dt>
-            <dd><BagStatusTag :status="detail.data.value.status" /></dd>
-            <dt>所属站点</dt>
-            <dd>{{ detail.data.value.stationName || '—' }}</dd>
-            <dt>复用次数</dt>
-            <dd class="sems-num">
-              {{ useText }}
-            </dd>
-            <dt>批次号</dt>
-            <dd><CodeText :value="detail.data.value.batchNo || ''" /></dd>
-            <dt>建档时间</dt>
-            <dd>{{ formatDateTime(detail.data.value.createdAt) }}</dd>
+            <div class="sems-ledger__row">
+              <dt>袋码</dt>
+              <dd><CodeText :value="detail.data.value.bagCode" /></dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>规格</dt>
+              <dd>{{ enumLabel(BAG_SPEC, detail.data.value.spec) }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>状态</dt>
+              <dd><BagStatusTag :status="detail.data.value.status" /></dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>所属站点</dt>
+              <dd>{{ detail.data.value.stationName || '—' }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>复用次数</dt>
+              <dd class="sems-num">
+                {{ useText }}
+              </dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>批次号</dt>
+              <dd><CodeText :value="detail.data.value.batchNo || ''" /></dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>建档时间</dt>
+              <dd>{{ formatDateTime(detail.data.value.createdAt) }}</dd>
+            </div>
           </dl>
         </PageState>
       </section>
@@ -220,24 +234,6 @@ onBeforeUnmount(revokeQr)
 
 .sems-bag-detail__head .sems-bag-detail__title {
   margin-bottom: 0;
-}
-
-.sems-bag-detail__fields {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--sems-space-2) var(--sems-space-3);
-  margin: 0;
-}
-
-.sems-bag-detail__fields dt {
-  color: var(--sems-text-secondary);
-}
-
-.sems-bag-detail__fields dd {
-  margin: 0;
-  min-width: 0;
-  color: var(--sems-text-regular);
-  overflow-wrap: anywhere;
 }
 
 .sems-qr {

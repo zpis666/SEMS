@@ -72,6 +72,17 @@ useWsEvent('ws:resync', reload)
 
 <template>
   <div class="sems-stock-records">
+    <div class="sems-card__head">
+      <div>
+        <h2 class="sems-card__title">
+          出入库流水
+        </h2>
+        <p class="sems-card__sub">
+          共 {{ total }} 条记录，按方向、事件、袋码与时间筛选
+        </p>
+      </div>
+    </div>
+
     <el-form
       inline
       class="sems-station-filter"
@@ -144,8 +155,9 @@ useWsEvent('ws:resync', reload)
     <PageState
       :loading="loading"
       :error="errorMessage"
-      :empty="!loading && !records.length"
+      :empty="!records.length"
       empty-text="没有符合条件的出入库流水"
+      empty-glyph="search"
       @retry="reload"
     >
       <ResponsiveTable
@@ -192,7 +204,7 @@ useWsEvent('ws:resync', reload)
 .sems-stock-records {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
 }
 </style>

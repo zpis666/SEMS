@@ -4,6 +4,7 @@ import {
   STATUS_COLOR_VAR,
   pieTotal,
   statusPieOption,
+  statusSegments,
   stockOption,
   trendOption,
   turnoverOption,
@@ -74,5 +75,29 @@ describe('袋状态占比环形图', () => {
     expect(data.find((d) => d.name === '报废').value).toBe(0)
     expect(pieTotal(distribution)).toBe(7)
     expect(pieTotal(null)).toBe(0)
+  })
+})
+
+describe('袋状态分布条（看板时刻）', () => {
+  it('按 8 态顺序给出数量、占比与颜色变量，零值保留', () => {
+    const segs = statusSegments({ IDLE: 4, DELIVERING: 2, LOST: 1 })
+    expect(segs).toHaveLength(8)
+    expect(segs.map((s) => s.status)).toEqual(Object.keys(BAG_STATUS))
+    const idle = segs.find((s) => s.status === 'IDLE')
+    expect(idle).toMatchObject({
+      label: '空闲',
+      count: 4,
+      percentText: '57.1%',
+      colorVar: STATUS_COLOR_VAR.IDLE,
+    })
+    expect(idle.ratio).toBeCloseTo(4 / 7)
+    expect(segs.find((s) => s.status === 'SCRAPPED')).toMatchObject({ count: 0, ratio: 0, percentText: '0.0%' })
+  })
+
+  it('全为 0 或空对象时各段占比为 0，不产生 NaN', () => {
+    for (const dist of [{}, null, { IDLE: 0 }]) {
+      const segs = statusSegments(dist)
+      expect(segs.every((s) => s.count === 0 && s.ratio === 0 && s.percentText === '0.0%')).toBe(true)
+    }
   })
 })

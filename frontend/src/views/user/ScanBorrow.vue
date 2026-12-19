@@ -1,13 +1,16 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Loading } from '@element-plus/icons-vue'
+import { CircleCheckFilled, Loading } from '@element-plus/icons-vue'
 import CameraScanner from '@/components/CameraScanner.vue'
 import CodeText from '@/components/CodeText.vue'
 import ResultCard from '@/components/ResultCard.vue'
 import { getBag } from '@/api/bag'
 import { borrowBag } from '@/api/order'
 import { useWsEvent } from '@/utils/useWsEvent'
+import { gsap } from '@/utils/gsap'
+import { useGsap } from '@/utils/useGsap'
+import { loadScenePlugins, useAlive } from '@/utils/motionScene'
 import { BAG_STATUS } from '@/constants/status'
 import { FALLBACK_TEXT, NETWORK_CODE } from '@/constants/errors'
 import { ORDER_TYPE, enumLabel } from '@/constants/enums'
@@ -206,6 +209,61 @@ async function refreshBag() {
   }
 }
 
+// 本页时刻（视觉规范第 9.2 节）：取袋成功时结果卡图标描圈，并对订单号做一次底线强调。
+// 场景插件（DrawSVG）按需懒加载；减弱动态效果或单元测试下不加载，直接呈现完整圆圈与底线。
+const root = ref(null)
+const ringRef = ref(null)
+const orderMarkRef = ref(null)
+const gsapScope = useGsap(root)
+const alive = useAlive()
+
+watch(
+  () => phase.value,
+  (value) => {
+    if (value !== 'result') return
+    const mark = orderMarkRef.value
+    const ring = ringRef.value
+    gsapScope.runOr(
+      () => {
+        if (mark) {
+          gsap.fromTo(
+            mark,
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.55, delay: 0.12, ease: 'sems-out', clearProps: 'transform' },
+          )
+        }
+        if (!ring) return
+        // 先隐藏全圈，等 DrawSVG 注册后再从 0 描到满，避免加载瞬间闪现完整圆
+        gsap.set(ring, { opacity: 0 })
+        loadScenePlugins()
+          .then(() => {
+            if (!alive.alive) return
+            if (!gsapScope.active) {
+              gsap.set(ring, { opacity: 1 })
+              return
+            }
+            gsapScope.run(() => {
+              gsap.set(ring, { opacity: 1 })
+              gsap.fromTo(
+                ring,
+                { drawSVG: '0% 0%' },
+                { drawSVG: '0% 100%', duration: 0.7, ease: 'sems-out' },
+              )
+            })
+          })
+          .catch(() => {
+            if (ring) gsap.set(ring, { opacity: 1 })
+          })
+      },
+      () => {
+        const targets = [mark, ring].filter(Boolean)
+        if (targets.length) gsap.set(targets, { clearProps: 'transform,opacity' })
+      },
+    )
+  },
+  { flush: 'post' },
+)
+
 watch(
   () => route.params.bagCode,
   (code) => {
@@ -222,44 +280,57 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="sems-scan-page">
+  <div
+    ref="root"
+    class="sems-scan-page"
+  >
     <section
       v-if="phase === 'scan'"
       class="sems-scan"
     >
-      <CameraScanner
-        mode="inline"
-        :show-manual="false"
-        :hint="CAMERA_HINT"
-        @detected="onDetected"
-      />
-      <div class="sems-scan__manual">
-        <el-input
-          v-model="manualInput"
-          class="sems-scan__input"
-          placeholder="无法扫码时，手动输入袋码"
-          aria-label="手动输入袋码"
-          autocomplete="off"
-          autocapitalize="characters"
-          spellcheck="false"
-          clearable
-          @keydown="onManualKey"
+      <div class="sems-card sems-scan__camera">
+        <CameraScanner
+          mode="inline"
+          :show-manual="false"
+          :hint="CAMERA_HINT"
+          @detected="onDetected"
         />
-        <el-button
-          type="primary"
-          :disabled="!manualInput.trim()"
-          @click="submitManual"
-        >
-          查袋
-        </el-button>
       </div>
-      <p
-        v-if="hintText"
-        class="sems-scan__hint"
-        role="alert"
-      >
-        {{ hintText }}
-      </p>
+
+      <div class="sems-card sems-scan__manual-card">
+        <label
+          class="sems-scan__label"
+          for="sems-manual-bag"
+        >手动输入袋码</label>
+        <div class="sems-scan__manual">
+          <el-input
+            id="sems-manual-bag"
+            v-model="manualInput"
+            class="sems-scan__input"
+            placeholder="无法扫码时，手动输入袋码"
+            aria-label="手动输入袋码"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            clearable
+            @keydown="onManualKey"
+          />
+          <el-button
+            type="primary"
+            :disabled="!manualInput.trim()"
+            @click="submitManual"
+          >
+            查袋
+          </el-button>
+        </div>
+        <p
+          v-if="hintText"
+          class="sems-scan__hint"
+          role="alert"
+        >
+          {{ hintText }}
+        </p>
+      </div>
     </section>
 
     <section
@@ -283,7 +354,7 @@ onMounted(() => {
       </template>
       <div
         v-else
-        class="sems-card"
+        class="sems-card sems-confirm__skeleton"
       >
         <el-skeleton
           :rows="4"
@@ -300,7 +371,7 @@ onMounted(() => {
       </p>
       <p
         v-else-if="bag && !orderType"
-        class="sems-muted"
+        class="sems-confirm__tip"
       >
         请先选择取件或寄件用途
       </p>
@@ -326,9 +397,10 @@ onMounted(() => {
       v-else-if="phase === 'submitting'"
       class="sems-card sems-submitting"
       role="status"
+      aria-live="polite"
     >
       <el-icon
-        :size="36"
+        :size="34"
         class="is-loading sems-submitting__icon"
       >
         <Loading />
@@ -342,18 +414,55 @@ onMounted(() => {
       v-else-if="phase === 'result' && createdOrder"
       class="sems-result"
     >
-      <ResultCard
-        type="success"
-        title="取袋成功"
-        description="请在使用前完成启用登记"
+      <div
+        class="sems-card sems-result-card is-success"
+        role="status"
       >
+        <div class="sems-result__seal">
+          <svg
+            class="sems-result__ring"
+            viewBox="0 0 96 96"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle
+              class="sems-result__ring-track"
+              cx="48"
+              cy="48"
+              r="43"
+            />
+            <circle
+              ref="ringRef"
+              class="sems-result__ring-path"
+              cx="48"
+              cy="48"
+              r="43"
+            />
+          </svg>
+          <el-icon class="sems-result-card__icon">
+            <CircleCheckFilled />
+          </el-icon>
+        </div>
+
+        <h2 class="sems-result-card__title">
+          取袋成功
+        </h2>
+        <p class="sems-result-card__desc">
+          请在使用前完成启用登记
+        </p>
+
         <dl class="sems-result__order">
-          <div class="sems-result__row">
+          <div class="sems-result__row sems-result__row--hero">
             <dt>订单号</dt>
-            <dd>
+            <dd class="sems-result__order-value">
               <CodeText
                 :value="createdOrder.orderNo"
                 copyable
+              />
+              <span
+                ref="orderMarkRef"
+                class="sems-result__order-mark"
+                aria-hidden="true"
               />
             </dd>
           </div>
@@ -368,7 +477,8 @@ onMounted(() => {
             <dd>{{ enumLabel(ORDER_TYPE, createdOrder.orderType) }}</dd>
           </div>
         </dl>
-        <template #actions>
+
+        <div class="sems-result-card__actions">
           <el-button
             type="primary"
             @click="goDetail"
@@ -378,8 +488,8 @@ onMounted(() => {
           <el-button @click="goHome">
             返回首页
           </el-button>
-        </template>
-      </ResultCard>
+        </div>
+      </div>
     </section>
 
     <section
@@ -429,55 +539,25 @@ onMounted(() => {
   margin: 0;
 }
 
-.sems-scan__hint,
-.sems-confirm__notice,
-.sems-confirm__block {
-  margin: 0;
-  padding: var(--sems-space-2) var(--sems-space-3);
-  border-radius: var(--sems-radius-sm);
-  font-size: 13px;
+/* ---------- 扫码态 ---------- */
+.sems-scan__camera,
+.sems-scan__manual-card {
+  padding: var(--sems-space-4);
+  border-radius: var(--sems-radius-lg);
 }
 
-.sems-scan__hint,
-.sems-confirm__block {
-  background-color: var(--sems-color-danger-soft);
-  color: var(--sems-color-danger);
+.sems-scan__manual-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-2);
 }
 
-.sems-confirm__notice {
-  background-color: var(--sems-color-warning-soft);
-  color: var(--sems-color-warning);
+.sems-scan__label {
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-secondary);
 }
 
-/* 底部通栏主按钮：44px 高，触控友好（视觉规范第 4 节） */
-.sems-confirm__submit {
-  width: 100%;
-  height: 44px;
-  margin-top: var(--sems-space-2);
-}
-
-.sems-confirm__rescan {
-  align-self: center;
-  min-height: 44px;
-}
-
-.sems-submitting {
-  align-items: center;
-  gap: var(--sems-space-3);
-  padding: var(--sems-space-6) var(--sems-space-4);
-  text-align: center;
-}
-
-.sems-submitting__icon {
-  color: var(--sems-color-primary);
-}
-
-.sems-submitting__text {
-  margin: 0;
-  color: var(--sems-text-regular);
-}
-
-/* 手输袋码行：输入框占满剩余宽度，查袋按钮 44px 高，与取景框同宽 */
 .sems-scan__manual {
   display: flex;
   align-items: center;
@@ -499,14 +579,149 @@ onMounted(() => {
   flex-shrink: 0;
 }
 
-/* 结果卡内的订单明细（ResultCard 默认插槽） */
+.sems-scan__hint,
+.sems-confirm__notice,
+.sems-confirm__block {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--sems-radius-md);
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+}
+
+.sems-scan__hint,
+.sems-confirm__block {
+  background-color: var(--sems-color-danger-soft);
+  color: var(--sems-color-danger);
+}
+
+.sems-confirm__notice {
+  background-color: var(--sems-color-warning-soft);
+  color: var(--sems-color-warning);
+}
+
+/* ---------- 确认态 ---------- */
+.sems-confirm__skeleton {
+  padding: var(--sems-space-4);
+  border-radius: var(--sems-radius-lg);
+}
+
+.sems-confirm__tip {
+  margin: 0;
+  text-align: center;
+  font-size: var(--sems-text-sm);
+  color: var(--sems-text-secondary);
+}
+
+/* 底部通栏主按钮：44px 高，触控友好（视觉规范第 4 节） */
+.sems-confirm__submit {
+  width: 100%;
+  height: 44px;
+  margin-top: var(--sems-space-1);
+}
+
+.sems-confirm__rescan {
+  align-self: center;
+  min-height: 44px;
+}
+
+/* ---------- 提交中 ---------- */
+.sems-submitting {
+  align-items: center;
+  gap: var(--sems-space-3);
+  padding: var(--sems-space-6) var(--sems-space-4);
+  border-radius: var(--sems-radius-lg);
+  text-align: center;
+}
+
+.sems-submitting__icon {
+  color: var(--sems-color-primary);
+}
+
+.sems-submitting__text {
+  margin: 0;
+  color: var(--sems-text-regular);
+}
+
+/* ---------- 结果卡（成功） ---------- */
+.sems-result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sems-space-3);
+  padding: var(--sems-space-5) var(--sems-space-4) var(--sems-space-4);
+  border-radius: var(--sems-radius-lg);
+  text-align: center;
+  min-width: 0;
+}
+
+.sems-result__seal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: var(--sems-space-1);
+}
+
+.sems-result__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.sems-result__ring-track,
+.sems-result__ring-path {
+  fill: none;
+}
+
+.sems-result__ring-track {
+  stroke: var(--sems-border);
+  stroke-width: 2;
+}
+
+.sems-result__ring-path {
+  stroke: var(--sems-color-success);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.sems-result-card__icon {
+  position: relative;
+  z-index: 1;
+  font-size: 56px;
+  color: var(--sems-color-success);
+}
+
+.sems-result-card__title {
+  margin: 0;
+  font-size: var(--sems-text-2xl);
+  font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  letter-spacing: -0.01em;
+  color: var(--sems-text-primary);
+}
+
+.sems-result-card__desc {
+  margin: 0;
+  font-size: var(--sems-text-base);
+  color: var(--sems-text-regular);
+}
+
+/* 订单明细：账本式三行，订单号置于浅青底的头行并带描线强调 */
 .sems-result__order {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-2);
   width: 100%;
-  max-width: 320px;
-  margin: 0;
+  margin: var(--sems-space-1) 0 0;
+  border: 1px solid var(--sems-border);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-page);
+  overflow: hidden;
   text-align: left;
 }
 
@@ -516,10 +731,18 @@ onMounted(() => {
   justify-content: space-between;
   gap: var(--sems-space-3);
   min-width: 0;
+  padding: 10px 12px;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+}
+
+.sems-result__row + .sems-result__row {
+  border-top: 1px solid var(--sems-border);
 }
 
 .sems-result__row dt {
   flex-shrink: 0;
+  font-size: var(--sems-text-xs);
   color: var(--sems-text-secondary);
 }
 
@@ -527,5 +750,69 @@ onMounted(() => {
   margin: 0;
   min-width: 0;
   text-align: right;
+  color: var(--sems-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.sems-result__row--hero {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 12px 14px;
+  background-color: var(--sems-color-primary-soft);
+}
+
+.sems-result__row--hero dt {
+  color: var(--sems-color-primary-dark);
+}
+
+.sems-result__order-value {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+
+.sems-result__order-value :deep(.sems-code) {
+  font-size: var(--sems-text-lg);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--sems-color-primary-dark);
+}
+
+.sems-result__order-value :deep(.sems-code-text__icon) {
+  color: var(--sems-color-primary);
+}
+
+.sems-result__order-mark {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--sems-radius-full);
+  background-color: var(--sems-color-primary);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.sems-result-card__actions {
+  display: flex;
+  gap: var(--sems-space-2);
+  width: 100%;
+  margin-top: var(--sems-space-1);
+}
+
+.sems-result-card__actions :deep(.el-button) {
+  flex: 1;
+  height: 44px;
+  min-height: 44px;
+  margin-left: 0;
+}
+
+@media (max-width: 359px) {
+  .sems-result-card__actions {
+    flex-direction: column;
+  }
 }
 </style>

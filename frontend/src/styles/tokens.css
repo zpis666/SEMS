@@ -1,58 +1,111 @@
-/* 设计令牌（视觉规范第 1、2、7 节）：全项目唯一允许出现十六进制色值与 rgb()/rgba() 的文件 */
+/* 设计令牌（视觉规范第 1、2、7、9 节）：全项目唯一允许出现十六进制色值与 rgb()/rgba() 的文件 */
 
 :root {
   /* 只做浅色（视觉规范首段）；告诉浏览器表单控件也用浅色绘制 */
   color-scheme: light;
 
-  /* ---- 颜色 ---- */
+  /* ---- 颜色：品牌青绿只给"动作"，大面积色块用深青墨（快递袋的材质色） ---- */
   --sems-color-primary: #0F766E;
-  --sems-color-primary-dark: #0C5E58;
-  --sems-color-primary-soft: #E7F1F0;
+  --sems-color-primary-dark: #0B5A53;
+  --sems-color-primary-soft: #E3F1EF;
+  --sems-color-primary-bright: #34C4B0;
+  --sems-color-primary-soft-hover: color-mix(in srgb, var(--sems-color-primary) 20%, #FFFFFF);
+
+  --sems-ink: #10201D;
+  --sems-ink-raised: #182B27;
+  --sems-on-ink: #EEF4F2;
+  --sems-on-ink-muted: #A2B7B1;
+  --sems-on-ink-line: rgba(238, 244, 242, 0.14);
+
   --sems-color-success: #15803D;
   --sems-color-warning: #B45309;
   --sems-color-danger: #DC2626;
   --sems-color-info: #52655F;
-  --sems-bg-page: #F4F7F6;
+
+  /* ---- 表面：纸面 → 侧栏浅青 → 白卡，三层地面撑起层次，不靠阴影 ---- */
+  --sems-bg-page: #F3F6F5;
+  --sems-bg-tint: #ECF3F1;
+  --sems-bg-sunken: #EAEFED;
   --sems-bg-card: #FFFFFF;
-  --sems-border: #DDE5E3;
-  --sems-text-primary: #1F2D2A;
-  --sems-text-regular: #3F4F4B;
-  --sems-text-secondary: #52655F;
-  --sems-text-placeholder: #8A9A96;
+
+  --sems-border: #E1E7E5;
+  --sems-border-strong: #C9D3D0;
+
+  --sems-text-primary: #182220;
+  --sems-text-regular: #3A4844;
+  --sems-text-secondary: #566661;
+  --sems-text-placeholder: #8A9793;
 
   /* 派生浅底：失败行、告警条；组件只引用这些变量，不自行混色 */
   --sems-color-danger-soft: color-mix(in srgb, var(--sems-color-danger) 8%, #FFFFFF);
   --sems-color-success-soft: color-mix(in srgb, var(--sems-color-success) 10%, #FFFFFF);
   --sems-color-warning-soft: color-mix(in srgb, var(--sems-color-warning) 10%, #FFFFFF);
+  --sems-color-danger-line: color-mix(in srgb, var(--sems-color-danger) 45%, #FFFFFF);
 
   /* ---- 图表系列色（视觉规范第 7 节）：主色取 --sems-color-primary ---- */
-  --sems-chart-2: #0EA5E9;
+  --sems-chart-2: #0E8FC9;
   --sems-chart-3: #B45309;
   --sems-chart-4: #7C3AED;
   --sems-chart-5: #64748B;
 
-  /* ---- 圆角、阴影、间距 ---- */
-  --sems-radius-sm: 4px;
-  --sems-radius-md: 8px;
-  --sems-radius-lg: 12px;
-  --sems-shadow-card: 0 1px 2px rgba(15, 46, 42, 0.06);
+  /* ---- 字阶：中文正文 14px、行高 1.6；数字与标题另给紧凑行高 ---- */
+  --sems-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --sems-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  --sems-text-xs: 12px;
+  --sems-text-sm: 13px;
+  --sems-text-base: 14px;
+  --sems-text-md: 15px;
+  --sems-text-lg: 16px;
+  --sems-text-xl: 18px;
+  --sems-text-2xl: 20px;
+  --sems-text-3xl: 24px;
+  --sems-text-4xl: 32px;
+  --sems-text-5xl: 40px;
+
+  --sems-leading-tight: 1.25;
+  --sems-leading-snug: 1.45;
+  --sems-leading: 1.6;
+
+  /* ---- 圆角：标签与输入 / 卡片与按钮 / 对话框与用户端大卡 ---- */
+  --sems-radius-sm: 6px;
+  --sems-radius-md: 10px;
+  --sems-radius-lg: 16px;
+  --sems-radius-full: 999px;
+
+  /* ---- 阴影：卡片只有一档（发丝线环 + 极浅投影）；浮层用 float；深墨面用 ink ---- */
+  --sems-shadow-card: 0 0 0 1px rgba(22, 45, 40, 0.07), 0 1px 2px rgba(22, 45, 40, 0.04);
+  --sems-shadow-card-hover: 0 0 0 1px color-mix(in srgb, var(--sems-color-primary) 45%, transparent), 0 1px 2px rgba(22, 45, 40, 0.04);
+  --sems-shadow-float: 0 0 0 1px rgba(22, 45, 40, 0.06), 0 2px 6px rgba(22, 45, 40, 0.06), 0 16px 40px -12px rgba(22, 45, 40, 0.2);
+  --sems-shadow-ink: 0 24px 48px -18px rgba(16, 32, 29, 0.55);
+
+  /* ---- 间距 ---- */
   --sems-space-1: 4px;
   --sems-space-2: 8px;
   --sems-space-3: 12px;
   --sems-space-4: 16px;
   --sems-space-5: 24px;
   --sems-space-6: 32px;
+  --sems-space-7: 40px;
 
-  /* ---- 字体 ---- */
-  --sems-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --sems-font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* ---- 动效：三条曲线各管一类动作，与 utils/gsap.js 注册的 CustomEase 取值一致 ---- */
+  --sems-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sems-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --sems-ease-control: cubic-bezier(0.4, 0, 0.2, 1);
+  --sems-dur-fast: 130ms;
+  --sems-dur-base: 180ms;
+  --sems-dur-slow: 280ms;
 
   /* ---- 布局尺寸 ---- */
-  --sems-header-height: 56px;
-  --sems-aside-width: 220px;
+  --sems-header-height: 52px;
+  --sems-aside-width: 232px;
   --sems-aside-width-collapsed: 64px;
   --sems-tabbar-height: 56px;
   --sems-table-row-height: 48px;
+  --sems-control-height: 36px;
+  --sems-control-height-lg: 44px;
+  --sems-control-height-sm: 28px;
+  --sems-content-max: 1480px;
 
   /* ---- Element Plus 变量覆盖（只覆盖 2.x 真实存在的变量，见视觉规范第 1 节） ---- */
   --el-color-primary: var(--sems-color-primary);
@@ -61,7 +114,7 @@
   --el-color-primary-light-7: color-mix(in srgb, var(--sems-color-primary) 30%, #FFFFFF);
   --el-color-primary-light-8: color-mix(in srgb, var(--sems-color-primary) 20%, #FFFFFF);
   --el-color-primary-light-9: color-mix(in srgb, var(--sems-color-primary) 10%, #FFFFFF);
-  --el-color-primary-dark-2: color-mix(in srgb, var(--sems-color-primary) 80%, #000000);
+  --el-color-primary-dark-2: var(--sems-color-primary-dark);
 
   --el-color-success: var(--sems-color-success);
   --el-color-success-light-3: color-mix(in srgb, var(--sems-color-success) 70%, #FFFFFF);
@@ -69,7 +122,6 @@
   --el-color-success-light-7: color-mix(in srgb, var(--sems-color-success) 30%, #FFFFFF);
   --el-color-success-light-8: color-mix(in srgb, var(--sems-color-success) 20%, #FFFFFF);
   --el-color-success-light-9: color-mix(in srgb, var(--sems-color-success) 10%, #FFFFFF);
-  --el-color-success-dark-2: color-mix(in srgb, var(--sems-color-success) 80%, #000000);
 
   --el-color-warning: var(--sems-color-warning);
   --el-color-warning-light-3: color-mix(in srgb, var(--sems-color-warning) 70%, #FFFFFF);
@@ -77,7 +129,6 @@
   --el-color-warning-light-7: color-mix(in srgb, var(--sems-color-warning) 30%, #FFFFFF);
   --el-color-warning-light-8: color-mix(in srgb, var(--sems-color-warning) 20%, #FFFFFF);
   --el-color-warning-light-9: color-mix(in srgb, var(--sems-color-warning) 10%, #FFFFFF);
-  --el-color-warning-dark-2: color-mix(in srgb, var(--sems-color-warning) 80%, #000000);
 
   --el-color-danger: var(--sems-color-danger);
   --el-color-danger-light-3: color-mix(in srgb, var(--sems-color-danger) 70%, #FFFFFF);
@@ -85,7 +136,7 @@
   --el-color-danger-light-7: color-mix(in srgb, var(--sems-color-danger) 30%, #FFFFFF);
   --el-color-danger-light-8: color-mix(in srgb, var(--sems-color-danger) 20%, #FFFFFF);
   --el-color-danger-light-9: color-mix(in srgb, var(--sems-color-danger) 10%, #FFFFFF);
-  --el-color-danger-dark-2: color-mix(in srgb, var(--sems-color-danger) 80%, #000000);
+  --el-color-danger-dark-2: #B71C1C;
 
   --el-color-info: var(--sems-color-info);
   --el-color-info-light-3: color-mix(in srgb, var(--sems-color-info) 70%, #FFFFFF);
@@ -93,40 +144,80 @@
   --el-color-info-light-7: color-mix(in srgb, var(--sems-color-info) 30%, #FFFFFF);
   --el-color-info-light-8: color-mix(in srgb, var(--sems-color-info) 20%, #FFFFFF);
   --el-color-info-light-9: color-mix(in srgb, var(--sems-color-info) 10%, #FFFFFF);
-  --el-color-info-dark-2: color-mix(in srgb, var(--sems-color-info) 80%, #000000);
 
   --el-bg-color: var(--sems-bg-card);
   --el-bg-color-page: var(--sems-bg-page);
-  --el-border-color: var(--sems-border);
+  --el-bg-color-overlay: var(--sems-bg-card);
+  --el-fill-color: var(--sems-bg-sunken);
+  --el-fill-color-light: var(--sems-bg-tint);
+  --el-fill-color-lighter: var(--sems-bg-page);
+  --el-fill-color-extra-light: var(--sems-bg-card);
+  --el-fill-color-dark: var(--sems-bg-sunken);
+  --el-fill-color-darker: var(--sems-bg-sunken);
+  --el-border-color: var(--sems-border-strong);
   --el-border-color-light: var(--sems-border);
   --el-border-color-lighter: var(--sems-border);
+  --el-border-color-extra-light: var(--sems-border);
+  --el-border-color-hover: var(--sems-color-primary);
   --el-text-color-primary: var(--sems-text-primary);
   --el-text-color-regular: var(--sems-text-regular);
   --el-text-color-secondary: var(--sems-text-secondary);
   --el-text-color-placeholder: var(--sems-text-placeholder);
+  --el-text-color-disabled: var(--sems-text-placeholder);
   --el-border-radius-base: var(--sems-radius-md);
   --el-border-radius-small: var(--sems-radius-sm);
+  --el-border-radius-round: var(--sems-radius-full);
   --el-font-family: var(--sems-font-sans);
+  --el-font-size-base: 14px;
+  --el-font-size-small: 13px;
+  --el-box-shadow: var(--sems-shadow-float);
+  --el-box-shadow-light: var(--sems-shadow-float);
+  --el-box-shadow-lighter: var(--sems-shadow-card);
+  --el-box-shadow-dark: var(--sems-shadow-float);
+  --el-mask-color: color-mix(in srgb, var(--sems-bg-card) 72%, transparent);
+  --el-mask-color-extra-light: color-mix(in srgb, var(--sems-bg-card) 72%, transparent);
+  --el-disabled-bg-color: var(--sems-bg-sunken);
+  --el-disabled-text-color: var(--sems-text-placeholder);
+  --el-disabled-border-color: var(--sems-border);
+
+  /* 组件过渡统一走控件曲线：打开 220ms，收起更快 */
+  --el-transition-duration: 220ms;
+  --el-transition-duration-fast: 150ms;
+  --el-transition-function-ease-in-out-bezier: var(--sems-ease-control);
+  --el-transition-function-fast-bezier: var(--sems-ease-control);
+  --el-transition-function-ease-out-bezier: var(--sems-ease-out);
+
+  --el-component-size: var(--sems-control-height);
+  --el-component-size-small: var(--sems-control-height-sm);
+  --el-component-size-large: var(--sems-control-height-lg);
 
   /* 表格、菜单等组件的底色（无对应的基础变量时在 element-override.css 中补充选择器） */
-  --el-table-header-bg-color: var(--sems-bg-page);
-  --el-table-row-hover-bg-color: var(--sems-color-primary-soft);
+  --el-table-header-bg-color: var(--sems-bg-sunken);
+  --el-table-row-hover-bg-color: var(--sems-bg-tint);
   --el-table-border-color: var(--sems-border);
+  --el-table-text-color: var(--sems-text-regular);
+  --el-table-header-text-color: var(--sems-text-secondary);
+  --el-table-current-row-bg-color: var(--sems-color-primary-soft);
   --el-menu-active-color: var(--sems-color-primary);
-  --el-menu-hover-bg-color: var(--sems-color-primary-soft);
+  --el-menu-hover-bg-color: color-mix(in srgb, var(--sems-bg-card) 60%, transparent);
+  --el-menu-text-color: var(--sems-text-regular);
+  --el-menu-bg-color: transparent;
 }
 
 html,
 body {
   margin: 0;
   font-family: var(--sems-font-sans);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: var(--sems-text-base);
+  line-height: var(--sems-leading);
   font-weight: 400;
   color: var(--sems-text-primary);
   background-color: var(--sems-bg-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sems-border-strong) transparent;
 }
 
 h1,
@@ -138,57 +229,100 @@ h6 {
   font-weight: 600;
 }
 
+::selection {
+  background-color: var(--sems-color-primary-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sems-color-primary);
+  outline-offset: 2px;
+}
+
 /* 等宽编码：袋码、订单号、运单号、批次号（视觉规范第 2 节） */
 .sems-code {
   font-family: var(--sems-font-mono);
-  letter-spacing: 0.02em;
+  font-size: 0.93em;
+  letter-spacing: 0.01em;
 }
 
-/* 数字统一等宽对齐 */
+/* 数字统一等宽对齐：补间与刷新时数位不跳动 */
 .sems-num {
   font-variant-numeric: tabular-nums;
 }
 
 .sems-muted {
   color: var(--sems-text-secondary);
-  font-size: 13px;
+  font-size: var(--sems-text-sm);
 }
 
-/* 卡片：白底、中圆角、唯一阴影档，无粗边框（视觉规范第 3 节） */
+/* 卡片：白底、中圆角、发丝线环，无粗边框（视觉规范第 3 节） */
 .sems-card {
   background-color: var(--sems-bg-card);
   border-radius: var(--sems-radius-md);
   box-shadow: var(--sems-shadow-card);
-  padding: var(--sems-space-4);
+  padding: var(--sems-space-4) var(--sems-space-5);
   min-width: 0;
 }
 
-/* 页面容器：标题行 → 筛选卡 → 内容卡，纵向间距 16px */
+/* 表格卡：去掉内边距，让表头与行贴边 */
+.sems-card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 可点击的卡片：悬停只变线环与标题色，不抬升不投影 */
+.sems-card--link {
+  transition: box-shadow var(--sems-dur-base) var(--sems-ease-control);
+}
+
+.sems-card--link:hover {
+  box-shadow: var(--sems-shadow-card-hover);
+}
+
+/* 页面容器：标题行 → 筛选 → 内容卡，纵向间距 16px，超宽屏下内容居中 */
 .sems-page {
   display: flex;
   flex-direction: column;
   gap: var(--sems-space-4);
   min-width: 0;
+  max-width: var(--sems-content-max);
+  margin: 0 auto;
 }
 
-/* 页面标题行：标题 20px/600，右侧放主操作 */
+/* 页面标题行：标题 24px/600 + 一句说明；右侧放唯一的主操作 */
 .sems-page-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--sems-space-3);
+  padding-top: var(--sems-space-1);
 }
 
 .sems-page-header__title {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--sems-text-3xl);
   font-weight: 600;
+  line-height: var(--sems-leading-tight);
+  letter-spacing: -0.01em;
   color: var(--sems-text-primary);
 }
 
 .sems-page-header__subtitle {
   margin: var(--sems-space-1) 0 0;
-  font-size: 13px;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
   color: var(--sems-text-secondary);
+}
+
+/* 减弱动态效果：所有 CSS 过渡与动画直接落到完成态（GSAP 侧由 utils/gsap.js 判断后不建动画） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

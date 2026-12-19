@@ -11,6 +11,7 @@ import { STATION_STATUS, enumLabel } from '@/constants/enums'
 import { useAsyncData } from '@/views/platform/useAsyncData'
 import { isBelowWarning } from '@/views/platform/platformRules'
 import { usePlatformStations } from '@/views/platform/usePlatformStations'
+import ListCard from '@/views/platform/components/ListCard.vue'
 import StationFormDialog from '@/views/platform/components/StationFormDialog.vue'
 import StationInventoryDrawer from '@/views/platform/components/StationInventoryDrawer.vue'
 
@@ -26,14 +27,14 @@ const invOpen = ref(false)
 const invTarget = ref(null)
 
 const columns = [
-  { prop: 'name', label: '名称', minWidth: 130, primary: true },
-  { prop: 'stationCode', label: '站点编码', minWidth: 120, slot: 'code' },
-  { prop: 'address', label: '地址', minWidth: 200 },
-  { prop: 'openHours', label: '营业时间', minWidth: 130, formatter: (row) => row.openHours || '—' },
-  { prop: 'available', label: '可用库存', width: 110, slot: 'available' },
-  { prop: 'warnThreshold', label: '预警阈值', width: 100 },
-  { prop: 'warning', label: '预警', width: 120, slot: 'warning' },
-  { prop: 'status', label: '启停', width: 150, slot: 'status' },
+  { prop: 'name', label: '名称', minWidth: 96, slot: 'name', primary: true },
+  { prop: 'stationCode', label: '站点编码', minWidth: 96, slot: 'code' },
+  { prop: 'address', label: '地址', minWidth: 160 },
+  { prop: 'openHours', label: '营业时间', minWidth: 116, formatter: (row) => row.openHours || '—' },
+  { prop: 'available', label: '可用库存', width: 88, slot: 'available' },
+  { prop: 'warnThreshold', label: '预警阈值', width: 88 },
+  { prop: 'warning', label: '预警', width: 124, slot: 'warning' },
+  { prop: 'status', label: '启停', width: 120, slot: 'status' },
 ]
 
 function rowClass(row) {
@@ -106,26 +107,39 @@ useWsEvent('ws:resync', refreshAll)
     </PageHeader>
 
     <section class="sems-card sems-warn">
-      <header class="sems-warn__head">
-        <el-icon class="sems-warn__icon">
-          <WarningFilled />
-        </el-icon>
-        <h2 class="sems-warn__title">
-          低库存预警
-        </h2>
-        <span class="sems-muted">可用库存低于预警阈值的启用站点</span>
+      <header class="sems-card__head sems-warn__head">
+        <div class="sems-warn__heading">
+          <el-icon
+            class="sems-warn__icon"
+            :size="18"
+          >
+            <WarningFilled />
+          </el-icon>
+          <h2 class="sems-card__title">
+            低库存预警
+          </h2>
+          <span
+            v-if="warnings.data.value.length"
+            class="sems-warn__count sems-num"
+          >{{ warnings.data.value.length }}</span>
+        </div>
+        <p class="sems-card__sub">
+          可用库存低于预警阈值的启用站点
+        </p>
       </header>
       <PageState
         :loading="warnings.loading.value"
         :error="warnings.error.value"
         :empty="warnings.data.value.length === 0"
         empty-text="当前没有低库存站点"
+        empty-glyph="box"
         @retry="warnings.load"
       >
         <ul class="sems-warn__list">
           <li
             v-for="item in warnings.data.value"
             :key="item.id"
+            class="sems-warn__item"
           >
             <el-tag
               type="danger"
@@ -134,19 +148,25 @@ useWsEvent('ws:resync', refreshAll)
             >
               {{ item.name }}
             </el-tag>
-            <span class="sems-num">可用 {{ item.available }} / 预警 {{ item.warnThreshold }}</span>
+            <span class="sems-num sems-warn__nums">
+              可用 <strong>{{ item.available }}</strong> / 预警 {{ item.warnThreshold }}
+            </span>
           </li>
         </ul>
       </PageState>
     </section>
 
-    <section class="sems-card">
+    <ListCard
+      title="站点列表"
+      :subtitle="`共 ${stationList.stations.value.length} 个站点`"
+    >
       <PageState
         :loading="stationList.loading.value"
         :error="stationList.error.value"
         :empty="stationList.stations.value.length === 0"
         empty-text="还没有站点，点击右上角新建"
         empty-action="新建站点"
+        empty-glyph="box"
         @retry="stationList.load"
         @empty-action="openCreate"
       >
@@ -156,8 +176,11 @@ useWsEvent('ws:resync', refreshAll)
           :row-class="rowClass"
           row-key="id"
           empty-text="还没有站点"
-          :action-width="170"
+          :action-width="150"
         >
+          <template #name="{ row }">
+            <span class="sems-key">{{ row.name }}</span>
+          </template>
           <template #code="{ row }">
             <span class="sems-code">{{ row.stationCode }}</span>
           </template>
@@ -216,7 +239,7 @@ useWsEvent('ws:resync', refreshAll)
           </template>
         </ResponsiveTable>
       </PageState>
-    </section>
+    </ListCard>
 
     <StationFormDialog
       v-model="formOpen"
@@ -240,6 +263,14 @@ useWsEvent('ws:resync', refreshAll)
 
 .sems-warn__head {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sems-space-1);
+  margin-bottom: 0;
+}
+
+.sems-warn__heading {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sems-space-2);
@@ -249,11 +280,18 @@ useWsEvent('ws:resync', refreshAll)
   color: var(--sems-color-danger);
 }
 
-.sems-warn__title {
-  margin: 0;
-  font-size: 16px;
+.sems-warn__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--sems-radius-full);
+  background-color: var(--sems-color-danger-soft);
+  color: var(--sems-color-danger);
+  font-size: var(--sems-text-xs);
   font-weight: 600;
-  color: var(--sems-text-primary);
 }
 
 .sems-warn__list {
@@ -266,11 +304,16 @@ useWsEvent('ws:resync', refreshAll)
   color: var(--sems-text-regular);
 }
 
-.sems-warn__list li {
+.sems-warn__item {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sems-space-2);
+}
+
+.sems-warn__nums strong {
+  font-weight: 600;
+  color: var(--sems-color-danger);
 }
 
 .sems-switch-cell {

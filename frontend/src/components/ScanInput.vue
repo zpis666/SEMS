@@ -1,8 +1,11 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Camera, Delete } from '@element-plus/icons-vue'
 import CameraScanner from '@/components/CameraScanner.vue'
 import CodeText from '@/components/CodeText.vue'
+import { useGsap } from '@/utils/useGsap'
+import { gsap } from '@/utils/gsap'
+import { shake } from '@/utils/motion'
 import { BATCH_MAX_SIZE } from '@/constants/limits'
 import { isValidBagCode, normalizeBagCode } from '@/utils/bagCode'
 
@@ -35,6 +38,7 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 
 const inputRef = ref(null)
+const root = ref(null)
 const draft = ref('')
 // 最近一次提示：error（校验失败/上限）、warning（重复）、'' 无提示
 const hint = ref({ type: '', text: '' })
@@ -47,19 +51,35 @@ function setHint(type, text) {
   hint.value = { type, text }
 }
 
+const { runOr } = useGsap(root)
+
+// 被拒绝的输入：输入框左右抖动 0.4 秒，同时提示条出现。动效关闭时只出提示。
+function reject(type, text) {
+  setHint(type, text)
+  runOr(
+    () => {
+      const input = root.value?.querySelector('.sems-scan-input__input')
+      const bar = root.value?.querySelector('.sems-scan-input__hint')
+      if (input) shake(input)
+      if (bar) gsap.from(bar, { y: -6, autoAlpha: 0, duration: 0.3, ease: 'sems-out', clearProps: 'transform,opacity,visibility' })
+    },
+    () => {},
+  )
+}
+
 function add(raw) {
   const code = normalizeBagCode(raw)
   if (!code) return false
   if (!isValidBagCode(code)) {
-    setHint('error', `袋码 ${code} 格式或校验位不正确，未加入清单`)
+    reject('error', `袋码 ${code} 格式或校验位不正确，未加入清单`)
     return false
   }
   if (codes.value.includes(code)) {
-    setHint('warning', `袋码 ${code} 已在清单中，未重复加入`)
+    reject('warning', `袋码 ${code} 已在清单中，未重复加入`)
     return false
   }
   if (codes.value.length >= props.max) {
-    setHint('error', `清单最多 ${props.max} 只，请先提交或删除部分袋码`)
+    reject('error', `清单最多 ${props.max} 只，请先提交或删除部分袋码`)
     return false
   }
   emit('update:modelValue', [...codes.value, code])
@@ -103,6 +123,29 @@ function setCodes(list) {
   setHint('', '')
 }
 
+// 新扫入的条目从上方落入；整批替换（仅保留失败项）时全部重播
+let shown = new Set()
+
+watch(
+  codes,
+  (next) => {
+    const previous = shown
+    shown = new Set(next)
+    const fresh = next.filter((code) => !previous.has(code))
+    if (!fresh.length) return
+    runOr(
+      () => {
+        const items = root.value?.querySelectorAll('.sems-scan-list__item')
+        if (!items) return
+        const nodes = Array.from(items).filter((node) => fresh.includes(node.dataset.code))
+        if (nodes.length) gsap.from(nodes, { y: -10, autoAlpha: 0, duration: 0.45, ease: 'sems-out', clearProps: 'transform,opacity,visibility' })
+      },
+      () => {},
+    )
+  },
+  { flush: 'post' },
+)
+
 onMounted(() => {
   nextTick(focus)
 })
@@ -111,7 +154,10 @@ defineExpose({ focus, setCodes })
 </script>
 
 <template>
-  <div class="sems-scan-input">
+  <div
+    ref="root"
+    class="sems-scan-input"
+  >
     <div class="sems-scan-input__bar">
       <el-input
         ref="inputRef"
@@ -155,6 +201,7 @@ defineExpose({ focus, setCodes })
         v-for="(code, index) in codes"
         :key="code"
         class="sems-scan-list__item"
+        :data-code="code"
         data-testid="scan-item"
       >
         <span class="sems-scan-list__index sems-num">{{ index + 1 }}</span>
@@ -238,7 +285,7 @@ defineExpose({ focus, setCodes })
   margin: 0;
   padding: var(--sems-space-2) var(--sems-space-3);
   border-radius: var(--sems-radius-sm);
-  font-size: 13px;
+  font-size: var(--sems-text-sm);
   background-color: var(--sems-color-primary-soft);
   color: var(--sems-text-regular);
 }
@@ -276,8 +323,14 @@ defineExpose({ focus, setCodes })
   gap: var(--sems-space-2) var(--sems-space-3);
   min-height: 40px;
   padding: var(--sems-space-1) var(--sems-space-3);
+  border-radius: var(--sems-radius-sm);
   border-bottom: 1px solid var(--sems-border);
   min-width: 0;
+  transition: background-color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-scan-list__item:hover {
+  background-color: var(--sems-bg-tint);
 }
 
 .sems-scan-list__index {
@@ -298,7 +351,7 @@ defineExpose({ focus, setCodes })
 }
 
 .sems-scan-list__empty {
-  padding: var(--sems-space-4) 0;
+  padding: var(--sems-space-5) 0;
   text-align: center;
 }
 </style>

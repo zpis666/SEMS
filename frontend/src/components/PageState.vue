@@ -1,8 +1,10 @@
 <script setup>
 import { WarningFilled } from '@element-plus/icons-vue'
+import EmptyGlyph from '@/components/EmptyGlyph.vue'
 
-// 三态展示（UI-08、视觉规范第 6 节）：失败 → 原因 + 重试；首屏加载 → 骨架屏；空数据 → 说明 + 可选操作。
+// 三态展示（UI-08、视觉规范第 6、10 节）：失败 → 原因 + 重试；首屏加载 → 骨架屏；空数据 → 说明 + 可选操作。
 // 重新加载（已有数据时的 loading）用 v-loading 遮罩，不清空内容。
+// 空态图与文案用本组件自带的线性小图（EmptyGlyph），不再使用 Element Plus 的立体插画。
 defineProps({
   loading: {
     type: Boolean,
@@ -25,6 +27,12 @@ defineProps({
   emptyAction: {
     type: String,
     default: '',
+  },
+  // 空态图的种类：bag 袋 / order 订单 / search 筛选结果 / box 通用
+  emptyGlyph: {
+    type: String,
+    default: 'box',
+    validator: (v) => ['bag', 'order', 'search', 'box'].includes(v),
   },
 })
 
@@ -57,19 +65,27 @@ const emit = defineEmits(['retry', 'empty-action'])
       :rows="3"
       animated
     />
-    <el-empty
+    <div
       v-else-if="empty"
-      :description="emptyText"
+      class="sems-empty"
     >
+      <EmptyGlyph
+        class="sems-empty__glyph"
+        :kind="emptyGlyph"
+      />
+      <p class="sems-empty__title">
+        {{ emptyText }}
+      </p>
       <el-button
         v-if="emptyAction"
         type="primary"
         plain
+        class="sems-empty__action"
         @click="emit('empty-action')"
       >
         {{ emptyAction }}
       </el-button>
-    </el-empty>
+    </div>
     <div
       v-else
       v-loading="loading"
@@ -100,6 +116,7 @@ const emit = defineEmits(['retry', 'empty-action'])
 }
 
 .sems-page-state__error-text {
+  max-width: 420px;
   margin: 0;
   color: var(--sems-text-regular);
   word-break: break-all;

@@ -1,4 +1,6 @@
 <script setup>
+import { Clock, Location } from '@element-plus/icons-vue'
+
 // 站点卡（PG-05）：名称、地址、营业时间、可用库存；库存为 0 灰显并标"暂无可用"（PG-05 交互）
 defineProps({
   station: {
@@ -22,12 +24,22 @@ defineProps({
         <span class="sems-station-card__unit">可用</span>
       </div>
     </div>
-    <p class="sems-station-card__line sems-muted">
-      {{ station.address || '—' }}
-    </p>
-    <p class="sems-station-card__line sems-muted">
-      营业时间 {{ station.openHours || '—' }}
-    </p>
+
+    <div class="sems-station-card__lines">
+      <p class="sems-station-card__line">
+        <el-icon :size="13">
+          <Location />
+        </el-icon>
+        <span>{{ station.address || '—' }}</span>
+      </p>
+      <p class="sems-station-card__line">
+        <el-icon :size="13">
+          <Clock />
+        </el-icon>
+        <span>营业时间 {{ station.openHours || '—' }}</span>
+      </p>
+    </div>
+
     <p
       v-if="station.available === 0"
       class="sems-station-card__empty"
@@ -41,13 +53,15 @@ defineProps({
 .sems-station-card {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-1);
+  gap: var(--sems-space-2);
+  padding: var(--sems-space-4);
   border-radius: var(--sems-radius-lg);
+  min-width: 0;
 }
 
 .sems-station-card__head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--sems-space-3);
   min-width: 0;
@@ -56,8 +70,9 @@ defineProps({
 .sems-station-card__name {
   margin: 0;
   min-width: 0;
-  font-size: 16px;
+  font-size: var(--sems-text-lg);
   font-weight: 600;
+  line-height: var(--sems-leading-snug);
   color: var(--sems-text-primary);
   overflow-wrap: anywhere;
 }
@@ -66,31 +81,55 @@ defineProps({
   display: flex;
   flex-shrink: 0;
   align-items: baseline;
-  gap: var(--sems-space-1);
+  gap: 4px;
 }
 
 .sems-station-card__num {
-  font-size: 28px;
+  font-size: var(--sems-text-3xl);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: var(--sems-leading-tight);
+  letter-spacing: -0.01em;
   color: var(--sems-color-primary);
 }
 
 .sems-station-card__unit {
-  font-size: 12px;
+  font-size: var(--sems-text-xs);
   color: var(--sems-text-secondary);
 }
 
+.sems-station-card__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .sems-station-card__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   margin: 0;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-secondary);
   overflow-wrap: anywhere;
 }
 
-.sems-station-card__empty {
-  margin: var(--sems-space-1) 0 0;
-  font-size: 13px;
-  font-weight: 600;
+.sems-station-card__line .el-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
   color: var(--sems-text-placeholder);
+}
+
+.sems-station-card__empty {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: var(--sems-radius-sm);
+  background-color: var(--sems-bg-sunken);
+  font-size: var(--sems-text-xs);
+  font-weight: 600;
+  color: var(--sems-text-secondary);
 }
 
 /* 库存为 0：数字与名称灰显，不抢主色 */

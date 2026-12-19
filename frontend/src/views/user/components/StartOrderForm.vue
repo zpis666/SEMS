@@ -259,6 +259,17 @@ async function submit() {
   min-width: 0;
 }
 
+.sems-start-form :deep(.el-form-item) {
+  margin-bottom: var(--sems-space-4);
+}
+
+.sems-start-form :deep(.el-form-item__label) {
+  padding-bottom: 4px;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-secondary);
+}
+
 .sems-start-form__alert {
   margin-bottom: var(--sems-space-3);
 }
@@ -276,6 +287,6 @@ async function submit() {
 .sems-start-form__submit {
   width: 100%;
   height: 44px;
-  margin-top: var(--sems-space-2);
+  margin-top: var(--sems-space-1);
 }
 </style>

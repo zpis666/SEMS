@@ -13,13 +13,16 @@ defineProps({
 
 <template>
   <section class="sems-card sems-bag-card">
-    <p class="sems-bag-card__label">
-      袋码
-    </p>
+    <div class="sems-bag-card__head">
+      <span class="sems-bag-card__label">袋码</span>
+      <BagStatusTag :status="bag.status" />
+    </div>
+
     <CodeText
       :value="bag.bagCode"
       class="sems-bag-card__code"
     />
+
     <dl class="sems-bag-card__rows">
       <div class="sems-bag-card__row">
         <dt>规格</dt>
@@ -28,12 +31,6 @@ defineProps({
       <div class="sems-bag-card__row">
         <dt>所属站点</dt>
         <dd>{{ bag.stationName || '—' }}</dd>
-      </div>
-      <div class="sems-bag-card__row">
-        <dt>当前状态</dt>
-        <dd>
-          <BagStatusTag :status="bag.status" />
-        </dd>
       </div>
     </dl>
   </section>
@@ -44,45 +41,57 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: var(--sems-space-2);
+  padding: var(--sems-space-4);
   border-radius: var(--sems-radius-lg);
+  min-width: 0;
+}
+
+.sems-bag-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sems-space-2);
 }
 
 .sems-bag-card__label {
-  margin: 0;
-  font-size: 13px;
+  font-size: var(--sems-text-sm);
   color: var(--sems-text-secondary);
 }
 
-/* 袋码是最醒目的编码，略放大；长码省略号由 CodeText 处理 */
+/* 袋码是确认阶段最醒目的编码；长码省略号由 CodeText 处理 */
 .sems-bag-card__code {
-  font-size: 18px;
+  font-size: var(--sems-text-xl);
   font-weight: 600;
+  color: var(--sems-text-primary);
 }
 
 .sems-bag-card__code :deep(.sems-code) {
-  font-size: 18px;
+  font-size: var(--sems-text-xl);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .sems-bag-card__rows {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-2);
-  margin: var(--sems-space-2) 0 0;
-  padding-top: var(--sems-space-2);
+  gap: 8px;
+  margin: var(--sems-space-1) 0 0;
+  padding-top: var(--sems-space-3);
   border-top: 1px solid var(--sems-border);
 }
 
 .sems-bag-card__row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--sems-space-3);
   min-width: 0;
-  font-size: 14px;
+  font-size: var(--sems-text-base);
 }
 
 .sems-bag-card__row dt {
   flex-shrink: 0;
+  font-size: var(--sems-text-sm);
   color: var(--sems-text-secondary);
 }
 

@@ -37,6 +37,13 @@ export default defineConfig({
           if (id.includes('/node_modules/echarts/') || id.includes('/node_modules/zrender/')) {
             return 'echarts'
           }
+          // GSAP 核心与常用插件（utils/gsap.js 引入的那几个）单独分包；
+          // 其余场景插件由 motionScene.js 动态 import，自然落在各自的路由分包里
+          if (id.includes('/node_modules/gsap/')) {
+            const file = id.slice(id.lastIndexOf('/') + 1)
+            const core = ['gsap-core', 'CSSPlugin', 'CustomEase', 'Flip', 'Observer', 'ScrollToPlugin', 'ScrollTrigger']
+            if (core.some((name) => file === `${name}.js` || file === `${name}.min.js`)) return 'gsap'
+          }
           return undefined
         },
       },

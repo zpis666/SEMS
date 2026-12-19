@@ -124,8 +124,9 @@ useWsEvent('ws:resync', reload)
     <PageState
       :loading="loading"
       :error="errorMessage"
-      :empty="!loading && !records.length"
+      :empty="!records.length"
       empty-text="暂无消毒记录"
+      empty-glyph="search"
       @retry="reload"
     >
       <ResponsiveTable
@@ -167,3 +168,12 @@ useWsEvent('ws:resync', reload)
     </PageState>
   </div>
 </template>
+
+<style scoped>
+.sems-disinfect-records {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+</style>

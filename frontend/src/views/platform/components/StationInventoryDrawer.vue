@@ -93,15 +93,18 @@ const belowWarning = computed(() => {
             :key="row.status"
             class="sems-inv__row"
           >
-            <BagStatusTag :status="row.status" />
+            <BagStatusTag
+              :status="row.status"
+              class="sems-inv__tag"
+            />
             <span class="sems-num sems-inv__count">{{ row.count }}</span>
             <div
-              class="sems-inv__bar"
+              class="sems-meter sems-meter--lg sems-inv__bar"
               aria-hidden="true"
             >
               <div
-                class="sems-inv__fill"
-                :style="{ width: `${row.percent}%` }"
+                class="sems-meter__fill"
+                :style="{ transform: `scaleX(${row.percent / 100})` }"
               />
             </div>
           </li>
@@ -152,9 +155,13 @@ const belowWarning = computed(() => {
 
 .sems-inv__row {
   display: grid;
-  grid-template-columns: minmax(0, 150px) 48px minmax(0, 1fr);
+  grid-template-columns: 150px 48px minmax(0, 1fr);
   align-items: center;
   gap: var(--sems-space-2);
+}
+
+.sems-inv__tag {
+  justify-self: start;
 }
 
 .sems-inv__count {
@@ -163,16 +170,7 @@ const belowWarning = computed(() => {
 }
 
 .sems-inv__bar {
-  height: 8px;
-  border-radius: var(--sems-radius-sm);
-  background-color: var(--sems-bg-page);
-  overflow: hidden;
-}
-
-.sems-inv__fill {
-  height: 100%;
-  border-radius: var(--sems-radius-sm);
-  background-color: var(--sems-color-primary);
+  min-width: 0;
 }
 
 @media (max-width: 767px) {

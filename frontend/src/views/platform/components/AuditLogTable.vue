@@ -53,7 +53,7 @@ function errorText(row) {
     >
       <el-table-column
         type="expand"
-        width="48"
+        width="44"
       >
         <template #default="{ row }">
           <div class="sems-audit-table__detail">
@@ -79,7 +79,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="时间"
-        width="170"
+        width="172"
       >
         <template #default="{ row }">
           {{ formatDateTime(row.createdAt) }}
@@ -87,7 +87,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="操作人"
-        width="110"
+        width="96"
       >
         <template #default="{ row }">
           {{ operatorText(row) }}
@@ -95,7 +95,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="角色"
-        width="110"
+        width="116"
       >
         <template #default="{ row }">
           <el-tag
@@ -111,7 +111,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="模块"
-        width="110"
+        width="118"
       >
         <template #default="{ row }">
           <span class="sems-code">{{ row.module }}</span>
@@ -119,7 +119,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="动作"
-        min-width="160"
+        min-width="140"
       >
         <template #default="{ row }">
           <span class="sems-code">{{ row.action }}</span>
@@ -127,7 +127,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="结果"
-        width="110"
+        width="92"
       >
         <template #default="{ row }">
           <el-tag
@@ -142,7 +142,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="错误码"
-        width="90"
+        width="80"
       >
         <template #default="{ row }">
           <span class="sems-num">{{ errorText(row) }}</span>
@@ -150,7 +150,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="IP"
-        width="140"
+        width="128"
       >
         <template #default="{ row }">
           <span class="sems-code">{{ row.ip || '—' }}</span>
@@ -158,7 +158,7 @@ function errorText(row) {
       </el-table-column>
       <el-table-column
         label="耗时"
-        width="90"
+        width="76"
       >
         <template #default="{ row }">
           <span class="sems-num">{{ costText(row) }}</span>
@@ -201,6 +201,7 @@ function errorText(row) {
         <el-button
           link
           type="primary"
+          class="sems-audit-card__toggle"
           @click="toggle(row.id)"
         >
           {{ expanded.has(row.id) ? '收起参数' : '查看参数' }}
@@ -299,10 +300,14 @@ function errorText(row) {
 }
 
 .sems-audit-card__title {
-  font-size: 14px;
+  font-size: var(--sems-text-base);
   font-weight: 600;
   color: var(--sems-text-primary);
   overflow-wrap: anywhere;
+}
+
+.sems-audit-card__toggle {
+  align-self: flex-start;
 }
 
 .sems-audit-card__fields {

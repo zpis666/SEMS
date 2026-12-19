@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { InfoFilled } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import BatchResultTable from '@/components/BatchResultTable.vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -71,10 +72,10 @@ async function submit() {
   }
 }
 
-// 失败袋码放回清单，便于处理后重提（NFR-USE-07）
+// 失败袋码经 ScanInput.setCodes 放回清单，便于处理后重提（NFR-USE-07）
 function retainFailed(failed) {
-  codes.value = uniqueCodes(failed)
   result.value = null
+  panel.value?.setCodes(uniqueCodes(failed))
   panel.value?.focus()
 }
 
@@ -85,17 +86,19 @@ onMounted(loadPending)
 </script>
 
 <template>
-  <div class="sems-page">
+  <div class="sems-page sems-recycle">
     <PageHeader
       title="回收确认"
       subtitle="连续扫码形成清单，批量提交后逐袋返回结果"
     />
-    <el-alert
-      type="info"
-      :closable="false"
-      show-icon
-      title="系统按袋当前状态自动判断：归还回收 / 未使用回收 / 遗失找回，站管无需选择业务类型。"
-    />
+
+    <div class="sems-station-tip">
+      <el-icon><InfoFilled /></el-icon>
+      <p>
+        系统按袋当前状态自动判断：归还回收 / 未使用回收 / 遗失找回，站管无需选择业务类型。
+      </p>
+    </div>
+
     <el-alert
       v-if="notice"
       type="warning"
@@ -104,52 +107,67 @@ onMounted(loadPending)
       :title="notice"
     />
 
-    <div class="sems-station-columns">
-      <div class="sems-card sems-recycle__scan">
-        <h2 class="sems-station-section-title">
-          扫码清单
-        </h2>
-        <el-input
-          v-model="remark"
-          class="sems-recycle__remark"
-          maxlength="200"
-          placeholder="备注（选填，如跨站投放说明）"
-          aria-label="回收备注"
-        >
-          <template #suffix>
-            <span class="sems-num sems-muted">{{ remarkLength }}/200</span>
-          </template>
-        </el-input>
-        <BatchScanPanel
-          ref="panel"
-          v-model="codes"
-          submit-label="提交回收"
-          placeholder="扫码或输入回收袋码后回车"
-          :submitting="submitting"
-          @submit="submit"
-        />
-        <BatchResultTable
-          v-if="result"
-          :result="result"
-          @retain-failed="retainFailed"
-        />
+    <section class="sems-card sems-station-content-card sems-recycle__scan">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            扫码清单
+          </h2>
+          <p class="sems-card__sub">
+            逐只扫码加入清单；重复或格式不对的袋码不会加入。
+          </p>
+        </div>
       </div>
 
-      <div class="sems-card">
-        <h2 class="sems-station-section-title">
-          待回收参考
-        </h2>
-        <PendingRecycleList
-          mode="add"
-          :items="pendingItems"
-          :loading="pendingLoading"
-          :error="pendingError"
-          :added-codes="codes"
-          @retry="loadPending"
-          @add="addCode"
-        />
+      <el-input
+        v-model="remark"
+        class="sems-recycle__remark"
+        maxlength="200"
+        placeholder="备注（选填，如跨站投放说明）"
+        aria-label="回收备注"
+      >
+        <template #suffix>
+          <span class="sems-num sems-muted">{{ remarkLength }}/200</span>
+        </template>
+      </el-input>
+
+      <BatchScanPanel
+        ref="panel"
+        v-model="codes"
+        submit-label="提交回收"
+        placeholder="扫码或输入回收袋码后回车"
+        :submitting="submitting"
+        @submit="submit"
+      />
+
+      <BatchResultTable
+        v-if="result"
+        :result="result"
+        @retain-failed="retainFailed"
+      />
+    </section>
+
+    <section class="sems-card sems-station-content-card">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            待回收参考
+          </h2>
+          <p class="sems-card__sub">
+            用户已申报归还到本站的袋，可逐只加入清单一起回收。
+          </p>
+        </div>
       </div>
-    </div>
+      <PendingRecycleList
+        mode="add"
+        :items="pendingItems"
+        :loading="pendingLoading"
+        :error="pendingError"
+        :added-codes="codes"
+        @retry="loadPending"
+        @add="addCode"
+      />
+    </section>
   </div>
 </template>
 
@@ -157,8 +175,12 @@ onMounted(loadPending)
 .sems-recycle__scan {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
+}
+
+.sems-recycle__scan .sems-card__head {
+  margin-bottom: 0;
 }
 
 .sems-recycle__remark {

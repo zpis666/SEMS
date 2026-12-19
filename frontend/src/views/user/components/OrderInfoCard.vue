@@ -25,10 +25,13 @@ const isSend = (order) => order.orderType === 'SEND'
 </script>
 
 <template>
-  <section class="sems-card sems-order-info">
+  <section
+    class="sems-card sems-order-info"
+    :data-status="order.status"
+  >
     <div class="sems-order-info__head">
       <div class="sems-order-info__no">
-        <span class="sems-muted">订单号</span>
+        <span class="sems-order-info__kicker">订单号</span>
         <CodeText
           :value="order.orderNo"
           copyable
@@ -40,20 +43,20 @@ const isSend = (order) => order.orderType === 'SEND'
       />
     </div>
 
-    <dl class="sems-order-info__rows">
-      <div class="sems-order-info__row">
+    <dl class="sems-ledger sems-ledger--keep sems-order-info__rows">
+      <div class="sems-ledger__row sems-order-info__row">
         <dt>用途</dt>
         <dd>{{ enumLabel(ORDER_TYPE, order.orderType) }}</dd>
       </div>
-      <div class="sems-order-info__row">
+      <div class="sems-ledger__row sems-order-info__row">
         <dt>袋码</dt>
         <dd><CodeText :value="order.bagCode" /></dd>
       </div>
-      <div class="sems-order-info__row">
+      <div class="sems-ledger__row sems-order-info__row">
         <dt>取袋站点</dt>
         <dd>{{ borrowStation || '—' }}</dd>
       </div>
-      <div class="sems-order-info__row">
+      <div class="sems-ledger__row sems-order-info__row">
         <dt>取袋时间</dt>
         <dd class="sems-num">
           {{ formatDateTime(order.borrowedAt) }}
@@ -61,7 +64,7 @@ const isSend = (order) => order.orderType === 'SEND'
       </div>
       <div
         v-if="order.startedAt"
-        class="sems-order-info__row"
+        class="sems-ledger__row sems-order-info__row"
       >
         <dt>启用时间</dt>
         <dd class="sems-num">
@@ -70,11 +73,13 @@ const isSend = (order) => order.orderType === 'SEND'
       </div>
 
       <template v-if="!isSend(order)">
-        <div class="sems-order-info__row">
+        <div class="sems-ledger__row sems-order-info__row">
           <dt>取件码</dt>
-          <dd>{{ order.pickupCodes || '—' }}</dd>
+          <dd class="sems-code">
+            {{ order.pickupCodes || '—' }}
+          </dd>
         </div>
-        <div class="sems-order-info__row">
+        <div class="sems-ledger__row sems-order-info__row">
           <dt>包裹件数</dt>
           <dd class="sems-num">
             {{ order.parcelCount ?? '—' }}
@@ -83,19 +88,19 @@ const isSend = (order) => order.orderType === 'SEND'
       </template>
 
       <template v-else>
-        <div class="sems-order-info__row">
+        <div class="sems-ledger__row sems-order-info__row">
           <dt>快递公司</dt>
           <dd>{{ enumLabel(EXPRESS_COMPANY, order.expressCompany) || '—' }}</dd>
         </div>
-        <div class="sems-order-info__row">
+        <div class="sems-ledger__row sems-order-info__row">
           <dt>运单号</dt>
           <dd><CodeText :value="order.trackingNo || ''" /></dd>
         </div>
-        <div class="sems-order-info__row">
+        <div class="sems-ledger__row sems-order-info__row">
           <dt>收件人</dt>
           <dd>{{ order.recipientName || '—' }}</dd>
         </div>
-        <div class="sems-order-info__row">
+        <div class="sems-ledger__row sems-order-info__row">
           <dt>收件人手机</dt>
           <dd class="sems-code">
             {{ order.recipientPhoneMask || '—' }}
@@ -105,14 +110,14 @@ const isSend = (order) => order.orderType === 'SEND'
 
       <div
         v-if="order.returnStationId != null"
-        class="sems-order-info__row"
+        class="sems-ledger__row sems-order-info__row"
       >
         <dt>归还站点</dt>
         <dd>{{ returnStation || '—' }}</dd>
       </div>
       <div
         v-if="order.returnDeclaredAt"
-        class="sems-order-info__row"
+        class="sems-ledger__row sems-order-info__row"
       >
         <dt>申报归还</dt>
         <dd class="sems-num">
@@ -121,7 +126,7 @@ const isSend = (order) => order.orderType === 'SEND'
       </div>
       <div
         v-if="order.finishedAt"
-        class="sems-order-info__row"
+        class="sems-ledger__row sems-order-info__row"
       >
         <dt>完成时间</dt>
         <dd class="sems-num">
@@ -130,7 +135,7 @@ const isSend = (order) => order.orderType === 'SEND'
       </div>
       <div
         v-if="order.cancelledAt"
-        class="sems-order-info__row"
+        class="sems-ledger__row sems-order-info__row"
       >
         <dt>取消时间</dt>
         <dd class="sems-num">
@@ -139,7 +144,7 @@ const isSend = (order) => order.orderType === 'SEND'
       </div>
       <div
         v-if="order.lostAt"
-        class="sems-order-info__row"
+        class="sems-ledger__row sems-order-info__row"
       >
         <dt>遗失时间</dt>
         <dd class="sems-num">
@@ -148,7 +153,7 @@ const isSend = (order) => order.orderType === 'SEND'
       </div>
       <div
         v-if="order.lostReason"
-        class="sems-order-info__row sems-order-info__row--wide"
+        class="sems-ledger__row sems-order-info__row sems-order-info__row--wide"
       >
         <dt>遗失说明</dt>
         <dd>{{ order.lostReason }}</dd>
@@ -162,13 +167,15 @@ const isSend = (order) => order.orderType === 'SEND'
   display: flex;
   flex-direction: column;
   gap: var(--sems-space-3);
+  padding: var(--sems-space-4);
   border-radius: var(--sems-radius-lg);
+  min-width: 0;
 }
 
 .sems-order-info__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--sems-space-2);
   min-width: 0;
@@ -180,37 +187,32 @@ const isSend = (order) => order.orderType === 'SEND'
   gap: 2px;
   min-width: 0;
   max-width: 100%;
-  font-size: 13px;
+}
+
+.sems-order-info__kicker {
+  font-size: var(--sems-text-xs);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-secondary);
+}
+
+.sems-order-info__no :deep(.sems-code) {
+  font-size: var(--sems-text-lg);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--sems-text-primary);
 }
 
 .sems-order-info__rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sems-space-2);
-  margin: 0;
-  padding-top: var(--sems-space-2);
+  gap: 10px;
+  padding-top: var(--sems-space-3);
   border-top: 1px solid var(--sems-border);
 }
 
 .sems-order-info__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sems-space-3);
-  min-width: 0;
-  font-size: 14px;
-}
-
-.sems-order-info__row dt {
-  flex-shrink: 0;
-  color: var(--sems-text-secondary);
+  font-size: var(--sems-text-base);
 }
 
 .sems-order-info__row dd {
-  margin: 0;
-  min-width: 0;
-  text-align: right;
-  overflow-wrap: anywhere;
   color: var(--sems-text-primary);
 }
 
@@ -219,6 +221,6 @@ const isSend = (order) => order.orderType === 'SEND'
 }
 
 .sems-order-info__row--wide dd {
-  text-align: left;
+  text-align: right;
 }
 </style>

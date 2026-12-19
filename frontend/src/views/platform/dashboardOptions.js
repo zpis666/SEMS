@@ -129,9 +129,9 @@ export function turnoverOption(list, cv) {
   }
 }
 
-// 袋状态占比：环形饼图，数据取 overview.statusDistribution（8 态全部给出）
+// 袋状态占比：环形饼图，数据取 overview.statusDistribution（8 态全部给出）。
+// 图例由卡片上方的分布条（statusSegments）承担，饼图本身不再重复一列图例。
 export function statusPieOption(distribution, cv) {
-  const text = cv('--sems-text-secondary')
   const data = STATUS_ORDER.map((status) => ({
     name: statusLabel(status),
     value: Number(distribution?.[status] ?? 0),
@@ -139,13 +139,12 @@ export function statusPieOption(distribution, cv) {
   }))
   return {
     tooltip: { trigger: 'item', formatter: '{b}：{c} 袋（{d}%）' },
-    legend: { type: 'scroll', bottom: 0, textStyle: { color: text } },
     series: [
       {
         name: '袋状态',
         type: 'pie',
-        radius: ['46%', '68%'],
-        center: ['50%', '44%'],
+        radius: ['48%', '72%'],
+        center: ['50%', '50%'],
         avoidLabelOverlap: true,
         label: { show: false },
         itemStyle: { borderWidth: 2, borderColor: cv('--sems-bg-card') },
@@ -157,4 +156,22 @@ export function statusPieOption(distribution, cv) {
 
 export function pieTotal(distribution) {
   return STATUS_ORDER.reduce((sum, status) => sum + Number(distribution?.[status] ?? 0), 0)
+}
+
+// 看板"时刻"用的袋状态分布段（PG-18，视觉规范第 9.2 节）：按 8 态顺序给出数量、占比与颜色变量。
+// 条的长度按 count（flex-grow）分配即按占比；零值段仍在图例中保留（置灰），便于核对 8 态齐全。
+export function statusSegments(distribution) {
+  const total = pieTotal(distribution)
+  return STATUS_ORDER.map((status) => {
+    const count = Number(distribution?.[status] ?? 0)
+    const ratio = total > 0 ? count / total : 0
+    return {
+      status,
+      label: statusLabel(status),
+      count,
+      ratio,
+      percentText: total > 0 ? formatPercent(ratio) : '0.0%',
+      colorVar: STATUS_COLOR_VAR[status],
+    }
+  })
 }

@@ -102,13 +102,13 @@ onMounted(loadStationNames)
 </script>
 
 <template>
-  <div class="sems-page">
+  <div class="sems-page sems-orders">
     <PageHeader
       title="本站订单"
       subtitle="与本站相关的订单（取袋、还袋或回收站点为本站），只读查看"
     />
 
-    <div class="sems-card">
+    <section class="sems-card sems-station-filter-card">
       <el-form
         inline
         class="sems-station-filter"
@@ -163,6 +163,7 @@ onMounted(loadStationNames)
         <el-form-item label="逾期">
           <el-select
             v-model="query.overdue"
+            placeholder="全部"
             style="width: 120px"
           >
             <el-option
@@ -199,12 +200,26 @@ onMounted(loadStationNames)
           </el-button>
         </el-form-item>
       </el-form>
+    </section>
+
+    <section class="sems-card sems-station-content-card">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            订单列表
+          </h2>
+          <p class="sems-card__sub">
+            共 {{ total }} 单与本站相关的订单，逾期以单独标记显示
+          </p>
+        </div>
+      </div>
 
       <PageState
         :loading="loading"
         :error="errorMessage"
-        :empty="!loading && !records.length"
+        :empty="!records.length"
         empty-text="本站暂无符合条件的订单"
+        empty-glyph="order"
         @retry="reload"
       >
         <ResponsiveTable
@@ -259,7 +274,7 @@ onMounted(loadStationNames)
           />
         </div>
       </PageState>
-    </div>
+    </section>
 
     <OrderDetailDrawer
       v-model="drawer.open"
@@ -271,6 +286,10 @@ onMounted(loadStationNames)
 
 <style scoped>
 .sems-orders__link {
+  max-width: 100%;
+}
+
+.sems-orders__link :deep(.sems-code-text) {
   max-width: 100%;
 }
 </style>

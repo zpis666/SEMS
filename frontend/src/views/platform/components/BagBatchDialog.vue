@@ -202,8 +202,10 @@ async function onDownload() {
 }
 
 .sems-form-hint {
+  width: 100%;
   margin-top: var(--sems-space-1);
-  font-size: 12px;
+  font-size: var(--sems-text-xs);
+  line-height: var(--sems-leading-snug);
   color: var(--sems-text-secondary);
 }
 

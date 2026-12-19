@@ -83,12 +83,15 @@ useWsEvent('ws:resync', reload)
 </script>
 
 <template>
-  <div class="sems-page">
+  <div class="sems-page sems-maintenance">
     <PageHeader
       title="维修报废"
       subtitle="报修、修复完成与报废，记录可按类型、状态与时间筛选"
     >
-      <el-button @click="openDialog('repair')">
+      <el-button
+        type="primary"
+        @click="openDialog('repair')"
+      >
         报修
       </el-button>
       <el-button @click="openDialog('done')">
@@ -103,7 +106,7 @@ useWsEvent('ws:resync', reload)
       </el-button>
     </PageHeader>
 
-    <div class="sems-card">
+    <section class="sems-card sems-station-filter-card">
       <el-form
         inline
         class="sems-station-filter"
@@ -171,15 +174,26 @@ useWsEvent('ws:resync', reload)
           </el-button>
         </el-form-item>
       </el-form>
+    </section>
 
-      <h2 class="sems-station-section-title">
-        维修报废记录
-      </h2>
+    <section class="sems-card sems-station-content-card">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-station-section-title sems-maintenance__title">
+            维修报废记录
+          </h2>
+          <p class="sems-card__sub">
+            共 {{ total }} 条记录，操作成功后与实时推送时自动刷新
+          </p>
+        </div>
+      </div>
+
       <PageState
         :loading="loading"
         :error="errorMessage"
-        :empty="!loading && !records.length"
+        :empty="!records.length"
         empty-text="暂无维修报废记录"
+        empty-glyph="box"
         @retry="reload"
       >
         <ResponsiveTable
@@ -225,7 +239,7 @@ useWsEvent('ws:resync', reload)
           />
         </div>
       </PageState>
-    </div>
+    </section>
 
     <MaintenanceActionDialog
       v-if="dialog.open"
@@ -238,3 +252,9 @@ useWsEvent('ws:resync', reload)
     />
   </div>
 </template>
+
+<style scoped>
+.sems-maintenance__title {
+  margin-bottom: 0;
+}
+</style>

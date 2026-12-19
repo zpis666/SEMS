@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { scrollWhenReady } from '@/utils/scroll'
+import { stageHandover, waitForStage } from '@/utils/stage'
 
 // 路由表（基线第 8 章 24 个页面，PG-01~PG-24；SDS 10.2）
 // 页面文件目前为占位，F1B/F2 只填内容、不改路由
@@ -110,6 +112,24 @@ export const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  // 滚动（SDS 10.2）：进入新页面回到顶部；后退或前进恢复离开时的位置。
+  // 与页面转场握手（utils/stage.js）：等新页面进 DOM 再滚，滚完再放行入场。
+  async scrollBehavior(to, from, savedPosition) {
+    // 无论走哪条分支，最后都要放行入场，否则新页面会一直藏着
+    const handover = () => stageHandover()
+    try {
+      await waitForStage()
+      if (savedPosition) {
+        // 恢复位置时文档可能还不够高（列表数据未到），等能滚到位再滚；等不到就回到顶部
+        const restored = await scrollWhenReady(savedPosition)
+        return restored ? false : { top: 0 }
+      }
+      if (to.path === from.path) return false
+      return { top: 0 }
+    } finally {
+      handover()
+    }
+  },
 })
 
 // 守卫（SDS 10.2）：未登录 → 登录页（带 redirect）；刷新后补齐资料；强制改密；角色校验

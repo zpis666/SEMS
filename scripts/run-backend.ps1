@@ -14,7 +14,7 @@
 param(
     [int]$Port = 8080,
     [int]$RedisDb = 0,
-    [string]$Jar = 'backend\target-run\sems-backend-1.0.0.jar',
+    [string]$Jar = 'backend\target-run\sems-backend-1.1.0.jar',
     [hashtable]$Env = @{},
     [switch]$Stop
 )

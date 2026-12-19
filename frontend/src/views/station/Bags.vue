@@ -65,13 +65,13 @@ useWsEvent('ws:resync', reload)
 </script>
 
 <template>
-  <div class="sems-page">
+  <div class="sems-page sems-bags">
     <PageHeader
       title="本站袋台账"
       subtitle="本站全部快递袋，按状态、规格、批次与袋码筛选"
     />
 
-    <div class="sems-card">
+    <section class="sems-card sems-station-filter-card">
       <el-form
         inline
         class="sems-station-filter"
@@ -135,12 +135,26 @@ useWsEvent('ws:resync', reload)
           </el-button>
         </el-form-item>
       </el-form>
+    </section>
+
+    <section class="sems-card sems-station-content-card">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            袋台账
+          </h2>
+          <p class="sems-card__sub">
+            共 {{ total }} 只符合条件的袋，按建档时间倒序
+          </p>
+        </div>
+      </div>
 
       <PageState
         :loading="loading"
         :error="errorMessage"
-        :empty="!loading && !records.length"
+        :empty="!records.length"
         empty-text="本站暂无符合条件的快递袋"
+        empty-glyph="bag"
         @retry="reload"
       >
         <ResponsiveTable
@@ -192,7 +206,7 @@ useWsEvent('ws:resync', reload)
           />
         </div>
       </PageState>
-    </div>
+    </section>
 
     <BagDetailDrawer
       v-model="drawer.open"

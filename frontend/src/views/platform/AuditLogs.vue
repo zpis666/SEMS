@@ -9,6 +9,7 @@ import { AUDIT_RESULT, enumOptions } from '@/constants/enums'
 import { rangeToQuery } from '@/views/platform/platformRules'
 import AuditLogTable from '@/views/platform/components/AuditLogTable.vue'
 import FilterCard from '@/views/platform/components/FilterCard.vue'
+import ListCard from '@/views/platform/components/ListCard.vue'
 import PagerBar from '@/views/platform/components/PagerBar.vue'
 
 // PG-24 审计日志（FR-M6-06、FR-M6-07）：只读查询，没有修改或删除入口。
@@ -128,31 +129,29 @@ useWsEvent('ws:resync', list.reload)
       </template>
     </FilterCard>
 
-    <section class="sems-card sems-page-card">
+    <ListCard
+      title="审计记录"
+      :subtitle="`共 ${list.total.value} 条`"
+    >
       <PageState
         :loading="list.loading.value"
         :error="list.errorMessage.value"
         :empty="list.records.value.length === 0"
         empty-text="没有符合条件的审计记录"
+        empty-glyph="search"
         @retry="list.reload"
       >
         <AuditLogTable :rows="list.records.value" />
       </PageState>
-      <PagerBar
-        :page="list.pageNum.value"
-        :size="list.pageSize.value"
-        :total="list.total.value"
-        @update:page="onPage"
-        @update:size="list.changePageSize"
-      />
-    </section>
+      <template #footer>
+        <PagerBar
+          :page="list.pageNum.value"
+          :size="list.pageSize.value"
+          :total="list.total.value"
+          @update:page="onPage"
+          @update:size="list.changePageSize"
+        />
+      </template>
+    </ListCard>
   </div>
 </template>
-
-<style scoped>
-.sems-page-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sems-space-3);
-}
-</style>

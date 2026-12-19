@@ -74,8 +74,8 @@ async function submit() {
 }
 
 function retainFailed(failed) {
-  codes.value = uniqueCodes(failed)
   result.value = null
+  panel.value?.setCodes(uniqueCodes(failed))
   panel.value?.focus()
 }
 
@@ -85,16 +85,23 @@ function goScrap() {
 </script>
 
 <template>
-  <div class="sems-page">
+  <div class="sems-page sems-disinfect">
     <PageHeader
       title="消毒登记"
       subtitle="先选消毒方法，再逐袋扫码并标记合格或不合格"
     />
 
-    <div class="sems-card">
-      <h2 class="sems-station-section-title">
-        1. 消毒方法
-      </h2>
+    <section class="sems-card sems-station-content-card">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            1. 消毒方法
+          </h2>
+          <p class="sems-card__sub">
+            一次登记只使用一种消毒方法，选定后再扫码。
+          </p>
+        </div>
+      </div>
       <div
         class="sems-disinfect__methods"
         role="radiogroup"
@@ -116,15 +123,22 @@ function goScrap() {
           <span>{{ item.label }}</span>
         </button>
       </div>
-    </div>
+    </section>
 
-    <div class="sems-card sems-disinfect__scan">
-      <h2 class="sems-station-section-title">
-        2. 扫码清单
-      </h2>
+    <section class="sems-card sems-station-content-card sems-disinfect__scan">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            2. 扫码清单
+          </h2>
+          <p class="sems-card__sub">
+            默认合格；如不合格，切换后须填写缺陷说明，提交后不合格袋转入维修中。
+          </p>
+        </div>
+      </div>
       <p
         v-if="!method"
-        class="sems-muted"
+        class="sems-disinfect__hint sems-muted"
       >
         请先选择消毒方法，选择后即可扫码。
       </p>
@@ -166,7 +180,10 @@ function goScrap() {
         </template>
       </BatchScanPanel>
 
-      <template v-if="result">
+      <div
+        v-if="result"
+        class="sems-disinfect__result"
+      >
         <div class="sems-disinfect__batch">
           <span class="sems-muted">批次号</span>
           <CodeText
@@ -196,15 +213,22 @@ function goScrap() {
           :result="result"
           @retain-failed="retainFailed"
         />
-      </template>
-    </div>
+      </div>
+    </section>
 
-    <div class="sems-card">
-      <h2 class="sems-station-section-title">
-        消毒记录
-      </h2>
+    <section class="sems-card sems-station-content-card sems-disinfect__records">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            消毒记录
+          </h2>
+          <p class="sems-card__sub">
+            每袋一行，批次号相同的为同一次登记；可按批次号、结果与方法筛选。
+          </p>
+        </div>
+      </div>
       <DisinfectRecords />
-    </div>
+    </section>
   </div>
 </template>
 
@@ -228,14 +252,20 @@ function goScrap() {
   color: var(--sems-text-regular);
   font: inherit;
   cursor: pointer;
+  transition:
+    border-color var(--sems-dur-fast) var(--sems-ease-control),
+    background-color var(--sems-dur-fast) var(--sems-ease-control),
+    color var(--sems-dur-fast) var(--sems-ease-control);
 }
 
 .sems-disinfect__method .el-icon {
   color: var(--sems-text-secondary);
+  transition: color var(--sems-dur-fast) var(--sems-ease-control);
 }
 
 .sems-disinfect__method:hover {
   border-color: var(--sems-color-primary);
+  color: var(--sems-text-primary);
 }
 
 .sems-disinfect__method.is-active {
@@ -257,8 +287,16 @@ function goScrap() {
 .sems-disinfect__scan {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
+}
+
+.sems-disinfect__scan .sems-card__head {
+  margin-bottom: 0;
+}
+
+.sems-disinfect__hint {
+  margin: 0;
 }
 
 .sems-disinfect__row {
@@ -266,6 +304,8 @@ function goScrap() {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sems-space-2);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sems-disinfect__defect {
@@ -277,11 +317,21 @@ function goScrap() {
   box-shadow: 0 0 0 1px var(--sems-color-danger) inset;
 }
 
+.sems-disinfect__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-3);
+  min-width: 0;
+}
+
 .sems-disinfect__batch {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sems-space-2);
+  padding: var(--sems-space-3) var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-page);
 }
 
 .sems-disinfect__limit {
@@ -291,12 +341,32 @@ function goScrap() {
   gap: var(--sems-space-2);
 }
 
+.sems-disinfect__limit :deep(.el-alert) {
+  width: 100%;
+}
+
 @media (max-width: 767px) {
-  .sems-disinfect__methods {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+  /* 手机档：三种方法并排成紧凑图标卡，省去纵向堆叠 */
+  .sems-disinfect__method {
+    flex-direction: column;
+    gap: var(--sems-space-1);
+    min-height: 72px;
+    padding: var(--sems-space-2);
+    font-size: var(--sems-text-xs);
+    text-align: center;
   }
 
   .sems-disinfect__defect {
+    width: 100%;
+  }
+
+  /* 不合格行：结果切换与缺陷说明独占一行 */
+  .sems-disinfect__scan :deep(.sems-scan-list__extra) {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .sems-disinfect__row {
     width: 100%;
   }
 }

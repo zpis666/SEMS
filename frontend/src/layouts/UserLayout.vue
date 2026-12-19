@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Camera, HomeFilled, Tickets, User } from '@element-plus/icons-vue'
+import RouteStage from '@/components/RouteStage.vue'
 import { useUserStore } from '@/stores/user'
 import { useWsStore } from '@/stores/ws'
 
@@ -54,7 +55,7 @@ onMounted(() => {
     </header>
 
     <main class="sems-user-app__content">
-      <router-view />
+      <RouteStage />
     </main>
 
     <nav
@@ -114,14 +115,19 @@ onMounted(() => {
 <style scoped>
 .sems-user-app {
   position: relative;
+  display: flex;
+  flex-direction: column;
   max-width: 480px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0 auto;
   font-size: 15px;
+  line-height: var(--sems-leading);
+  color: var(--sems-text-primary);
   background-color: var(--sems-bg-page);
-  min-width: 0;
 }
 
+/* 顶部标题栏：48px 白底，二级页左侧 44px 返回箭头，标题居中不压住箭头 */
 .sems-user-app__bar {
   position: sticky;
   top: 0;
@@ -130,14 +136,15 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   height: 48px;
-  padding: 0 var(--sems-space-4);
+  padding: 0 48px;
   background-color: var(--sems-bg-card);
   border-bottom: 1px solid var(--sems-border);
 }
 
 .sems-user-app__back {
   position: absolute;
-  left: var(--sems-space-2);
+  top: 2px;
+  left: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -145,10 +152,23 @@ onMounted(() => {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--sems-radius-sm);
+  border-radius: var(--sems-radius-md);
   background: none;
   color: var(--sems-text-primary);
   cursor: pointer;
+  transition:
+    background-color var(--sems-dur-fast) var(--sems-ease-control),
+    color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-user-app__back:hover {
+  background-color: var(--sems-bg-tint);
+  color: var(--sems-color-primary);
+}
+
+.sems-user-app__back:focus-visible {
+  outline: 2px solid var(--sems-color-primary);
+  outline-offset: -2px;
 }
 
 .sems-user-app__title {
@@ -157,16 +177,20 @@ onMounted(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 16px;
+  font-size: var(--sems-text-lg);
   font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  letter-spacing: -0.01em;
   color: var(--sems-text-primary);
 }
 
 /* 内容区左右 16px；底部留出标签栏与扫码按钮凸起的空间 */
 .sems-user-app__content {
+  flex: 1;
   box-sizing: border-box;
   min-width: 0;
-  padding: var(--sems-space-3) var(--sems-space-4)
+  width: 100%;
+  padding: var(--sems-space-4) var(--sems-space-4)
     calc(var(--sems-tabbar-height) + var(--sems-space-6) + env(safe-area-inset-bottom));
 }
 
@@ -176,6 +200,7 @@ onMounted(() => {
   left: 50%;
   z-index: 20;
   display: flex;
+  align-items: stretch;
   box-sizing: border-box;
   width: 100%;
   max-width: 480px;
@@ -195,9 +220,16 @@ onMounted(() => {
   gap: 2px;
   min-width: 0;
   min-height: 44px;
-  font-size: 12px;
+  padding: 6px 0 4px;
+  font-size: var(--sems-text-xs);
+  line-height: 1.25;
   color: var(--sems-text-secondary);
   text-decoration: none;
+  transition: color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-tabbar__item:hover {
+  color: var(--sems-text-primary);
 }
 
 .sems-tabbar__item.is-active {
@@ -205,9 +237,16 @@ onMounted(() => {
   font-weight: 600;
 }
 
-/* 居中扫码按钮：56px 圆形主色，向上凸起 */
+.sems-tabbar__item:focus-visible {
+  outline: 2px solid var(--sems-color-primary);
+  outline-offset: -2px;
+  border-radius: var(--sems-radius-md);
+}
+
+/* 居中扫码按钮：56px 圆形主色，向上凸起 24px，白圈与标签栏分出层次 */
 .sems-tabbar__item--scan {
   position: relative;
+  padding-top: 0;
 }
 
 .sems-tabbar__scan-btn {
@@ -216,14 +255,30 @@ onMounted(() => {
   justify-content: center;
   width: 56px;
   height: 56px;
-  margin-top: -22px;
+  margin-top: -24px;
   border-radius: 50%;
   background-color: var(--sems-color-primary);
   color: var(--sems-bg-card);
-  box-shadow: var(--sems-shadow-card);
+  box-shadow:
+    0 0 0 4px var(--sems-bg-card),
+    var(--sems-shadow-card);
+  transition: background-color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-tabbar__item--scan:hover .sems-tabbar__scan-btn {
+  background-color: var(--sems-color-primary-dark);
 }
 
 .sems-tabbar__item--scan.is-active .sems-tabbar__scan-btn {
   background-color: var(--sems-color-primary-dark);
+}
+
+.sems-tabbar__item--scan:focus-visible {
+  outline: none;
+}
+
+.sems-tabbar__item--scan:focus-visible .sems-tabbar__scan-btn {
+  outline: 2px solid var(--sems-color-primary);
+  outline-offset: 3px;
 }
 </style>

@@ -16,7 +16,7 @@ public class OpenApiConfig {
     @Bean
     public OpenAPI semsOpenApi() {
         return new OpenAPI()
-                .info(new Info().title("SEMS 共享快递袋系统 API").version("1.0.0"))
+                .info(new Info().title("SEMS 共享快递袋系统 API").version("1.1.0"))
                 .components(new Components().addSecuritySchemes(BEARER,
                         new SecurityScheme()
                                 .type(SecurityScheme.Type.HTTP)

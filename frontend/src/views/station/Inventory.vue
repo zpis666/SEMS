@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { CircleCheck, Document, Tickets, WarningFilled } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -11,6 +11,8 @@ import StatCard from '@/components/StatCard.vue'
 import BatchScanPanel from '@/views/station/components/BatchScanPanel.vue'
 import InventoryHistory from '@/views/station/components/InventoryHistory.vue'
 import { submitInventoryCheck } from '@/api/inventory'
+import { useGsap } from '@/utils/useGsap'
+import { gsap } from '@/utils/gsap'
 import { useUserStore } from '@/stores/user'
 import { extraReason, notifyError, recyclableExtraCodes } from '@/views/station/helpers'
 import './station.css'
@@ -27,6 +29,9 @@ const submitting = ref(false)
 const result = ref(null)
 const panel = ref(null)
 const historyRef = ref(null)
+
+const root = ref(null)
+const { runOr } = useGsap(root)
 
 const missingRows = computed(() =>
   (result.value?.diff?.missing ?? []).map((item) => ({
@@ -57,6 +62,30 @@ const EXTRA_COLUMNS = [
   { prop: 'status', label: '当前状态', width: 120, slot: 'status' },
   { prop: 'reason', label: '盘盈原因', minWidth: 200 },
 ]
+
+// 结果卡出现时按"上移淡入"入场一次（同页只播一次，不额外制造时刻）
+watch(
+  result,
+  (value) => {
+    if (!value) return
+    runOr(
+      () => {
+        const el = root.value?.querySelector('.sems-inventory__result')
+        if (el) {
+          gsap.from(el, {
+            y: 14,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: 'sems-out',
+            clearProps: 'transform,opacity,visibility',
+          })
+        }
+      },
+      () => {},
+    )
+  },
+  { flush: 'post' },
+)
 
 async function submit() {
   if (!codes.value.length || submitting.value) return
@@ -99,16 +128,26 @@ function goRecycle() {
 </script>
 
 <template>
-  <div class="sems-page">
+  <div
+    ref="root"
+    class="sems-page sems-inventory"
+  >
     <PageHeader
       title="库存盘点"
       subtitle="扫描本站货架上的全部袋形成实盘清单。提交只生成盘点记录，不修改袋状态。"
     />
 
-    <div class="sems-card sems-inventory__scan">
-      <h2 class="sems-station-section-title">
-        实盘清单
-      </h2>
+    <section class="sems-card sems-station-content-card sems-inventory__scan">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            实盘清单
+          </h2>
+          <p class="sems-card__sub">
+            逐只扫码记录货架上的实物；提交前会再次确认，不会修改任何袋状态。
+          </p>
+        </div>
+      </div>
       <el-input
         v-model="remark"
         maxlength="200"
@@ -123,20 +162,28 @@ function goRecycle() {
         :submitting="submitting"
         @submit="submit"
       />
-    </div>
+    </section>
 
-    <div
+    <section
       v-if="result"
-      class="sems-card sems-inventory__result"
+      class="sems-card sems-station-content-card sems-inventory__result"
     >
-      <div class="sems-inventory__head">
-        <h2 class="sems-station-section-title">
-          盘点结果
-        </h2>
-        <span class="sems-muted">盘点单 <CodeText :value="result.checkNo" /></span>
+      <div class="sems-card__head sems-inventory__head">
+        <div>
+          <h2 class="sems-card__title">
+            盘点结果
+          </h2>
+          <p class="sems-card__sub">
+            只读结果，不产生状态转移
+          </p>
+        </div>
+        <span class="sems-inventory__checkno">
+          <span class="sems-muted">盘点单</span>
+          <CodeText :value="result.checkNo" />
+        </span>
       </div>
 
-      <div class="sems-inventory__kpis">
+      <div class="sems-kpi-grid sems-inventory__kpis">
         <StatCard
           label="账面数"
           :value="result.bookCount"
@@ -153,6 +200,7 @@ function goRecycle() {
           label="差异数"
           :value="result.diffCount"
           :icon="result.diffCount ? WarningFilled : CircleCheck"
+          :tone="result.diffCount ? 'danger' : ''"
           :hint="result.diffCount ? '存在差异，见下方' : '账实相符'"
           :hint-type="result.diffCount ? 'danger' : 'success'"
         />
@@ -170,7 +218,7 @@ function goRecycle() {
         v-if="recyclable.length"
         class="sems-inventory__recycle"
       >
-        <span class="sems-muted">有 {{ recyclable.length }} 只盘盈袋可直接回收确认</span>
+        <span>有 <strong class="sems-num">{{ recyclable.length }}</strong> 只盘盈袋可直接回收确认</span>
         <el-button
           type="primary"
           plain
@@ -180,51 +228,76 @@ function goRecycle() {
         </el-button>
       </div>
 
-      <h3 class="sems-inventory__subtitle">
-        盘亏（{{ missingRows.length }} 只）
-      </h3>
-      <ResponsiveTable
-        :data="missingRows"
-        :columns="MISSING_COLUMNS"
-        row-key="key"
-        empty-text="无盘亏"
-      >
-        <template #bagCode="{ row }">
-          <CodeText :value="row.bagCode" />
-        </template>
-      </ResponsiveTable>
+      <div class="sems-inventory__block">
+        <h3 class="sems-inventory__subtitle">
+          盘亏（账面有、实盘无）<span class="sems-num">{{ missingRows.length }}</span> 只
+        </h3>
+        <ResponsiveTable
+          v-if="missingRows.length"
+          :data="missingRows"
+          :columns="MISSING_COLUMNS"
+          row-key="key"
+          empty-text="无盘亏"
+        >
+          <template #bagCode="{ row }">
+            <CodeText :value="row.bagCode" />
+          </template>
+        </ResponsiveTable>
+        <p
+          v-else
+          class="sems-inventory__none"
+        >
+          无盘亏袋码。
+        </p>
+      </div>
 
-      <h3 class="sems-inventory__subtitle">
-        盘盈（{{ extraRows.length }} 只）
-      </h3>
-      <ResponsiveTable
-        :data="extraRows"
-        :columns="EXTRA_COLUMNS"
-        row-key="key"
-        empty-text="无盘盈"
-      >
-        <template #bagCode="{ row }">
-          <CodeText :value="row.bagCode" />
-        </template>
-        <template #status="{ row }">
-          <BagStatusTag
-            v-if="row.status !== 'NOT_FOUND'"
-            :status="row.status"
-          />
-          <span
-            v-else
-            class="sems-muted"
-          >库中无此袋</span>
-        </template>
-      </ResponsiveTable>
-    </div>
+      <div class="sems-inventory__block">
+        <h3 class="sems-inventory__subtitle">
+          盘盈（实盘有、账面无）<span class="sems-num">{{ extraRows.length }}</span> 只
+        </h3>
+        <ResponsiveTable
+          v-if="extraRows.length"
+          :data="extraRows"
+          :columns="EXTRA_COLUMNS"
+          row-key="key"
+          empty-text="无盘盈"
+        >
+          <template #bagCode="{ row }">
+            <CodeText :value="row.bagCode" />
+          </template>
+          <template #status="{ row }">
+            <BagStatusTag
+              v-if="row.status !== 'NOT_FOUND'"
+              :status="row.status"
+            />
+            <span
+              v-else
+              class="sems-muted"
+            >库中无此袋</span>
+          </template>
+        </ResponsiveTable>
+        <p
+          v-else
+          class="sems-inventory__none"
+        >
+          无盘盈袋码。
+        </p>
+      </div>
+    </section>
 
-    <div class="sems-card">
-      <h2 class="sems-station-section-title">
-        盘点历史
-      </h2>
+    <section class="sems-card sems-station-content-card">
+      <div class="sems-card__head">
+        <div>
+          <h2 class="sems-card__title">
+            盘点历史
+          </h2>
+          <p class="sems-card__sub">
+            每次提交只生成盘点记录，展开可查看盘亏与盘盈明细。
+          </p>
+        </div>
+      </div>
       <InventoryHistory ref="historyRef" />
-    </div>
+    </section>
   </div>
 </template>
 
@@ -232,52 +305,81 @@ function goRecycle() {
 .sems-inventory__scan {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
+}
+
+.sems-inventory__scan .sems-card__head {
+  margin-bottom: 0;
 }
 
 .sems-inventory__result {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
 }
 
 .sems-inventory__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sems-space-2);
-}
-
-.sems-inventory__head .sems-station-section-title {
   margin-bottom: 0;
 }
 
+.sems-inventory__checkno {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sems-space-2);
+  min-width: 0;
+  font-size: var(--sems-text-sm);
+}
+
 .sems-inventory__kpis {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sems-space-3);
+  --sems-kpi-cols: 3;
 }
 
 .sems-inventory__recycle {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--sems-space-2) var(--sems-space-3);
+  padding: 10px var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-color-primary-soft);
+  color: var(--sems-text-primary);
+  font-size: var(--sems-text-sm);
+}
+
+.sems-inventory__recycle strong {
+  font-weight: 600;
+  color: var(--sems-color-primary);
+}
+
+.sems-inventory__block {
+  display: flex;
+  flex-direction: column;
   gap: var(--sems-space-2);
+  min-width: 0;
 }
 
 .sems-inventory__subtitle {
-  margin: var(--sems-space-2) 0 0;
-  font-size: 14px;
+  margin: 0;
+  font-size: var(--sems-text-base);
   font-weight: 600;
+  line-height: var(--sems-leading-snug);
   color: var(--sems-text-primary);
 }
 
+.sems-inventory__none {
+  margin: 0;
+  padding: var(--sems-space-2) 0;
+  font-size: var(--sems-text-sm);
+  color: var(--sems-text-placeholder);
+}
+
 @media (max-width: 767px) {
-  .sems-inventory__kpis {
-    grid-template-columns: minmax(0, 1fr);
+  .sems-inventory__kpis > :last-child {
+    grid-column: 1 / -1;
   }
 }
 </style>

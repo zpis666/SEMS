@@ -21,6 +21,7 @@ import AllocationDetailDrawer from '@/views/platform/components/AllocationDetail
 import AllocationFormDialog from '@/views/platform/components/AllocationFormDialog.vue'
 import AllocationLostDialog from '@/views/platform/components/AllocationLostDialog.vue'
 import FilterCard from '@/views/platform/components/FilterCard.vue'
+import ListCard from '@/views/platform/components/ListCard.vue'
 import PagerBar from '@/views/platform/components/PagerBar.vue'
 
 // PG-23 调拨管理（UC-P-03、UC-P-04、FR-M3-09、FR-M3-10、FR-M3-13）
@@ -36,17 +37,17 @@ const lostOpen = ref(false)
 const lostTarget = ref(null)
 
 const columns = [
-  { prop: 'allocationNo', label: '单号', minWidth: 170, slot: 'no', primary: true },
+  { prop: 'allocationNo', label: '单号', minWidth: 160, slot: 'no', primary: true },
   {
     prop: 'route',
     label: '源站 → 目标站',
-    minWidth: 200,
+    minWidth: 170,
     formatter: (row) => `${stations.nameOf(row.fromStationId)} → ${stations.nameOf(row.toStationId)}`,
   },
-  { prop: 'plannedCount', label: '计划', width: 80 },
-  { prop: 'shippedCount', label: '已出库', width: 90, formatter: (row) => row.shippedCount ?? 0 },
-  { prop: 'receivedCount', label: '已核收', width: 90, formatter: (row) => row.receivedCount ?? 0 },
-  { prop: 'status', label: '状态', width: 120, slot: 'status' },
+  { prop: 'plannedCount', label: '计划', width: 68 },
+  { prop: 'shippedCount', label: '已出库', width: 80, formatter: (row) => row.shippedCount ?? 0 },
+  { prop: 'receivedCount', label: '已核收', width: 80, formatter: (row) => row.receivedCount ?? 0 },
+  { prop: 'status', label: '状态', width: 96, slot: 'status' },
   { prop: 'createdAt', label: '创建时间', width: 170, formatter: (row) => formatDateTime(row.createdAt) },
 ]
 
@@ -152,13 +153,17 @@ useWsEvent('ws:resync', () => {
       </template>
     </FilterCard>
 
-    <section class="sems-card sems-page-card">
+    <ListCard
+      title="调拨单列表"
+      :subtitle="`共 ${list.total.value} 张调拨单`"
+    >
       <PageState
         :loading="list.loading.value"
         :error="list.errorMessage.value"
         :empty="list.records.value.length === 0"
         empty-text="还没有调拨单，点击右上角新建"
         empty-action="新建调拨单"
+        empty-glyph="box"
         @retry="list.reload"
         @empty-action="createOpen = true"
       >
@@ -167,10 +172,13 @@ useWsEvent('ws:resync', () => {
           :columns="columns"
           row-key="id"
           empty-text="没有符合条件的调拨单"
-          :action-width="230"
+          :action-width="210"
         >
           <template #no="{ row }">
-            <CodeText :value="row.allocationNo" />
+            <CodeText
+              class="sems-key"
+              :value="row.allocationNo"
+            />
           </template>
           <template #status="{ row }">
             <el-tag
@@ -208,14 +216,16 @@ useWsEvent('ws:resync', () => {
           </template>
         </ResponsiveTable>
       </PageState>
-      <PagerBar
-        :page="list.pageNum.value"
-        :size="list.pageSize.value"
-        :total="list.total.value"
-        @update:page="onPage"
-        @update:size="list.changePageSize"
-      />
-    </section>
+      <template #footer>
+        <PagerBar
+          :page="list.pageNum.value"
+          :size="list.pageSize.value"
+          :total="list.total.value"
+          @update:page="onPage"
+          @update:size="list.changePageSize"
+        />
+      </template>
+    </ListCard>
 
     <AllocationFormDialog
       v-model="createOpen"
@@ -234,11 +244,3 @@ useWsEvent('ws:resync', () => {
     />
   </div>
 </template>
-
-<style scoped>
-.sems-page-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sems-space-3);
-}
-</style>

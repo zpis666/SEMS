@@ -92,18 +92,23 @@ const fields = computed(() => {
               :overdue="order.overdueFlag === true"
             />
           </div>
-          <dl class="sems-order-detail__fields">
-            <dt>订单类型</dt>
-            <dd>{{ enumLabel(ORDER_TYPE, order.orderType) }}</dd>
-            <dt>袋码</dt>
-            <dd><CodeText :value="order.bagCode" /></dd>
-            <template
+          <dl class="sems-ledger">
+            <div class="sems-ledger__row">
+              <dt>订单类型</dt>
+              <dd>{{ enumLabel(ORDER_TYPE, order.orderType) }}</dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>袋码</dt>
+              <dd><CodeText :value="order.bagCode" /></dd>
+            </div>
+            <div
               v-for="field in fields"
               :key="field.label"
+              class="sems-ledger__row"
             >
               <dt>{{ field.label }}</dt>
               <dd>{{ field.value }}</dd>
-            </template>
+            </div>
           </dl>
         </section>
 
@@ -135,26 +140,8 @@ const fields = computed(() => {
 
 .sems-order-detail__title {
   margin: 0 0 var(--sems-space-3);
-  font-size: 16px;
+  font-size: var(--sems-text-lg);
   font-weight: 600;
   color: var(--sems-text-primary);
-}
-
-.sems-order-detail__fields {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--sems-space-2) var(--sems-space-3);
-  margin: 0;
-}
-
-.sems-order-detail__fields dt {
-  color: var(--sems-text-secondary);
-}
-
-.sems-order-detail__fields dd {
-  margin: 0;
-  min-width: 0;
-  color: var(--sems-text-regular);
-  overflow-wrap: anywhere;
 }
 </style>

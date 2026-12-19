@@ -9,7 +9,7 @@
 | --- | --- |
 | 中间件 | Docker Desktop 运行中；`sems-v1-mysql`（3316，MySQL 8.0.46）、`sems-v1-redis`（6389，Redis 7.4.11）健康。**不动**旧版 `sems-mysql` / `sems-redis` |
 | 凭据 | `deploy/docker/.env` 存在。脚本只读取 `SEMS_APP_DB_PASSWORD`、`REDIS_PASSWORD`，PT-05 夹具另读 `MYSQL_ROOT_PASSWORD`；均不打印。`tests/.local/accounts.json` 含 `perf-admin`（由 `node tests/api/bootstrap.mjs` 登记） |
-| 后端 | `backend/target-run/sems-backend-1.0.0.jar` 已构建（Spring Boot 3.5.16）。8083 不在时 `run-all.ps1` 以默认 profile（dev）启动，并放宽 `SEMS_RATE_LOGIN_PER_IP` / `SEMS_RATE_CAPTCHA_PER_IP`；取袋 20 次/分、查袋 60 次/分保持默认 |
+| 后端 | `backend/target-run/sems-backend-1.1.0.jar` 已构建（Spring Boot 3.5.16）。8083 不在时 `run-all.ps1` 以默认 profile（dev）启动，并放宽 `SEMS_RATE_LOGIN_PER_IP` / `SEMS_RATE_CAPTCHA_PER_IP`；取袋 20 次/分、查袋 60 次/分保持默认 |
 | 工具 | Node 24（脚本零依赖）；JMeter 5.6.3 于 `E:\tools-env\apache-jmeter-5.6.3`；`JAVA_HOME=E:\tools-env\jdk-21.0.11+10`（脚本内设置）；PowerShell 7（`#Requires -Version 7`） |
 | 端口 | 只访问 `127.0.0.1:8083`。8080、8082 属于其他测试线，`_env.mjs` 会拒绝连接 |
 

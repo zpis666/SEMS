@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import BatchResultTable from '@/components/BatchResultTable.vue'
+import CodeText from '@/components/CodeText.vue'
 import PageState from '@/components/PageState.vue'
 import BatchScanPanel from '@/views/station/components/BatchScanPanel.vue'
 import { dispatchAllocation, listAllocations } from '@/api/allocation'
@@ -34,6 +35,12 @@ const options = computed(() => openForDispatch(orders.value, props.stationId))
 const current = computed(() => options.value.find((order) => order.id === selectedId.value) ?? null)
 const remain = computed(() => (current.value ? remainingPlan(current.value) : 0))
 const submitLabel = computed(() => (finish.value ? '提交并完成出库' : '提交出库'))
+const progressRatio = computed(() => {
+  const planned = Number(current.value?.plannedCount ?? 0)
+  const shipped = Number(current.value?.shippedCount ?? 0)
+  if (!planned) return 0
+  return Math.max(0, Math.min(1, shipped / planned))
+})
 
 function optionLabel(order) {
   return `${order.allocationNo}（计划 ${order.plannedCount}，已出库 ${order.shippedCount}）`
@@ -90,8 +97,8 @@ async function submit() {
 }
 
 function retainFailed(failed) {
-  codes.value = uniqueCodes(failed)
   result.value = null
+  panel.value?.setCodes(uniqueCodes(failed))
   panel.value?.focus()
 }
 
@@ -105,58 +112,95 @@ onMounted(loadOrders)
     <PageState
       :loading="loading"
       :error="loadError"
-      :empty="!loading && !options.length"
+      :empty="!options.length"
       empty-text="暂无可出库的调拨单。平台创建本站为源站的调拨单后会出现在这里。"
+      empty-glyph="box"
       @retry="loadOrders"
     >
-      <el-form
-        label-position="top"
-        class="sems-dispatch__form"
-      >
-        <el-form-item label="调拨单（本站为源站、未完成出库）">
-          <el-select
-            v-model="selectedId"
-            class="sems-dispatch__select"
-            placeholder="请选择调拨单"
-            filterable
-          >
-            <el-option
-              v-for="order in options"
-              :key="order.id"
-              :label="optionLabel(order)"
-              :value="order.id"
-            />
-          </el-select>
-        </el-form-item>
-      </el-form>
+      <div class="sems-dispatch__layout">
+        <el-form
+          label-position="top"
+          class="sems-dispatch__form"
+        >
+          <el-form-item label="调拨单（本站为源站、未完成出库）">
+            <el-select
+              v-model="selectedId"
+              class="sems-dispatch__select"
+              placeholder="请选择调拨单"
+              filterable
+            >
+              <el-option
+                v-for="order in options"
+                :key="order.id"
+                :label="optionLabel(order)"
+                :value="order.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-form>
 
-      <div
-        v-if="current"
-        class="sems-dispatch__body"
-      >
-        <p class="sems-muted">
-          调拨单 <span class="sems-code">{{ current.allocationNo }}</span> · 状态 {{ enumLabel(ALLOCATION_STATUS, current.status) }}
-        </p>
-        <h3 class="sems-station-section-title">
-          已出库 <span class="sems-num">{{ current.shippedCount }}</span> / 计划 <span class="sems-num">{{ current.plannedCount }}</span>
-        </h3>
-        <el-checkbox v-model="finish">
-          本次提交后完成出库（完成后不再接受出库）
-        </el-checkbox>
-        <BatchScanPanel
-          ref="panel"
-          v-model="codes"
-          placeholder="扫码或输入出库袋码后回车"
-          :submit-label="submitLabel"
-          :submitting="submitting"
-          :allow-empty="finish"
-          @submit="submit"
-        />
-        <BatchResultTable
-          v-if="result"
-          :result="result"
-          @retain-failed="retainFailed"
-        />
+        <div
+          v-if="current"
+          class="sems-dispatch__body"
+        >
+          <div class="sems-dispatch__summary">
+            <div class="sems-dispatch__summary-head">
+              <span class="sems-dispatch__no">
+                <span class="sems-muted">调拨单</span>
+                <CodeText :value="current.allocationNo" />
+              </span>
+              <el-tag
+                effect="light"
+                size="small"
+              >
+                {{ enumLabel(ALLOCATION_STATUS, current.status) }}
+              </el-tag>
+            </div>
+
+            <h3 class="sems-station-section-title sems-dispatch__progress-title">
+              已出库 <span class="sems-num">{{ current.shippedCount }}</span> / 计划 <span class="sems-num">{{ current.plannedCount }}</span>
+            </h3>
+            <div
+              class="sems-meter sems-dispatch__meter"
+              role="progressbar"
+              aria-label="调拨出库进度"
+              aria-valuemin="0"
+              :aria-valuemax="current.plannedCount"
+              :aria-valuenow="current.shippedCount"
+            >
+              <span
+                class="sems-meter__fill"
+                :style="{ transform: `scaleX(${progressRatio})` }"
+              />
+            </div>
+            <p class="sems-dispatch__hint sems-muted">
+              本单还可出库 <strong class="sems-num">{{ remain }}</strong> 只，本次清单 <strong class="sems-num">{{ codes.length }}</strong> 只
+            </p>
+          </div>
+
+          <el-checkbox
+            v-model="finish"
+            class="sems-dispatch__finish"
+          >
+            本次提交后完成出库（完成后不再接受出库）
+          </el-checkbox>
+
+          <BatchScanPanel
+            ref="panel"
+            v-model="codes"
+            placeholder="扫码或输入出库袋码后回车"
+            :submit-label="submitLabel"
+            :submitting="submitting"
+            :allow-empty="finish"
+            @submit="submit"
+          />
+
+          <BatchResultTable
+            v-if="result"
+            :result="result"
+            @retain-failed="retainFailed"
+          />
+        </div>
       </div>
     </PageState>
   </div>
@@ -167,15 +211,19 @@ onMounted(loadOrders)
   min-width: 0;
 }
 
-.sems-dispatch__body {
+.sems-dispatch__layout {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
 }
 
 .sems-dispatch__form {
-  margin-bottom: var(--sems-space-2);
+  margin: 0;
+}
+
+.sems-dispatch__form :deep(.el-form-item) {
+  margin-bottom: 0;
 }
 
 .sems-dispatch__select {
@@ -183,7 +231,56 @@ onMounted(loadOrders)
   max-width: 480px;
 }
 
-.sems-dispatch__body p {
+.sems-dispatch__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+
+.sems-dispatch__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-2);
+  padding: var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-page);
+  min-width: 0;
+}
+
+.sems-dispatch__summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sems-space-2);
+}
+
+.sems-dispatch__no {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sems-space-2);
+  min-width: 0;
+}
+
+.sems-dispatch__progress-title {
   margin: 0;
+  font-size: var(--sems-text-lg);
+}
+
+.sems-dispatch__hint {
+  margin: 0;
+}
+
+.sems-dispatch__finish {
+  height: auto;
+  align-self: flex-start;
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .sems-dispatch__select {
+    max-width: 100%;
+  }
 }
 </style>

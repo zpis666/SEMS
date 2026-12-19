@@ -1,28 +1,52 @@
 /* 站点端页面共用样式（视觉规范第 3 节）：只引用 --sems-* 令牌，不写色值 */
 
-/* 筛选卡：el-form inline，手机档纵向堆叠并通栏（F2-00 第 6 条） */
-.sems-station-filter {
+/* 筛选卡：单独一张白卡放在标题行与内容卡之间 */
+.sems-card.sems-station-filter-card {
+  padding: var(--sems-space-4) var(--sems-space-5);
+}
+
+/* 内容卡：表格、扫码清单与记录所在的白卡 */
+.sems-card.sems-station-content-card {
+  padding: var(--sems-space-4) var(--sems-space-5);
+}
+
+/* 筛选表单：el-form inline + 弹性换行，桌面一行排开，手机纵向堆叠 */
+.el-form.sems-station-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sems-space-3);
   min-width: 0;
 }
 
-.sems-station-filter .el-form-item {
-  margin-right: var(--sems-space-3);
-  margin-bottom: var(--sems-space-2);
+.el-form.sems-station-filter .el-form-item {
+  margin-right: 0;
+  margin-bottom: 0;
+  min-width: 0;
 }
 
-.sems-station-filter .el-date-editor.el-range-editor {
+.el-form.sems-station-filter .el-date-editor.el-range-editor {
   max-width: 100%;
 }
 
-/* 内容卡内的小节标题（卡片标题 16px/600） */
+/* 筛选操作按钮：与输入框同高，紧跟在最后一项后面 */
+.el-form.sems-station-filter .el-form-item:last-child .el-form-item__content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sems-space-2);
+}
+
+/* 内容卡内的小节标题（视觉规范第 3 节：卡片标题 16px/600） */
 .sems-station-section-title {
   margin: 0 0 var(--sems-space-3);
-  font-size: 16px;
+  font-size: var(--sems-text-lg);
   font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  letter-spacing: -0.01em;
   color: var(--sems-text-primary);
 }
 
-/* KPI 行：桌面 5 列，平板 3 列，手机 2 列 */
+/* KPI 行（兼容旧类名；新页面优先用 patterns.css 的 .sems-kpi-grid） */
 .sems-station-kpis {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -52,7 +76,34 @@
 .sems-station-notice {
   margin: 0;
   color: var(--sems-text-regular);
-  font-size: 13px;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading);
+}
+
+/* 扫码页顶部的说明条：与卡片对齐的浅底横条 */
+.sems-station-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sems-space-2);
+  padding: 10px var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-card);
+  box-shadow: var(--sems-shadow-card);
+  color: var(--sems-text-regular);
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+}
+
+.sems-station-tip .el-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--sems-color-primary);
+  font-size: var(--sems-text-lg);
+}
+
+.sems-station-tip p {
+  margin: 0;
+  min-width: 0;
 }
 
 @media (max-width: 1200px) {
@@ -70,17 +121,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .sems-card.sems-station-filter-card,
+  .sems-card.sems-station-content-card {
+    padding: var(--sems-space-3);
+  }
+
   /* 手机档：每项独占一行，标签定宽（EP 的 label-width="auto" 会写内联宽度，故用 !important） */
-  .sems-station-filter .el-form-item {
+  .el-form.sems-station-filter {
+    gap: var(--sems-space-2);
+  }
+
+  .el-form.sems-station-filter .el-form-item {
     display: flex;
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    margin-right: 0;
   }
 
-  .sems-station-filter .el-form-item__label {
+  .el-form.sems-station-filter .el-form-item__label {
     flex: 0 0 72px;
     width: 72px !important;
     padding-right: var(--sems-space-2);
@@ -88,28 +147,22 @@
     white-space: nowrap;
   }
 
-  .sems-station-filter .el-form-item__content {
+  .el-form.sems-station-filter .el-form-item__content {
     flex: 1 1 auto;
     min-width: 0;
     width: auto;
   }
 
-  .sems-station-filter .el-select,
-  .sems-station-filter .el-input,
-  .sems-station-filter .el-date-editor {
+  .el-form.sems-station-filter .el-select,
+  .el-form.sems-station-filter .el-input,
+  .el-form.sems-station-filter .el-date-editor {
     width: 100% !important;
     min-width: 0;
     max-width: 100%;
   }
 
-  /* 按钮组（查询、重置）在手机档不再挤在标签旁边 */
-  .sems-station-filter .el-form-item:last-child {
-    display: flex;
-  }
-
-  .sems-station-filter .el-form-item:last-child .el-form-item__content {
+  .el-form.sems-station-filter .el-form-item:last-child .el-form-item__content {
     flex-wrap: wrap;
-    gap: var(--sems-space-2);
   }
 
   .sems-station-pager {

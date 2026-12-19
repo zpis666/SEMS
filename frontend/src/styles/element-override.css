@@ -1,48 +1,441 @@
-/* Element Plus 组件覆盖（视觉规范第 1、3、4 节）：只引用 --sems-* 令牌，不写色值 */
+/* Element Plus 皮肤（视觉规范第 3、8 节）：只引用 --sems-* 令牌，不写色值。
+   组件内部局部定义的变量（表格、页签、消息盒等）改不了 :root，只能用选择器覆盖。 */
 
-/* 表格行高 48px（旧版教训：须真实生效，见视觉规范第 1 节）；单元格内边距归零后由 .cell 控制左右留白 */
-.el-table td.el-table__cell,
+/* ---------- 按钮：默认 36px；主按钮加粗；按下缩到 .97，不位移 ---------- */
+.el-button {
+  height: var(--sems-control-height);
+  padding: var(--sems-space-2) 14px;
+  font-weight: 400;
+  transition:
+    background-color var(--sems-dur-fast) var(--sems-ease-control),
+    border-color var(--sems-dur-fast) var(--sems-ease-control),
+    color var(--sems-dur-fast) var(--sems-ease-control),
+    box-shadow var(--sems-dur-fast) var(--sems-ease-control),
+    transform var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.el-button--large {
+  height: var(--sems-control-height-lg);
+  padding: var(--sems-space-3) 18px;
+  font-size: var(--sems-text-md);
+}
+
+.el-button--small {
+  height: var(--sems-control-height-sm);
+  padding: 5px 10px;
+  border-radius: var(--sems-radius-sm);
+}
+
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text) {
+  font-weight: 600;
+}
+
+/* 文字、链接按钮高度随内容 */
+.el-button.is-link,
+.el-button.is-text {
+  height: auto;
+}
+
+.el-button:not(.is-link):not(.is-text):not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.el-button--primary:not(.is-plain):focus-visible,
+.el-button--danger:not(.is-plain):focus-visible {
+  box-shadow: 0 0 0 3px var(--sems-color-primary-soft);
+}
+
+/* 朴素按钮：浅底 + 主色字，悬停只换底色 */
+.el-button--primary.is-plain {
+  --el-button-bg-color: var(--sems-color-primary-soft);
+  --el-button-border-color: transparent;
+  --el-button-text-color: var(--sems-color-primary);
+  --el-button-hover-bg-color: var(--sems-color-primary-soft-hover);
+  --el-button-hover-border-color: transparent;
+  --el-button-hover-text-color: var(--sems-color-primary-dark);
+}
+
+.el-button--danger.is-plain {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: var(--sems-color-danger-line);
+}
+
+/* ---------- 输入：默认 36px；聚焦为 1px 主色描边 + 3px 浅青光环 ---------- */
+.el-input,
+.el-select,
+.el-date-editor {
+  --el-input-height: var(--sems-control-height);
+}
+
+.el-input--large,
+.el-select--large {
+  --el-input-height: var(--sems-control-height-lg);
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  transition:
+    box-shadow var(--sems-dur-fast) var(--sems-ease-control),
+    background-color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow:
+    0 0 0 1px var(--sems-color-primary) inset,
+    0 0 0 3px var(--sems-color-primary-soft);
+}
+
+/* ---------- 表格：账簿式。表头 40px 浅底小字，行 48px（旧版教训：须真实生效） ---------- */
+.el-table {
+  --el-table-header-bg-color: var(--sems-bg-sunken);
+  --el-table-row-hover-bg-color: var(--sems-bg-tint);
+  --el-table-border-color: var(--sems-border);
+  --el-table-text-color: var(--sems-text-regular);
+  --el-table-header-text-color: var(--sems-text-secondary);
+  --el-table-current-row-bg-color: var(--sems-color-primary-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 .el-table th.el-table__cell {
+  height: 40px;
+  padding: 0;
+  background-color: var(--sems-bg-sunken);
+  font-size: var(--sems-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--sems-text-secondary);
+}
+
+.el-table td.el-table__cell {
   height: var(--sems-table-row-height);
-  padding-top: 0;
-  padding-bottom: 0;
+  padding: 0;
 }
 
 .el-table .cell {
-  padding-left: var(--sems-space-3);
-  padding-right: var(--sems-space-3);
-  line-height: 1.6;
+  padding-left: var(--sems-space-4);
+  padding-right: var(--sems-space-4);
+  line-height: var(--sems-leading);
 }
 
-/* 表头底色：EP 在 .el-table 上局部定义了 --el-table-header-bg-color，:root 级覆盖不生效，故直接改选择器 */
-.el-table th.el-table__cell {
-  background-color: var(--sems-bg-page);
-  font-weight: 600;
+/* 行键（名称、编码列）加深加粗，其余列为常规字重 */
+.el-table .el-table__cell.is-key .cell {
   color: var(--sems-text-primary);
+  font-weight: 600;
 }
 
-/* 卡片：唯一阴影档 + 中圆角，边框用浅色细线 */
-.el-card {
-  --el-card-border-radius: var(--sems-radius-md);
-  --el-card-padding: var(--sems-space-4);
-  box-shadow: var(--sems-shadow-card);
+.el-table__inner-wrapper::before {
+  background-color: var(--sems-border);
+}
+
+.el-table__empty-text {
+  color: var(--sems-text-secondary);
+  font-size: var(--sems-text-sm);
+}
+
+/* 表体淡入由组件自行处理，这里关掉 EP 自带的行入场，避免两套动画叠加 */
+.el-table__body tr {
+  transition: none;
+}
+
+/* ---------- 标签：浅底 + 图标 + 文字 ---------- */
+.el-tag {
+  --el-tag-border-radius: var(--sems-radius-sm);
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--sems-text-xs);
+  --el-icon-size: 12px;
+}
+
+.el-tag .el-icon {
+  margin-right: 3px;
+}
+
+/* ---------- 对话框 / 抽屉 / 消息盒：大圆角 + 浮层阴影，头尾以发丝线分界 ---------- */
+.el-dialog {
+  --el-dialog-border-radius: var(--sems-radius-lg);
+  --el-dialog-padding-primary: var(--sems-space-5);
+  --el-dialog-margin-top: 8vh;
+  --el-dialog-title-font-size: var(--sems-text-xl);
+  --el-dialog-box-shadow: var(--sems-shadow-float);
+  padding: var(--sems-space-5) var(--sems-space-6);
+}
+
+.el-dialog__header {
+  padding-bottom: var(--sems-space-4);
+  margin-right: var(--sems-space-6);
+  border-bottom: 1px solid var(--sems-border);
+}
+
+.el-dialog__title {
+  font-weight: 600;
+  line-height: var(--sems-leading-snug);
+}
+
+.el-dialog__headerbtn {
+  top: var(--sems-space-4);
+  right: var(--sems-space-5);
+  width: 32px;
+  height: 32px;
+}
+
+.el-dialog__body {
+  padding-top: var(--sems-space-4);
+  color: var(--sems-text-regular);
+}
+
+.el-dialog__footer {
+  padding-top: var(--sems-space-4);
+  border-top: 1px solid var(--sems-border);
+}
+
+.el-drawer {
+  --el-drawer-padding-primary: var(--sems-space-5);
+  --el-drawer-bg-color: var(--sems-bg-card);
+  box-shadow: var(--sems-shadow-float);
+}
+
+.el-drawer__header {
+  margin-bottom: var(--sems-space-4);
+  padding: var(--sems-space-5) var(--sems-space-6) 0;
+  color: var(--sems-text-primary);
+  font-size: var(--sems-text-xl);
+  font-weight: 600;
+}
+
+.el-drawer__body {
+  padding: 0 var(--sems-space-6) var(--sems-space-6);
+}
+
+.el-message-box {
+  --el-messagebox-border-radius: var(--sems-radius-lg);
+  --el-messagebox-padding-primary: var(--sems-space-5);
+  --el-messagebox-width: 424px;
+  --el-messagebox-box-shadow: var(--sems-shadow-float);
+}
+
+.el-message-box__title {
+  font-weight: 600;
+}
+
+.el-message-box__btns {
+  padding-top: var(--sems-space-4);
+  border-top: 1px solid var(--sems-border);
 }
 
 /* 对话框与抽屉圆角（用户端大卡用 lg） */
-.el-dialog {
-  --el-dialog-border-radius: var(--sems-radius-lg);
-  border-radius: var(--sems-radius-lg);
-}
-
 .el-drawer.ltr {
   border-radius: 0 var(--sems-radius-lg) var(--sems-radius-lg) 0;
+}
+
+.el-drawer.rtl {
+  border-radius: var(--sems-radius-lg) 0 0 var(--sems-radius-lg);
 }
 
 /* 手机档对话框宽 92%（视觉规范第 3 节、SDS 10.7）；--el-dialog-width 与 width 两者都覆盖 */
 @media (max-width: 767px) {
   .el-dialog {
     --el-dialog-width: 92%;
+    --el-dialog-margin-top: 6vh;
     width: 92% !important;
     max-width: 92%;
+    padding: var(--sems-space-4);
   }
+
+  .el-dialog__header {
+    margin-right: var(--sems-space-5);
+  }
+
+  .el-drawer.ltr,
+  .el-drawer.rtl {
+    border-radius: 0;
+  }
+}
+
+/* ---------- 浮层：下拉、选择、提示统一 10px 圆角与浮层阴影 ---------- */
+.el-popper {
+  --el-popper-border-radius: var(--sems-radius-md);
+}
+
+.el-popper.is-light {
+  box-shadow: var(--sems-shadow-float);
+}
+
+.el-select-dropdown__list {
+  padding: 6px;
+}
+
+.el-select-dropdown__item {
+  height: 36px;
+  padding: 0 var(--sems-space-3);
+  border-radius: var(--sems-radius-sm);
+  line-height: 36px;
+  transition:
+    background-color var(--sems-dur-fast) var(--sems-ease-control),
+    color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.el-select-dropdown__item.is-selected {
+  background-color: var(--sems-color-primary-soft);
+  font-weight: 600;
+}
+
+.el-dropdown-menu {
+  padding: 6px;
+}
+
+.el-dropdown-menu__item {
+  margin: 1px 0;
+  padding: 7px var(--sems-space-3);
+  border-radius: var(--sems-radius-sm);
+  --el-dropdown-menuItem-hover-fill: var(--sems-bg-tint);
+  --el-dropdown-menuItem-hover-color: var(--sems-color-primary);
+}
+
+.el-dropdown-menu__item.is-disabled {
+  color: var(--sems-text-placeholder);
+}
+
+/* ---------- 分段开关（周期切换）：浅底滑轨，选中项白底浮起 ---------- */
+.el-radio-group {
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-sunken);
+}
+
+.el-radio-button:first-child .el-radio-button__inner {
+  border-radius: var(--sems-radius-sm) 0 0 var(--sems-radius-sm);
+}
+
+.el-radio-button:last-child .el-radio-button__inner {
+  border-radius: 0 var(--sems-radius-sm) var(--sems-radius-sm) 0;
+}
+
+.el-radio-button__inner {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--sems-text-secondary);
+  font-weight: 400;
+  transition:
+    background-color var(--sems-dur-base) var(--sems-ease-control),
+    color var(--sems-dur-base) var(--sems-ease-control),
+    box-shadow var(--sems-dur-base) var(--sems-ease-control);
+}
+
+.el-radio-button.is-active .el-radio-button__inner {
+  background-color: var(--sems-bg-card);
+  color: var(--sems-color-primary);
+  font-weight: 600;
+  box-shadow: var(--sems-shadow-card);
+}
+
+/* ---------- 表单 ---------- */
+.el-form-item__label {
+  font-size: var(--sems-text-sm);
+  color: var(--sems-text-secondary);
+}
+
+.el-form-item__error {
+  padding-top: var(--sems-space-1);
+  font-size: var(--sems-text-xs);
+}
+
+/* ---------- 提示条 ---------- */
+.el-alert {
+  --el-alert-padding: 10px 14px;
+  --el-alert-border-radius-base: var(--sems-radius-md);
+  --el-alert-title-font-size: var(--sems-text-base);
+}
+
+.el-alert__title {
+  line-height: var(--sems-leading-snug);
+}
+
+/* ---------- 全局消息：白底发丝线，不用整条色块 ---------- */
+.el-message {
+  --el-message-bg-color: var(--sems-bg-card);
+  --el-message-border-color: var(--sems-border);
+  --el-message-padding: 10px 14px;
+  box-shadow: var(--sems-shadow-float);
+}
+
+/* ---------- 卡片（el-card）：与 .sems-card 同一观感 ---------- */
+.el-card {
+  --el-card-border-radius: var(--sems-radius-md);
+  --el-card-border-color: transparent;
+  --el-card-padding: var(--sems-space-5);
+  box-shadow: var(--sems-shadow-card);
+}
+
+/* ---------- 加载与骨架 ---------- */
+.el-loading-mask {
+  backdrop-filter: blur(1px);
+}
+
+.el-loading-spinner .path {
+  stroke: var(--sems-color-primary);
+}
+
+.el-loading-spinner .circular {
+  width: 28px;
+  height: 28px;
+}
+
+.el-skeleton__item {
+  border-radius: var(--sems-radius-sm);
+}
+
+/* ---------- 时间线：空心节点 + 发丝线，最近一条实心 ---------- */
+.el-timeline {
+  padding-left: var(--sems-space-1);
+}
+
+.el-timeline-item__tail {
+  border-left: 2px solid var(--sems-border);
+}
+
+.el-timeline-item__node--normal {
+  width: 10px;
+  height: 10px;
+  background-color: var(--sems-bg-card);
+  border: 2px solid var(--sems-border-strong);
+}
+
+.el-timeline-item__timestamp {
+  color: var(--sems-text-secondary);
+  font-size: var(--sems-text-xs);
+}
+
+/* ---------- 空状态（仅兜底，业务统一走 patterns.css 的 .sems-empty） ---------- */
+.el-empty {
+  --el-empty-padding: var(--sems-space-6) 0;
+  --el-empty-fill-color-0: var(--sems-bg-sunken);
+  --el-empty-fill-color-1: var(--sems-bg-tint);
+  --el-empty-fill-color-2: var(--sems-bg-tint);
+  --el-empty-fill-color-3: var(--sems-bg-sunken);
+  --el-empty-fill-color-4: var(--sems-bg-sunken);
+  --el-empty-fill-color-5: var(--sems-bg-sunken);
+  --el-empty-fill-color-6: var(--sems-bg-tint);
+  --el-empty-fill-color-7: var(--sems-bg-tint);
+  --el-empty-fill-color-8: var(--sems-bg-sunken);
+  --el-empty-fill-color-9: var(--sems-bg-page);
+}
+
+.el-empty__description p {
+  color: var(--sems-text-secondary);
+  font-size: var(--sems-text-sm);
+}
+
+/* ---------- 滚动条 ---------- */
+.el-scrollbar__thumb {
+  background-color: var(--sems-border-strong);
+}
+
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-border-radius: var(--sems-radius-sm);
+  font-variant-numeric: tabular-nums;
 }

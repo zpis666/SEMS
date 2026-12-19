@@ -56,7 +56,12 @@ function focus() {
   scanRef.value?.focus()
 }
 
-defineExpose({ focus })
+// 批量结果"仅保留失败项"等场景：整体替换清单，交给 ScanInput.setCodes（去重并截断到上限）
+function setCodes(list) {
+  scanRef.value?.setCodes(list)
+}
+
+defineExpose({ focus, setCodes })
 </script>
 
 <template>

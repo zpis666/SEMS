@@ -109,7 +109,7 @@ const caseFiles = readdirSync(rec.dir).filter((f) => f.endsWith('.json') && f !=
 const rows = caseFiles.map((f) => JSON.parse(readFileSync(join(rec.dir, f), 'utf8')))
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const md = [
-  '# 接口回归用例一览（SEMS v1.0.0，T1）',
+  '# 接口回归用例一览（SEMS v1.1.0，T1）',
   '',
   `由 \`tests/api/run.mjs\` 生成；证据目录 \`${basename(rec.dir)}\`。结果：通过 ${merged.passed} / 失败 ${merged.failed} / 用例 ${merged.cases}；端点覆盖 ${endpointsCovered} / ${expected.length}。`,
   '',

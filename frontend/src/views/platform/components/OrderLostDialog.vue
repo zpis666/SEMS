@@ -125,6 +125,7 @@ async function submit() {
       </el-button>
       <el-button
         type="danger"
+        plain
         :loading="submitting"
         @click="submit"
       >

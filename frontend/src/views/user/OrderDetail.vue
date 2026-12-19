@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import PageState from '@/components/PageState.vue'
@@ -9,6 +9,8 @@ import Timeline from '@/components/Timeline.vue'
 import { cancelOrder, declareReturn, getOrderDetail } from '@/api/order'
 import { listStations } from '@/api/station'
 import { useWsEvent } from '@/utils/useWsEvent'
+import { gsap } from '@/utils/gsap'
+import { useGsap } from '@/utils/useGsap'
 import { FALLBACK_TEXT } from '@/constants/errors'
 import { stationLabel, stationNameMap } from './userView'
 import OrderInfoCard from './components/OrderInfoCard.vue'
@@ -31,6 +33,10 @@ const cancelling = ref(false)
 const actionError = ref('')
 let seq = 0
 
+const root = ref(null)
+const flashRef = ref(null)
+const { runOr } = useGsap(root)
+
 const order = computed(() => detail.value?.order ?? null)
 const stationNames = computed(() => stationNameMap(stations.value))
 const borrowStationText = computed(() => stationLabel(stationNames.value, order.value?.borrowStationId))
@@ -46,6 +52,33 @@ const timelineItems = computed(() =>
 // 2002：他人订单（水平越权）单独展示无权限说明，不提供重试
 const forbidden = computed(() => loadError.value?.code === 2002)
 const errorMessage = computed(() => (loadError.value ? loadError.value.message || FALLBACK_TEXT : ''))
+
+// 订单状态变化（启用登记、申报归还、站点回收、实时推送）时，在信息卡上给一次浅青闪烁作为反馈
+let lastStatus = null
+watch(
+  () => order.value?.status,
+  async (next) => {
+    if (!next) return
+    if (lastStatus === null || lastStatus === next) {
+      lastStatus = next
+      return
+    }
+    lastStatus = next
+    await nextTick()
+    runOr(
+      () => {
+        if (!flashRef.value) return
+        gsap.fromTo(
+          flashRef.value,
+          { opacity: 0 },
+          { opacity: 0.55, duration: 0.22, ease: 'sems-control', yoyo: true, repeat: 1, clearProps: 'opacity' },
+        )
+      },
+      () => {},
+    )
+  },
+  { flush: 'post' },
+)
 
 async function reload() {
   const current = ++seq
@@ -136,6 +169,7 @@ useWsEvent('ORDER_CHANGED', (data) => {
 useWsEvent('ws:resync', reload)
 
 watch(orderNo, () => {
+  lastStatus = null
   detail.value = null
   loadError.value = null
   actionError.value = ''
@@ -149,56 +183,66 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="sems-order-detail">
-    <section
+  <div
+    ref="root"
+    class="sems-order-detail"
+  >
+    <ResultCard
       v-if="forbidden"
-      class="sems-card sems-order-detail__forbidden"
+      type="error"
+      title="无权查看该订单"
+      :description="errorMessage"
     >
-      <ResultCard
-        type="error"
-        title="无权查看该订单"
-        :description="errorMessage"
-      >
-        <template #actions>
-          <el-button
-            type="primary"
-            @click="goList"
-          >
-            返回我的订单
-          </el-button>
-        </template>
-      </ResultCard>
-    </section>
+      <template #actions>
+        <el-button
+          type="primary"
+          @click="goList"
+        >
+          返回我的订单
+        </el-button>
+      </template>
+    </ResultCard>
 
     <PageState
       v-else
       :loading="loading"
       :error="errorMessage"
       :empty="!order"
+      empty-glyph="order"
       empty-text="订单信息暂不可用"
       @retry="reload"
     >
-      <template v-if="order">
-        <OrderInfoCard
-          :order="order"
-          :borrow-station="borrowStationText"
-          :return-station="returnStationText"
-        />
+      <div
+        v-if="order"
+        class="sems-order-detail__body"
+      >
+        <div class="sems-order-detail__info-wrap">
+          <OrderInfoCard
+            :order="order"
+            :borrow-station="borrowStationText"
+            :return-station="returnStationText"
+          />
+          <span
+            ref="flashRef"
+            class="sems-order-detail__flash"
+            aria-hidden="true"
+          />
+        </div>
 
         <section class="sems-card sems-order-detail__block">
-          <h2 class="sems-section__title">
+          <h2 class="sems-order-detail__title">
             流转记录
           </h2>
           <Timeline :items="timelineItems" />
         </section>
 
         <section class="sems-card sems-order-detail__block">
-          <h2 class="sems-section__title">
+          <h2 class="sems-order-detail__title">
             操作
           </h2>
 
           <template v-if="order.status === 'PENDING_USE'">
-            <p class="sems-muted">
+            <p class="sems-order-detail__lead">
               请在使用前完成启用登记。取件用袋填写取件码和件数；寄件用袋填写快递与收件信息。
             </p>
             <StartOrderForm
@@ -220,14 +264,17 @@ onMounted(() => {
           </template>
 
           <template v-else-if="order.status === 'IN_USE'">
-            <p class="sems-muted">
+            <p class="sems-order-detail__lead">
               选择归还站点后申报归还，再到该站点投放袋子，由站点确认回收。
             </p>
-            <StationSelect
-              ref="returnSelect"
-              v-model="returnStationId"
-              placeholder="选择归还站点"
-            />
+            <div class="sems-order-detail__field">
+              <span class="sems-order-detail__field-label">归还站点</span>
+              <StationSelect
+                ref="returnSelect"
+                v-model="returnStationId"
+                placeholder="选择归还站点"
+              />
+            </div>
             <el-alert
               v-if="actionError"
               type="error"
@@ -256,12 +303,12 @@ onMounted(() => {
 
           <p
             v-else
-            class="sems-muted"
+            class="sems-order-detail__lead"
           >
             订单已结束，无需操作。
           </p>
         </section>
-      </template>
+      </div>
     </PageState>
   </div>
 </template>
@@ -274,21 +321,78 @@ onMounted(() => {
   min-width: 0;
 }
 
+/* PageState 的插槽容器不带间距，详情三个区块在这里纵向排布 */
+.sems-order-detail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-3);
+  min-width: 0;
+}
+
+.sems-order-detail__info-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.sems-order-detail__flash {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sems-radius-lg);
+  background-color: var(--sems-color-primary-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .sems-order-detail__block {
   display: flex;
   flex-direction: column;
   gap: var(--sems-space-3);
+  padding: var(--sems-space-4);
   border-radius: var(--sems-radius-lg);
   min-width: 0;
 }
 
-.sems-order-detail__block > p {
+.sems-order-detail__title {
   margin: 0;
+  font-size: var(--sems-text-lg);
+  font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-primary);
+}
+
+.sems-order-detail__lead {
+  margin: 0;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading);
+  color: var(--sems-text-secondary);
+}
+
+.sems-order-detail__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sems-order-detail__field-label {
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-secondary);
+}
+
+.sems-order-detail__field :deep(.sems-station-select) {
+  width: 100%;
+}
+
+.sems-order-detail__field :deep(.el-select__wrapper) {
+  min-height: 44px;
 }
 
 .sems-order-detail__cancel {
   display: flex;
   justify-content: center;
+  padding-top: var(--sems-space-2);
+  border-top: 1px solid var(--sems-border);
 }
 
 .sems-order-detail__cancel :deep(.el-button) {
@@ -300,10 +404,9 @@ onMounted(() => {
   height: 44px;
 }
 
-.sems-section__title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--sems-text-primary);
+/* 共享 EmptyGlyph 的根样式（width/height: 100%）会盖过 patterns 的 72px，这里限定空态小图尺寸 */
+.sems-order-detail :deep(.sems-empty__glyph) {
+  width: 72px;
+  height: 72px;
 }
 </style>

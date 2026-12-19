@@ -124,41 +124,51 @@ onBeforeUnmount(revokeQr)
             width="200"
             height="200"
           >
-          <el-button
-            type="primary"
-            plain
-            :disabled="!qrBlob"
-            @click="download"
-          >
-            下载二维码
-          </el-button>
+          <div class="sems-bag-drawer__qr-actions">
+            <el-button
+              type="primary"
+              plain
+              :disabled="!qrBlob"
+              @click="download"
+            >
+              下载二维码
+            </el-button>
+            <span class="sems-muted">扫码可快速查袋</span>
+          </div>
         </div>
 
-        <dl class="sems-bag-drawer__fields">
-          <dt>袋码</dt>
-          <dd><CodeText :value="detail.bagCode || bagCode" /></dd>
-          <dt>规格</dt>
-          <dd>{{ enumLabel(BAG_SPEC, detail.spec) || '—' }}</dd>
-          <dt>状态</dt>
-          <dd><BagStatusTag :status="detail.status || ''" /></dd>
-          <dt>所在站点</dt>
-          <dd>{{ detail.stationName || '—' }}</dd>
-          <dt>复用次数</dt>
-          <dd class="sems-num">
-            {{ detail.useCount ?? '—' }} / {{ detail.maxUseCount ?? '—' }}
-          </dd>
-          <dt>批次号</dt>
-          <dd><CodeText :value="detail.batchNo || ''" /></dd>
-          <dt>建档时间</dt>
-          <dd>{{ formatDateTime(detail.createdAt) }}</dd>
-          <dt>更新时间</dt>
-          <dd>{{ formatDateTime(detail.updatedAt) }}</dd>
-        </dl>
+        <section class="sems-bag-drawer__section">
+          <h3 class="sems-bag-drawer__subtitle">
+            袋信息
+          </h3>
+          <dl class="sems-bag-drawer__fields">
+            <dt>袋码</dt>
+            <dd><CodeText :value="detail.bagCode || bagCode" /></dd>
+            <dt>规格</dt>
+            <dd>{{ enumLabel(BAG_SPEC, detail.spec) || '—' }}</dd>
+            <dt>状态</dt>
+            <dd><BagStatusTag :status="detail.status || ''" /></dd>
+            <dt>所在站点</dt>
+            <dd>{{ detail.stationName || '—' }}</dd>
+            <dt>复用次数</dt>
+            <dd class="sems-num">
+              {{ detail.useCount ?? '—' }} / {{ detail.maxUseCount ?? '—' }}
+            </dd>
+            <dt>批次号</dt>
+            <dd><CodeText :value="detail.batchNo || ''" /></dd>
+            <dt>建档时间</dt>
+            <dd>{{ formatDateTime(detail.createdAt) }}</dd>
+            <dt>更新时间</dt>
+            <dd>{{ formatDateTime(detail.updatedAt) }}</dd>
+          </dl>
+        </section>
 
-        <h3 class="sems-bag-drawer__subtitle">
-          流转追溯
-        </h3>
-        <Timeline :items="trace" />
+        <section class="sems-bag-drawer__section">
+          <h3 class="sems-bag-drawer__subtitle">
+            流转追溯
+          </h3>
+          <Timeline :items="trace" />
+        </section>
       </div>
     </PageState>
   </el-drawer>
@@ -176,27 +186,47 @@ onBeforeUnmount(revokeQr)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sems-space-2);
+  gap: var(--sems-space-3);
+  padding: var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-page);
 }
 
 .sems-bag-drawer__img {
-  width: 200px;
-  height: 200px;
+  display: block;
+  width: 180px;
+  height: 180px;
+  padding: 8px;
+  box-sizing: border-box;
   border: 1px solid var(--sems-border);
   border-radius: var(--sems-radius-md);
   background-color: var(--sems-bg-card);
 }
 
+.sems-bag-drawer__qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sems-space-2);
+}
+
+.sems-bag-drawer__section {
+  min-width: 0;
+}
+
 .sems-bag-drawer__fields {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr);
   gap: var(--sems-space-2) var(--sems-space-3);
   margin: 0;
-  font-size: 14px;
+  font-size: var(--sems-text-base);
 }
 
 .sems-bag-drawer__fields dt {
   color: var(--sems-text-secondary);
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading);
 }
 
 .sems-bag-drawer__fields dd {
@@ -208,8 +238,10 @@ onBeforeUnmount(revokeQr)
 }
 
 .sems-bag-drawer__subtitle {
-  margin: 0;
-  font-size: 16px;
+  margin: 0 0 var(--sems-space-3);
+  padding-bottom: var(--sems-space-2);
+  border-bottom: 1px solid var(--sems-border);
+  font-size: var(--sems-text-lg);
   font-weight: 600;
   color: var(--sems-text-primary);
 }

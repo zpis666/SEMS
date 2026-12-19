@@ -1,7 +1,9 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import CodeText from '@/components/CodeText.vue'
 import ResponsiveTable from '@/components/ResponsiveTable.vue'
+import { useGsap } from '@/utils/useGsap'
+import { gsap } from '@/utils/gsap'
 import { errorText } from '@/constants/errors'
 
 // 批量结果（UI-07、SDS 10.6.2）：顶部 共 / 成功 / 失败 三个数字，失败行浅红底 + 中文原因；
@@ -42,24 +44,51 @@ function rowClass(row) {
 function retainFailed() {
   emit('retain-failed', failedCodes.value)
 }
+
+// 结果摘要随每次提交重新计数：三个数字错落出现；同一批结果只播一次
+const root = ref(null)
+const { runOr } = useGsap(root)
+let shownKey = ''
+
+watch(
+  () => props.result,
+  (next) => {
+    if (!next) {
+      shownKey = ''
+      return
+    }
+    const key = `${next.batchNo ?? ''}|${next.total}|${next.success}|${next.failed}|${next.items?.[0]?.bagCode ?? ''}`
+    if (key === shownKey) return
+    shownKey = key
+    runOr(
+      () => {
+        const cells = root.value?.querySelectorAll('.sems-batch-result__cell')
+        if (cells?.length) gsap.from(cells, { y: 10, autoAlpha: 0, duration: 0.55, stagger: 0.07, ease: 'sems-out', clearProps: 'transform,opacity,visibility' })
+      },
+      () => {},
+    )
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
   <div
     v-if="result"
+    ref="root"
     class="sems-batch-result"
   >
     <div class="sems-batch-result__summary">
       <div class="sems-batch-result__cell">
-        <span class="sems-muted">共</span>
+        <span class="sems-batch-result__label">共</span>
         <strong class="sems-num">{{ result.total }}</strong>
       </div>
       <div class="sems-batch-result__cell is-success">
-        <span class="sems-muted">成功</span>
+        <span class="sems-batch-result__label">成功</span>
         <strong class="sems-num">{{ result.success }}</strong>
       </div>
       <div class="sems-batch-result__cell is-danger">
-        <span class="sems-muted">失败</span>
+        <span class="sems-batch-result__label">失败</span>
         <strong class="sems-num">{{ result.failed }}</strong>
       </div>
     </div>
@@ -122,14 +151,22 @@ function retainFailed() {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: var(--sems-space-3);
+  gap: 2px;
+  padding: var(--sems-space-3) var(--sems-space-4);
   border-radius: var(--sems-radius-md);
   background-color: var(--sems-bg-page);
 }
 
+.sems-batch-result__label {
+  font-size: var(--sems-text-xs);
+  color: var(--sems-text-secondary);
+}
+
 .sems-batch-result__cell strong {
-  font-size: 24px;
+  font-size: var(--sems-text-3xl);
   font-weight: 600;
+  line-height: var(--sems-leading-tight);
+  letter-spacing: -0.02em;
   color: var(--sems-text-primary);
 }
 

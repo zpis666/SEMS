@@ -1,9 +1,13 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { ArrowRight, Camera } from '@element-plus/icons-vue'
 import PageState from '@/components/PageState.vue'
 import { listMyOrders } from '@/api/order'
 import { listStations } from '@/api/station'
 import { useWsEvent } from '@/utils/useWsEvent'
+import { gsap, REDUCE_MOTION_QUERY } from '@/utils/gsap'
+import { useGsap } from '@/utils/useGsap'
+import { tweenDisplayNumber } from '@/utils/motion'
 import { FALLBACK_TEXT } from '@/constants/errors'
 import { MAX_HOLDING } from '@/constants/limits'
 import OrderCard from './components/OrderCard.vue'
@@ -37,10 +41,123 @@ const holdingPercent = computed(() => {
   return Math.min(100, (holdingCount.value / MAX_HOLDING) * 100)
 })
 
+const holdingFillRatio = computed(() => holdingPercent.value / 100)
+
+const holdingAriaNow = computed(() =>
+  holdingCount.value == null ? 0 : Math.min(holdingCount.value, MAX_HOLDING),
+)
+
 const holdingHint = computed(() => {
-  if (holdingCount.value == null) return ''
+  if (holdingCount.value == null) return ordersLoading.value ? '正在读取在持情况…' : ''
   if (holdingCount.value >= MAX_HOLDING) return '已达上限，请先归还'
   return `还可取 ${MAX_HOLDING - holdingCount.value} 只`
+})
+
+const countText = computed(() => (holdingCount.value == null ? '—' : String(holdingCount.value)))
+
+// 在持卡是本页唯一的"时刻"：进度条从 0 走到当前在持比例，大号数字同步补间。
+// 进度条轨道高度不变，填充只动 scaleX；数字用 tweenDisplayNumber 与动画同长，避免节奏错位。
+const root = ref(null)
+const countRef = ref(null)
+const fillRef = ref(null)
+const shownCount = ref('—')
+const { runOr } = useGsap(root)
+let countTween = null
+let barTween = null
+let lastCount = null
+
+function stopTweens() {
+  countTween?.kill()
+  barTween?.kill()
+  countTween = null
+  barTween = null
+}
+
+// 不播放动画时的完成态：数字直接落值，进度条回到 CSS 变量终态（移除 GSAP 留下的内联 transform）
+function settleHolding(text) {
+  stopTweens()
+  shownCount.value = text
+  if (fillRef.value) gsap.set(fillRef.value, { clearProps: 'transform' })
+}
+
+function syncHolding(next) {
+  if (next == null) {
+    lastCount = null
+    settleHolding('—')
+    return
+  }
+  if (lastCount === next) {
+    shownCount.value = String(next)
+    return
+  }
+  const previous = lastCount
+  lastCount = next
+
+  const text = String(next)
+  const fromText = previous == null ? '0' : String(previous)
+  const fromRatio = previous == null ? 0 : Math.min(1, previous / MAX_HOLDING)
+  const toRatio = Math.min(1, next / MAX_HOLDING)
+
+  runOr(
+    () => {
+      stopTweens()
+      shownCount.value = fromText
+      countTween = tweenDisplayNumber({
+        from: fromText,
+        to: text,
+        duration: 0.9,
+        onUpdate: (value) => {
+          shownCount.value = value
+        },
+        onComplete: () => {
+          shownCount.value = text
+          countTween = null
+        },
+      })
+      if (fillRef.value) {
+        barTween = gsap.fromTo(
+          fillRef.value,
+          { scaleX: fromRatio },
+          {
+            scaleX: toRatio,
+            duration: 0.9,
+            ease: 'sems-soft',
+            clearProps: 'transform',
+            onComplete: () => {
+              barTween = null
+            },
+          },
+        )
+      }
+    },
+    () => {
+      settleHolding(text)
+    },
+  )
+}
+
+watch(holdingCount, syncHolding, { immediate: true })
+
+// 运行中切到"减弱动态效果"：useGsap 会 revert 上下文，这里把数字补回终值，进度条由 CSS 变量保持终态
+let mql = null
+function onMotionPreferenceChange(event) {
+  if (!event.matches) return
+  settleHolding(countText.value)
+}
+
+onMounted(() => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+  mql = window.matchMedia(REDUCE_MOTION_QUERY)
+  if (typeof mql.addEventListener === 'function') mql.addEventListener('change', onMotionPreferenceChange)
+  else if (typeof mql.addListener === 'function') mql.addListener(onMotionPreferenceChange)
+})
+
+onUnmounted(() => {
+  stopTweens()
+  if (!mql) return
+  if (typeof mql.removeEventListener === 'function') mql.removeEventListener('change', onMotionPreferenceChange)
+  else if (typeof mql.removeListener === 'function') mql.removeListener(onMotionPreferenceChange)
+  mql = null
 })
 
 async function loadOrders() {
@@ -93,81 +210,126 @@ onMounted(reloadAll)
 </script>
 
 <template>
-  <div class="sems-home">
-    <section class="sems-holding">
+  <div
+    ref="root"
+    class="sems-home"
+  >
+    <section
+      class="sems-ink sems-holding"
+      aria-label="在持袋数"
+    >
       <div class="sems-holding__top">
-        <h2 class="sems-holding__title">
-          在持袋数
-        </h2>
+        <div class="sems-holding__heading">
+          <p class="sems-holding__eyebrow">
+            在持袋数
+          </p>
+          <p class="sems-holding__cap">
+            C-01 上限 {{ MAX_HOLDING }} 只
+          </p>
+        </div>
         <router-link
           class="sems-holding__link"
           to="/m/orders"
         >
-          全部订单 ›
+          <span>进行中订单</span>
+          <el-icon :size="14"><ArrowRight /></el-icon>
         </router-link>
       </div>
+
       <div class="sems-holding__count">
-        <span class="sems-holding__num sems-num">{{ holdingCount ?? '—' }}</span>
+        <span
+          ref="countRef"
+          class="sems-holding__num sems-num"
+        >{{ shownCount }}</span>
         <span class="sems-holding__max sems-num">/ {{ MAX_HOLDING }}</span>
       </div>
+
       <div
-        class="sems-holding__bar"
-        aria-hidden="true"
+        class="sems-meter sems-meter--lg sems-meter--ink sems-holding__bar"
+        role="progressbar"
+        aria-label="在持袋数占上限比例"
+        aria-valuemin="0"
+        :aria-valuemax="MAX_HOLDING"
+        :aria-valuenow="holdingAriaNow"
       >
         <span
-          class="sems-holding__fill"
-          :style="{ width: `${holdingPercent}%` }"
+          ref="fillRef"
+          class="sems-meter__fill sems-holding__fill"
+          :style="{ '--sems-holding-ratio': String(holdingFillRatio) }"
         />
       </div>
+
       <p class="sems-holding__hint">
         {{ holdingHint }}
       </p>
+
       <router-link
         class="sems-holding__scan"
         to="/m/scan"
       >
-        扫码取袋
+        <el-icon :size="18"><Camera /></el-icon>
+        <span>扫码取袋</span>
       </router-link>
     </section>
 
     <section
       v-if="ordersError || inProgress.length"
-      class="sems-section"
+      class="sems-home__section"
     >
-      <h2 class="sems-section__title">
-        进行中订单
-      </h2>
+      <div class="sems-home__section-head">
+        <h2 class="sems-home__section-title">
+          进行中订单
+        </h2>
+        <router-link
+          class="sems-link sems-home__section-link"
+          to="/m/orders"
+        >
+          全部订单
+        </router-link>
+      </div>
       <PageState
         :error="ordersError"
         :loading="ordersLoading"
         :empty="false"
         @retry="loadOrders"
       >
-        <OrderCard
-          v-for="order in inProgress"
-          :key="order.orderNo"
-          :order="order"
-          :station-label="stationLabel(stationNames, order.borrowStationId)"
-        />
+        <ul class="sems-home__list">
+          <li
+            v-for="order in inProgress"
+            :key="order.orderNo"
+          >
+            <OrderCard
+              :order="order"
+              :station-label="stationLabel(stationNames, order.borrowStationId)"
+            />
+          </li>
+        </ul>
       </PageState>
     </section>
 
-    <section class="sems-section">
-      <h2 class="sems-section__title">
-        附近站点
-      </h2>
+    <section class="sems-home__section">
+      <div class="sems-home__section-head">
+        <h2 class="sems-home__section-title">
+          附近站点
+        </h2>
+        <span class="sems-home__section-sub">可用库存实时更新</span>
+      </div>
       <PageState
         :error="stationsError"
         :loading="stationsLoading"
         :empty="!stations.length"
+        empty-glyph="bag"
         empty-text="暂无可用站点"
         @retry="loadStations"
       >
-        <StationCard
-          v-for="station in stations"
-          :key="station.id"
-          :station="station"
-        />
+        <ul class="sems-home__list">
+          <li
+            v-for="station in stations"
+            :key="station.id"
+          >
+            <StationCard :station="station" />
+          </li>
+        </ul>
       </PageState>
     </section>
   </div>
@@ -181,108 +343,180 @@ onMounted(reloadAll)
   min-width: 0;
 }
 
-/* 在持卡：首页唯一大面积主色块（视觉规范第 4 节） */
+/* 在持卡：首页唯一大面积深墨色块（视觉规范第 4 节），亮青只给进度条 */
 .sems-holding {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-2);
-  padding: var(--sems-space-4);
+  gap: var(--sems-space-3);
+  padding: var(--sems-space-5) var(--sems-space-4) var(--sems-space-4);
   border-radius: var(--sems-radius-lg);
-  background-color: var(--sems-color-primary);
-  color: var(--sems-bg-card);
-  box-shadow: var(--sems-shadow-card);
 }
 
 .sems-holding__top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--sems-space-2);
+  gap: var(--sems-space-3);
 }
 
-.sems-holding__title {
+.sems-holding__heading {
+  min-width: 0;
+}
+
+.sems-holding__eyebrow {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--sems-text-md);
   font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-on-ink);
+}
+
+.sems-holding__cap {
+  margin: 2px 0 0;
+  font-size: var(--sems-text-xs);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-on-ink-muted);
 }
 
 .sems-holding__link {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
+  gap: 2px;
   min-height: 44px;
-  font-size: 13px;
-  color: var(--sems-bg-card);
-  text-decoration: underline;
+  margin: -10px -6px 0 0;
+  padding: 0 6px;
+  border-radius: var(--sems-radius-md);
+  font-size: var(--sems-text-sm);
+  font-weight: 600;
+  color: var(--sems-on-ink);
+  text-decoration: none;
+  transition: color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-holding__link:hover {
+  color: var(--sems-color-primary-bright);
 }
 
 .sems-holding__count {
   display: flex;
   align-items: baseline;
   gap: var(--sems-space-1);
+  margin-top: -6px;
 }
 
 .sems-holding__num {
-  font-size: 32px;
+  font-size: var(--sems-text-4xl);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: var(--sems-leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--sems-on-ink);
 }
 
 .sems-holding__max {
-  font-size: 16px;
-  opacity: 0.85;
+  font-size: var(--sems-text-lg);
+  line-height: var(--sems-leading-tight);
+  color: var(--sems-on-ink-muted);
 }
 
-/* 细进度条：轨道与填充都只用令牌，轨道为白色的半透明混合 */
 .sems-holding__bar {
-  height: 6px;
-  overflow: hidden;
-  border-radius: 3px;
-  background-color: color-mix(in srgb, var(--sems-bg-card) 30%, transparent);
+  width: 100%;
 }
 
+/* 进度条终态由 CSS 变量兜底：GSAP 动画结束后清除内联 transform，仍落在当前比例 */
 .sems-holding__fill {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background-color: var(--sems-bg-card);
+  transform: scaleX(var(--sems-holding-ratio, 0));
 }
 
 .sems-holding__hint {
-  margin: 0;
-  font-size: 13px;
+  margin: -2px 0 0;
   min-height: 20px;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-on-ink-muted);
 }
 
 .sems-holding__scan {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--sems-space-2);
+  width: 100%;
   height: 44px;
-  margin-top: var(--sems-space-1);
   border-radius: var(--sems-radius-md);
   background-color: var(--sems-bg-card);
   color: var(--sems-color-primary);
+  font-size: var(--sems-text-base);
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color var(--sems-dur-fast) var(--sems-ease-control),
+    color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-holding__scan:hover {
+  background-color: var(--sems-color-primary-soft);
+  color: var(--sems-color-primary-dark);
 }
 
 .sems-holding__scan:focus-visible,
 .sems-holding__link:focus-visible {
-  outline: 2px solid var(--sems-bg-card);
+  outline: 2px solid var(--sems-color-primary-bright);
   outline-offset: 2px;
 }
 
-.sems-section {
+.sems-home__section {
   display: flex;
   flex-direction: column;
   gap: var(--sems-space-3);
   min-width: 0;
 }
 
-.sems-section__title {
+.sems-home__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sems-space-2);
+  min-width: 0;
+}
+
+.sems-home__section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--sems-text-lg);
   font-weight: 600;
+  line-height: var(--sems-leading-snug);
   color: var(--sems-text-primary);
+}
+
+.sems-home__section-link {
+  flex-shrink: 0;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--sems-text-sm);
+}
+
+.sems-home__section-sub {
+  font-size: var(--sems-text-xs);
+  color: var(--sems-text-secondary);
+}
+
+.sems-home__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.sems-home__list > li {
+  min-width: 0;
+}
+
+/* 共享 EmptyGlyph 的根样式（width/height: 100%）会盖过 patterns 的 72px，这里限定空态小图尺寸 */
+.sems-home :deep(.sems-empty__glyph) {
+  width: 72px;
+  height: 72px;
 }
 </style>

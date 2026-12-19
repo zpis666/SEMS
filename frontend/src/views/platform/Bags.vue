@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Plus } from '@element-plus/icons-vue'
+import { Download, Plus } from '@element-plus/icons-vue'
 import BagStatusTag from '@/components/BagStatusTag.vue'
 import CodeText from '@/components/CodeText.vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -18,6 +18,7 @@ import { usePlatformStations } from '@/views/platform/usePlatformStations'
 import BagBatchDialog from '@/views/platform/components/BagBatchDialog.vue'
 import BagDetailDrawer from '@/views/platform/components/BagDetailDrawer.vue'
 import FilterCard from '@/views/platform/components/FilterCard.vue'
+import ListCard from '@/views/platform/components/ListCard.vue'
 import PagerBar from '@/views/platform/components/PagerBar.vue'
 
 // PG-21 快递袋管理（UC-P-02、FR-M4-01、FR-M4-03~FR-M4-05）
@@ -113,6 +114,7 @@ useWsEvent('ws:resync', () => {
         @keyup.enter="onDownloadBatch"
       />
       <el-button
+        :icon="Download"
         :loading="zipBusy"
         @click="onDownloadBatch"
       >
@@ -201,12 +203,16 @@ useWsEvent('ws:resync', () => {
       </template>
     </FilterCard>
 
-    <section class="sems-card sems-page-card">
+    <ListCard
+      title="袋台账"
+      :subtitle="`共 ${list.total.value} 只袋`"
+    >
       <PageState
         :loading="list.loading.value"
         :error="list.errorMessage.value"
         :empty="list.records.value.length === 0"
         empty-text="没有符合条件的快递袋"
+        empty-glyph="bag"
         @retry="list.reload"
       >
         <ResponsiveTable
@@ -217,7 +223,10 @@ useWsEvent('ws:resync', () => {
           :action-width="90"
         >
           <template #code="{ row }">
-            <CodeText :value="row.bagCode" />
+            <CodeText
+              class="sems-key"
+              :value="row.bagCode"
+            />
           </template>
           <template #status="{ row }">
             <BagStatusTag :status="row.status" />
@@ -236,14 +245,16 @@ useWsEvent('ws:resync', () => {
           </template>
         </ResponsiveTable>
       </PageState>
-      <PagerBar
-        :page="list.pageNum.value"
-        :size="list.pageSize.value"
-        :total="list.total.value"
-        @update:page="onPage"
-        @update:size="list.changePageSize"
-      />
-    </section>
+      <template #footer>
+        <PagerBar
+          :page="list.pageNum.value"
+          :size="list.pageSize.value"
+          :total="list.total.value"
+          @update:page="onPage"
+          @update:size="list.changePageSize"
+        />
+      </template>
+    </ListCard>
 
     <BagBatchDialog
       v-model="createOpen"
@@ -266,18 +277,30 @@ useWsEvent('ws:resync', () => {
 }
 
 .sems-zip__label {
+  font-size: var(--sems-text-base);
   font-weight: 600;
   color: var(--sems-text-primary);
 }
 
 .sems-zip__input {
-  width: 240px;
+  width: 260px;
   max-width: 100%;
 }
 
-.sems-page-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sems-space-3);
+@media (max-width: 767px) {
+  .sems-zip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .sems-zip__label {
+    grid-column: 1 / -1;
+  }
+
+  .sems-zip__input {
+    width: 100%;
+    min-width: 0;
+  }
 }
 </style>

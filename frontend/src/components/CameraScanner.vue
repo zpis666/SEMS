@@ -177,8 +177,9 @@ onMounted(() => {
   font-size: 13px;
 }
 
-/* 取景框：四边留白，线框取主色 */
+/* 取景框：四边留白，线框取主色；四角加粗便于对准 */
 .sems-camera__frame {
+  --sems-camera-frame-h: 70%;
   position: absolute;
   top: 15%;
   right: 12%;
@@ -189,25 +190,36 @@ onMounted(() => {
   overflow: hidden;
 }
 
-/* 扫描线：从上到下循环，提示正在识别 */
+/* 百分比高度不能直接用于 translateY 的 calc，这里用容器查询单位兜底：取景框高度 = 视口高度 × 0.7 */
+@supports (height: 1cqh) {
+  .sems-camera__viewport {
+    container-type: size;
+  }
+
+  .sems-camera__frame {
+    --sems-camera-frame-h: 70cqh;
+  }
+}
+
+/* 扫描线：从上到下循环，提示正在识别。只动 transform（不触发布局），缓动用控件曲线 */
 .sems-camera__line {
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
   height: 2px;
   background-color: var(--sems-color-primary);
-  animation: sems-camera-scan 2s ease-in-out infinite;
+  animation: sems-camera-scan 2.4s var(--sems-ease-control) infinite;
 }
 
 @keyframes sems-camera-scan {
-  0% {
-    top: 0;
+  0%,
+  100% {
+    transform: translateY(0);
   }
   50% {
-    top: calc(100% - 2px);
-  }
-  100% {
-    top: 0;
+    /* 取景框高度减去线高 */
+    transform: translateY(calc(var(--sems-camera-frame-h, 300px) - 2px));
   }
 }
 

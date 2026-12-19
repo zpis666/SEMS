@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import BatchResultTable from '@/components/BatchResultTable.vue'
+import CodeText from '@/components/CodeText.vue'
 import PageState from '@/components/PageState.vue'
 import BatchScanPanel from '@/views/station/components/BatchScanPanel.vue'
 import { listAllocations, receiveAllocation } from '@/api/allocation'
@@ -71,8 +72,8 @@ async function submit() {
 }
 
 function retainFailed(failed) {
-  codes.value = uniqueCodes(failed)
   result.value = null
+  panel.value?.setCodes(uniqueCodes(failed))
   panel.value?.focus()
 }
 
@@ -86,51 +87,71 @@ onMounted(loadOrders)
     <PageState
       :loading="loading"
       :error="loadError"
-      :empty="!loading && !options.length"
+      :empty="!options.length"
       empty-text="暂无在途的调拨单。其他站点出库并指向本站的调拨单会出现在这里。"
+      empty-glyph="box"
       @retry="loadOrders"
     >
-      <el-form
-        label-position="top"
-        class="sems-receive__form"
-      >
-        <el-form-item label="调拨单（本站为目标站、在途）">
-          <el-select
-            v-model="selectedId"
-            class="sems-receive__select"
-            placeholder="请选择调拨单"
-            filterable
-          >
-            <el-option
-              v-for="order in options"
-              :key="order.id"
-              :label="optionLabel(order)"
-              :value="order.id"
-            />
-          </el-select>
-        </el-form-item>
-      </el-form>
+      <div class="sems-receive__layout">
+        <el-form
+          label-position="top"
+          class="sems-receive__form"
+        >
+          <el-form-item label="调拨单（本站为目标站、在途）">
+            <el-select
+              v-model="selectedId"
+              class="sems-receive__select"
+              placeholder="请选择调拨单"
+              filterable
+            >
+              <el-option
+                v-for="order in options"
+                :key="order.id"
+                :label="optionLabel(order)"
+                :value="order.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-form>
 
-      <div
-        v-if="current"
-        class="sems-receive__body"
-      >
-        <p class="sems-muted">
-          调拨单 <span class="sems-code">{{ current.allocationNo }}</span> · 已出库 <span class="sems-num">{{ current.shippedCount }}</span> / 计划 <span class="sems-num">{{ current.plannedCount }}</span> · 已核收 <span class="sems-num">{{ current.receivedCount }}</span>
-        </p>
-        <BatchScanPanel
-          ref="panel"
-          v-model="codes"
-          placeholder="扫码或输入核收袋码后回车"
-          submit-label="提交核收"
-          :submitting="submitting"
-          @submit="submit"
-        />
-        <BatchResultTable
-          v-if="result"
-          :result="result"
-          @retain-failed="retainFailed"
-        />
+        <div
+          v-if="current"
+          class="sems-receive__body"
+        >
+          <dl class="sems-ledger sems-receive__ledger">
+            <div class="sems-ledger__row">
+              <dt>调拨单</dt>
+              <dd><CodeText :value="current.allocationNo" /></dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>已出库 / 计划</dt>
+              <dd class="sems-num">
+                {{ current.shippedCount }} / {{ current.plannedCount }}
+              </dd>
+            </div>
+            <div class="sems-ledger__row">
+              <dt>已核收</dt>
+              <dd class="sems-num">
+                {{ current.receivedCount }}
+              </dd>
+            </div>
+          </dl>
+
+          <BatchScanPanel
+            ref="panel"
+            v-model="codes"
+            placeholder="扫码或输入核收袋码后回车"
+            submit-label="提交核收"
+            :submitting="submitting"
+            @submit="submit"
+          />
+
+          <BatchResultTable
+            v-if="result"
+            :result="result"
+            @retain-failed="retainFailed"
+          />
+        </div>
       </div>
     </PageState>
   </div>
@@ -141,11 +162,19 @@ onMounted(loadOrders)
   min-width: 0;
 }
 
-.sems-receive__body {
+.sems-receive__layout {
   display: flex;
   flex-direction: column;
-  gap: var(--sems-space-3);
+  gap: var(--sems-space-4);
   min-width: 0;
+}
+
+.sems-receive__form {
+  margin: 0;
+}
+
+.sems-receive__form :deep(.el-form-item) {
+  margin-bottom: 0;
 }
 
 .sems-receive__select {
@@ -153,7 +182,22 @@ onMounted(loadOrders)
   max-width: 480px;
 }
 
-.sems-receive__body p {
-  margin: 0;
+.sems-receive__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+
+.sems-receive__ledger {
+  padding: var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-page);
+}
+
+@media (max-width: 767px) {
+  .sems-receive__select {
+    max-width: 100%;
+  }
 }
 </style>

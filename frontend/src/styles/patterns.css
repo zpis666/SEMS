@@ -1,0 +1,450 @@
+/* SEMS 界面原语（视觉规范第 10 节）：跨页面复用的结构与外观，只引用 --sems-* 令牌，不写色值。
+   组件私有样式仍写在各 .vue 的 <style scoped> 里；这里只放"两个以上页面共用"的部分。 */
+
+/* ---------- 卡片头：标题 + 一句说明 + 右侧操作 ---------- */
+.sems-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sems-space-3);
+  margin-bottom: var(--sems-space-4);
+}
+
+.sems-card__title {
+  margin: 0;
+  font-size: var(--sems-text-lg);
+  font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-primary);
+}
+
+.sems-card__sub {
+  margin: 2px 0 0;
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-secondary);
+}
+
+.sems-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sems-space-2);
+}
+
+/* ---------- 页面内二级标题 ---------- */
+.sems-section-title {
+  margin: 0 0 var(--sems-space-3);
+  font-size: var(--sems-text-lg);
+  font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-primary);
+}
+
+/* ---------- 账簿行：标签在左、取值在右（对齐的事实，详情卡与浮层通用） ---------- */
+.sems-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.sems-ledger__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+
+.sems-ledger__row dt {
+  flex-shrink: 0;
+  font-size: var(--sems-text-sm);
+  color: var(--sems-text-secondary);
+}
+
+.sems-ledger__row dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  color: var(--sems-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* 窄屏：标签在上、取值在下，长值不被挤成竖排 */
+.sems-ledger--stack .sems-ledger__row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.sems-ledger--stack .sems-ledger__row dd {
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .sems-ledger:not(.sems-ledger--keep) .sems-ledger__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .sems-ledger:not(.sems-ledger--keep) .sems-ledger__row dd {
+    text-align: left;
+  }
+}
+
+/* ---------- 计量条：填充用 scaleX 驱动，GSAP 可直接补间而不触发布局 ---------- */
+.sems-meter {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--sems-radius-full);
+  background-color: var(--sems-bg-sunken);
+}
+
+.sems-meter--lg {
+  height: 8px;
+}
+
+.sems-meter__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--sems-color-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.sems-meter__fill.is-warning {
+  background-color: var(--sems-color-warning);
+}
+
+.sems-meter__fill.is-danger {
+  background-color: var(--sems-color-danger);
+}
+
+/* 深墨面上的计量条 */
+.sems-meter--ink {
+  background-color: var(--sems-on-ink-line);
+}
+
+.sems-meter--ink .sems-meter__fill {
+  background-color: var(--sems-color-primary-bright);
+}
+
+/* ---------- 快捷入口磁贴：悬停只换底色与字色 ---------- */
+.sems-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sems-space-2);
+  min-height: 80px;
+  padding: var(--sems-space-3) var(--sems-space-4);
+  border: 0;
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-page);
+  color: var(--sems-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--sems-dur-base) var(--sems-ease-control),
+    color var(--sems-dur-base) var(--sems-ease-control);
+}
+
+.sems-tile:hover {
+  background-color: var(--sems-color-primary-soft);
+  color: var(--sems-color-primary);
+}
+
+.sems-tile .el-icon {
+  color: var(--sems-color-primary);
+}
+
+.sems-tile__label {
+  font-weight: 600;
+}
+
+/* ---------- 空状态：线性小图 + 说明 + 下一步 ---------- */
+.sems-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sems-space-2);
+  padding: var(--sems-space-6) var(--sems-space-4);
+  text-align: center;
+}
+
+.sems-empty__glyph {
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--sems-space-1);
+  color: var(--sems-text-placeholder);
+}
+
+.sems-empty__glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sems-empty__title {
+  margin: 0;
+  font-size: var(--sems-text-md);
+  font-weight: 600;
+  line-height: var(--sems-leading-snug);
+  color: var(--sems-text-primary);
+}
+
+.sems-empty__text {
+  max-width: 360px;
+  margin: 0;
+  font-size: var(--sems-text-sm);
+  color: var(--sems-text-secondary);
+}
+
+.sems-empty__action {
+  margin-top: var(--sems-space-2);
+}
+
+/* ---------- 更新闪烁：加一帧 .is-flash，再由过渡淡出 ---------- */
+.sems-flash {
+  position: relative;
+}
+
+.sems-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--sems-color-primary-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--sems-ease-control);
+}
+
+.sems-flash.is-flash::after {
+  opacity: 1;
+  transition: none;
+}
+
+/* ---------- 编码药丸：袋码、订单号的浅底展示 ---------- */
+.sems-code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sems-space-1);
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px var(--sems-space-2);
+  border-radius: var(--sems-radius-sm);
+  background-color: var(--sems-bg-sunken);
+  color: var(--sems-text-primary);
+  font-family: var(--sems-font-mono);
+  font-size: var(--sems-text-xs);
+}
+
+/* ---------- 深墨面：品牌区与用户端在持卡 ---------- */
+.sems-ink {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sems-space-5);
+  border-radius: var(--sems-radius-lg);
+  background-color: var(--sems-ink);
+  color: var(--sems-on-ink);
+  box-shadow: var(--sems-shadow-ink);
+}
+
+.sems-ink :focus-visible {
+  outline-color: var(--sems-color-primary-bright);
+}
+
+.sems-ink__muted {
+  color: var(--sems-on-ink-muted);
+}
+
+.sems-ink__line {
+  border-color: var(--sems-on-ink-line);
+}
+
+/* ---------- 实时状态：颜色之外始终带文字 ---------- */
+.sems-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--sems-text-xs);
+  color: var(--sems-text-secondary);
+}
+
+.sems-live__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--sems-text-placeholder);
+}
+
+.sems-live.is-open .sems-live__dot {
+  background-color: var(--sems-color-success);
+}
+
+.sems-live.is-connecting .sems-live__dot {
+  background-color: var(--sems-color-warning);
+}
+
+.sems-live.is-closed .sems-live__dot {
+  background-color: var(--sems-color-danger);
+}
+
+/* ---------- 文字链接 ---------- */
+.sems-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--sems-color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--sems-dur-fast) var(--sems-ease-control);
+}
+
+.sems-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 操作行、纵排 ---------- */
+.sems-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sems-space-2);
+}
+
+.sems-actions--end {
+  justify-content: flex-end;
+}
+
+.sems-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sems-space-4);
+  min-width: 0;
+}
+
+/* ---------- 范围条：看板顶部的时间范围与更新状态（"共享范围，其下切换视图"） ---------- */
+.sems-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sems-space-2) var(--sems-space-4);
+  padding: 10px var(--sems-space-4);
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-card);
+  box-shadow: var(--sems-shadow-card);
+}
+
+.sems-scope__label {
+  font-size: var(--sems-text-sm);
+  color: var(--sems-text-secondary);
+}
+
+/* ---------- KPI 网格：桌面 5 列、平板 3 列、手机 2 列 ---------- */
+.sems-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--sems-kpi-cols, 5), minmax(0, 1fr));
+  gap: var(--sems-space-3);
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .sems-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .sems-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 页签条：指示条只动 transform（配合 utils/motion.js 的 createIndicator） ---------- */
+.sems-tabs {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 var(--sems-space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--sems-radius-md);
+  background-color: var(--sems-bg-card);
+  box-shadow: var(--sems-shadow-card);
+}
+
+.sems-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sems-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 var(--sems-space-3);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--sems-text-base);
+  white-space: nowrap;
+  color: var(--sems-text-secondary);
+  cursor: pointer;
+  transition: color var(--sems-dur-base) var(--sems-ease-control);
+}
+
+.sems-tab:hover {
+  color: var(--sems-text-primary);
+}
+
+.sems-tab.is-active {
+  color: var(--sems-color-primary);
+  font-weight: 600;
+}
+
+.sems-tab:focus-visible {
+  outline: 2px solid var(--sems-color-primary);
+  outline-offset: -2px;
+}
+
+/* 基准宽度 100px，实际宽度 = 100px × scaleX，由 JS 按当前页签设置 */
+.sems-tabs__indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  border-radius: var(--sems-radius-full);
+  background-color: var(--sems-color-primary);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ---------- 浅色数据条：一段可被 GSAP 补间宽度的水平分布条 ---------- */
+.sems-bar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--sems-radius-sm);
+  background-color: var(--sems-bg-sunken);
+}
+
+.sems-bar__seg {
+  height: 100%;
+  min-width: 0;
+  transform-origin: left center;
+}

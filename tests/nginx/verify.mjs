@@ -6,7 +6,7 @@
 //   node tests\nginx\verify.mjs --skip-smoke    跳过 Playwright 冒烟（调试用）
 //
 // 前置：deploy/docker/.env 已存在（db-up）；MySQL（sems-v1-mysql，3316）与 Redis（sems-v1-redis，6389）已运行；
-//       backend/target-run/sems-backend-1.0.0.jar 与 frontend/dist 已构建。
+//       backend/target-run/sems-backend-1.1.0.jar 与 frontend/dist 已构建。
 // 只操作 compose 项目 sems-v1-ngx（容器 sems-v1-ngx-nginx、sems-v1-ngx-backend）；不触碰 sems-v1-mysql/redis 与旧版 sems-* 容器。
 // 证据：tests/evidence/nginx/<yyyyMMdd-HHmmss>/（gitignore）。所有写出的文本经 redact()：口令、JWT、手机号明文不落盘。
 // 后端 prod 实例使用 Redis 库 3（SPRING_DATA_REDIS_DATABASE=3）；本脚本的验证码读取同样使用 SEMS_REDIS_DB=3。
@@ -234,7 +234,7 @@ async function main() {
     const info = run('docker', ['info', '--format', '{{.ServerVersion}}'], { label: 'docker info' })
     const mysql = run('docker', ['inspect', '-f', '{{.State.Health.Status}}', 'sems-v1-mysql'], { label: 'inspect sems-v1-mysql' }).stdout.trim()
     const redis = run('docker', ['inspect', '-f', '{{.State.Health.Status}}', 'sems-v1-redis'], { label: 'inspect sems-v1-redis' }).stdout.trim()
-    const jar = existsSync(join(ROOT, 'backend', 'target-run', 'sems-backend-1.0.0.jar'))
+    const jar = existsSync(join(ROOT, 'backend', 'target-run', 'sems-backend-1.1.0.jar'))
     const dist = existsSync(join(ROOT, 'frontend', 'dist', 'index.html'))
     const envFile = existsSync(join(ROOT, 'deploy', 'docker', '.env'))
     const pass = info.exit === 0 && mysql === 'healthy' && redis === 'healthy' && jar && dist && envFile

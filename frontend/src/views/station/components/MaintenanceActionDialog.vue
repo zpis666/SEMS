@@ -126,7 +126,7 @@ function switchToScrap() {
     destroy-on-close
     @closed="emit('close')"
   >
-    <p class="sems-maint-dialog__tip sems-muted">
+    <p class="sems-maint-dialog__tip">
       {{ TEXT_TIPS[action] }}
     </p>
     <el-alert
@@ -151,6 +151,7 @@ function switchToScrap() {
       :model="form"
       :rules="rules"
       label-position="top"
+      class="sems-maint-dialog__form"
       @submit.prevent="submit"
     >
       <el-form-item
@@ -159,8 +160,8 @@ function switchToScrap() {
       >
         <el-input
           v-model="form.bagCode"
-          class="sems-code"
-          placeholder="扫码或输入袋码，如 SJB-M-2611-00001-X"
+          class="sems-maint-dialog__code"
+          placeholder="扫码或输入袋码"
           autocomplete="off"
           maxlength="40"
           inputmode="text"
@@ -189,6 +190,7 @@ function switchToScrap() {
       </el-button>
       <el-button
         :type="action === 'scrap' ? 'danger' : 'primary'"
+        :plain="action === 'scrap'"
         :loading="submitting"
         @click="submit"
       >
@@ -200,7 +202,13 @@ function switchToScrap() {
 
 <style scoped>
 .sems-maint-dialog__tip {
-  margin: 0 0 var(--sems-space-3);
+  margin: 0 0 var(--sems-space-4);
+  padding: 10px var(--sems-space-3);
+  border-radius: var(--sems-radius-sm);
+  background-color: var(--sems-bg-page);
+  color: var(--sems-text-regular);
+  font-size: var(--sems-text-sm);
+  line-height: var(--sems-leading-snug);
 }
 
 .sems-maint-dialog__limit {
@@ -212,5 +220,14 @@ function switchToScrap() {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sems-space-2);
+}
+
+.sems-maint-dialog__form :deep(.el-form-item:last-child) {
+  margin-bottom: 0;
+}
+
+.sems-maint-dialog__code :deep(.el-input__inner) {
+  font-family: var(--sems-font-mono);
+  letter-spacing: 0.01em;
 }
 </style>

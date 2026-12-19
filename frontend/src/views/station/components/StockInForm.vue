@@ -29,26 +29,36 @@ async function submit() {
   }
 }
 
-// BatchResultTable 随事件给出失败袋码（已去重），放回清单后收起旧结果
+// BatchResultTable 随事件给出失败袋码（已去重），经 ScanInput.setCodes 放回清单后收起旧结果
 function retainFailed(failed) {
-  codes.value = [...failed]
   result.value = null
+  panel.value?.setCodes(failed)
   panel.value?.focus()
 }
 </script>
 
 <template>
   <div class="sems-stock-in">
-    <p class="sems-station-notice">
-      平台建档后的袋（待入库）逐只扫码，提交后转为空闲并计入本站可用库存。
-    </p>
+    <div class="sems-card__head">
+      <div>
+        <h2 class="sems-card__title">
+          新袋入库
+        </h2>
+        <p class="sems-card__sub">
+          平台建档后的袋（待入库）逐只扫码，提交后转为空闲并计入本站可用库存。
+        </p>
+      </div>
+    </div>
+
     <BatchScanPanel
       ref="panel"
       v-model="codes"
+      placeholder="扫码或输入待入库袋码后回车"
       submit-label="提交入库"
       :submitting="submitting"
       @submit="submit"
     />
+
     <BatchResultTable
       v-if="result"
       :result="result"

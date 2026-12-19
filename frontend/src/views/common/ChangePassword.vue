@@ -192,16 +192,17 @@ async function submit() {
 .sems-change-password__actions {
   display: flex;
   gap: var(--sems-space-3);
-  margin-top: var(--sems-space-2);
+  margin-top: var(--sems-space-4);
 }
 
 .sems-change-password__back {
   flex: 0 0 auto;
-  height: 44px;
+  height: var(--sems-control-height-lg);
 }
 
 .sems-change-password__submit {
   flex: 1;
-  height: 44px;
+  height: var(--sems-control-height-lg);
+  font-weight: 600;
 }
 </style>

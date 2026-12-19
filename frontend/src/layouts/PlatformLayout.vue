@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import AdminShell from '@/components/AdminShell.vue'
+import RouteStage from '@/components/RouteStage.vue'
 import { menusUnder } from '@/utils/menu'
 import { useUserStore } from '@/stores/user'
 import { useWsStore } from '@/stores/ws'
@@ -23,6 +24,6 @@ onMounted(() => {
     :menus="menus"
     subtitle="平台端"
   >
-    <router-view />
+    <RouteStage />
   </AdminShell>
 </template>

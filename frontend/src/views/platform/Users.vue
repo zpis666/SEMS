@@ -14,6 +14,7 @@ import { useUserStore } from '@/stores/user'
 import { ROLE_TYPE } from '@/views/platform/platformRules'
 import { usePlatformStations } from '@/views/platform/usePlatformStations'
 import FilterCard from '@/views/platform/components/FilterCard.vue'
+import ListCard from '@/views/platform/components/ListCard.vue'
 import OneTimePasswordDialog from '@/views/platform/components/OneTimePasswordDialog.vue'
 import PagerBar from '@/views/platform/components/PagerBar.vue'
 import UserFormDialog from '@/views/platform/components/UserFormDialog.vue'
@@ -33,17 +34,17 @@ const roleOptions = enumOptions(ROLE)
 const statusOptions = enumOptions(USER_STATUS)
 
 const columns = [
-  { prop: 'phone', label: '手机号', minWidth: 130, primary: true },
-  { prop: 'nickname', label: '昵称', minWidth: 110 },
-  { prop: 'role', label: '角色', width: 130, slot: 'role' },
+  { prop: 'phone', label: '手机号', minWidth: 120, slot: 'phone', primary: true },
+  { prop: 'nickname', label: '昵称', minWidth: 100 },
+  { prop: 'role', label: '角色', width: 120, slot: 'role' },
   {
     prop: 'stationId',
     label: '绑定站点',
-    minWidth: 130,
+    minWidth: 120,
     formatter: (row) => (row.stationId ? stations.nameOf(row.stationId) : '—'),
   },
-  { prop: 'status', label: '状态', width: 150, slot: 'status' },
-  { prop: 'createdAt', label: '创建时间', width: 170, formatter: (row) => formatDateTime(row.createdAt) },
+  { prop: 'status', label: '状态', width: 140, slot: 'status' },
+  { prop: 'createdAt', label: '创建时间', width: 176, formatter: (row) => formatDateTime(row.createdAt) },
 ]
 
 // 手机号筛选为前缀匹配，只保留数字（后端 phone 正则 \d{1,11}）
@@ -205,12 +206,16 @@ useWsEvent('ws:resync', () => {
       </template>
     </FilterCard>
 
-    <section class="sems-card sems-page-card">
+    <ListCard
+      title="账号列表"
+      :subtitle="`共 ${list.total.value} 个账号`"
+    >
       <PageState
         :loading="list.loading.value"
         :error="list.errorMessage.value"
         :empty="list.records.value.length === 0"
         empty-text="没有符合条件的账号"
+        empty-glyph="search"
         @retry="list.reload"
       >
         <ResponsiveTable
@@ -220,6 +225,9 @@ useWsEvent('ws:resync', () => {
           empty-text="没有符合条件的账号"
           :action-width="170"
         >
+          <template #phone="{ row }">
+            <span class="sems-key">{{ row.phone }}</span>
+          </template>
           <template #role="{ row }">
             <el-tag
               :type="ROLE_TYPE[row.role] ?? 'info'"
@@ -267,14 +275,16 @@ useWsEvent('ws:resync', () => {
           </template>
         </ResponsiveTable>
       </PageState>
-      <PagerBar
-        :page="list.pageNum.value"
-        :size="list.pageSize.value"
-        :total="list.total.value"
-        @update:page="onPage"
-        @update:size="list.changePageSize"
-      />
-    </section>
+      <template #footer>
+        <PagerBar
+          :page="list.pageNum.value"
+          :size="list.pageSize.value"
+          :total="list.total.value"
+          @update:page="onPage"
+          @update:size="list.changePageSize"
+        />
+      </template>
+    </ListCard>
 
     <UserFormDialog
       v-model="formOpen"
@@ -295,12 +305,6 @@ useWsEvent('ws:resync', () => {
 </template>
 
 <style scoped>
-.sems-page-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sems-space-3);
-}
-
 .sems-switch-cell {
   display: flex;
   flex-wrap: wrap;

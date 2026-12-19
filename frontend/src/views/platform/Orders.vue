@@ -14,6 +14,7 @@ import { formatDateTime } from '@/utils/format'
 import { isHoldingOrder, lostConfirmWait, rangeToQuery } from '@/views/platform/platformRules'
 import { usePlatformStations } from '@/views/platform/usePlatformStations'
 import FilterCard from '@/views/platform/components/FilterCard.vue'
+import ListCard from '@/views/platform/components/ListCard.vue'
 import OrderDetailDrawer from '@/views/platform/components/OrderDetailDrawer.vue'
 import OrderLostDialog from '@/views/platform/components/OrderLostDialog.vue'
 import PagerBar from '@/views/platform/components/PagerBar.vue'
@@ -184,12 +185,16 @@ useWsEvent('ws:resync', () => {
       </template>
     </FilterCard>
 
-    <section class="sems-card sems-page-card">
+    <ListCard
+      title="订单列表"
+      :subtitle="`共 ${list.total.value} 条订单`"
+    >
       <PageState
         :loading="list.loading.value"
         :error="list.errorMessage.value"
         :empty="list.records.value.length === 0"
         empty-text="没有符合条件的订单"
+        empty-glyph="order"
         @retry="list.reload"
       >
         <ResponsiveTable
@@ -200,7 +205,10 @@ useWsEvent('ws:resync', () => {
           :action-width="190"
         >
           <template #orderNo="{ row }">
-            <CodeText :value="row.orderNo" />
+            <CodeText
+              class="sems-key"
+              :value="row.orderNo"
+            />
           </template>
           <template #status="{ row }">
             <OrderStatusTag
@@ -240,14 +248,16 @@ useWsEvent('ws:resync', () => {
           </template>
         </ResponsiveTable>
       </PageState>
-      <PagerBar
-        :page="list.pageNum.value"
-        :size="list.pageSize.value"
-        :total="list.total.value"
-        @update:page="onPage"
-        @update:size="list.changePageSize"
-      />
-    </section>
+      <template #footer>
+        <PagerBar
+          :page="list.pageNum.value"
+          :size="list.pageSize.value"
+          :total="list.total.value"
+          @update:page="onPage"
+          @update:size="list.changePageSize"
+        />
+      </template>
+    </ListCard>
 
     <OrderDetailDrawer
       v-model="detailOpen"
@@ -264,12 +274,6 @@ useWsEvent('ws:resync', () => {
 </template>
 
 <style scoped>
-.sems-page-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sems-space-3);
-}
-
 .sems-action-gate {
   display: inline-flex;
 }

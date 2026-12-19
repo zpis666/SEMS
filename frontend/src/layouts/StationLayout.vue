@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AdminShell from '@/components/AdminShell.vue'
+import RouteStage from '@/components/RouteStage.vue'
 import { listStations } from '@/api/station'
 import { menusUnder } from '@/utils/menu'
 import { useUserStore } from '@/stores/user'
@@ -35,6 +36,6 @@ onMounted(async () => {
     subtitle="站点端"
     :station-name="stationName"
   >
-    <router-view />
+    <RouteStage />
   </AdminShell>
 </template>

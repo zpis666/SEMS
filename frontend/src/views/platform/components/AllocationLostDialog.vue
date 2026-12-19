@@ -171,10 +171,11 @@ function close() {
             <el-checkbox
               :value="item.bagCode"
               :disabled="!item.wait.ready"
+              class="sems-lost-batch__check"
             >
               <CodeText :value="item.bagCode" />
             </el-checkbox>
-            <span class="sems-muted">出库 {{ formatDateTime(item.shippedAt) }}</span>
+            <span class="sems-muted sems-lost-batch__shipped">出库 {{ formatDateTime(item.shippedAt) }}</span>
             <el-tag
               v-if="!item.wait.ready"
               type="info"
@@ -226,6 +227,7 @@ function close() {
       </el-button>
       <el-button
         type="danger"
+        plain
         :disabled="!finalCodes.length"
         :loading="submitting"
         @click="submit"
@@ -256,6 +258,10 @@ function close() {
   gap: var(--sems-space-2) var(--sems-space-3);
 }
 
+.sems-lost-batch__toolbar .sems-muted {
+  margin-right: auto;
+}
+
 .sems-lost-batch__list {
   display: flex;
   flex-direction: column;
@@ -275,13 +281,39 @@ function close() {
   gap: var(--sems-space-2) var(--sems-space-3);
 }
 
+.sems-lost-batch__check {
+  min-width: 0;
+  height: auto;
+}
+
 .sems-lost-batch__hint {
-  font-size: 13px;
+  font-size: var(--sems-text-sm);
   color: var(--sems-text-secondary);
   word-break: break-all;
 }
 
 .sems-lost-batch__hint.is-error {
   color: var(--sems-color-danger);
+}
+
+@media (max-width: 767px) {
+  .sems-lost-batch__toolbar .sems-muted {
+    flex: 1 1 100%;
+  }
+
+  .sems-lost-batch__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sems-space-1) var(--sems-space-2);
+  }
+
+  .sems-lost-batch__check {
+    grid-column: 1 / -1;
+  }
+
+  .sems-lost-batch__shipped {
+    font-size: var(--sems-text-xs);
+  }
 }
 </style>
