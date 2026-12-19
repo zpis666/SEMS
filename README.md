@@ -26,6 +26,37 @@
 
 ---
 
+## 界面预览
+
+<table>
+  <tr>
+    <td width="50%"><img src="文档/截图/login.png" alt="登录页：品牌循环示意"></td>
+    <td width="50%"><img src="文档/截图/platform-dashboard.png" alt="平台端：数据看板"></td>
+  </tr>
+  <tr>
+    <td><sub>登录页：深青墨品牌区与「取袋 → 投递 → 回收 → 消毒 → 回到货架」循环示意，右侧白卡表单</sub></td>
+    <td><sub>平台端数据看板：5 张 KPI + 订单趋势、各站库存分布、站点周转率、袋状态占比（含袋状态分布条）</sub></td>
+  </tr>
+  <tr>
+    <td><img src="文档/截图/station-workbench.png" alt="站点端：工作台"></td>
+    <td><img src="文档/截图/platform-allocations.png" alt="平台端：调拨管理"></td>
+  </tr>
+  <tr>
+    <td><sub>站点端工作台：库存分布条、KPI 与待回收清单</sub></td>
+    <td><sub>平台端调拨管理：账簿式列表与在途/已完成状态</sub></td>
+  </tr>
+</table>
+
+<p>
+  <img src="文档/截图/user-home.png" alt="用户端：首页在持卡（390×844）" width="300">
+  &nbsp;&nbsp;&nbsp;
+  <img src="文档/截图/user-orders.png" alt="用户端：我的订单（390×844）" width="300">
+</p>
+
+<p><sub>用户端（手机优先，390×844）：深墨在持卡与进度条；底部标签栏中央凸起扫码按钮；订单分组页签。</sub></p>
+
+---
+
 ## 功能概览（24 页）
 
 | 端 | 入口 | 页面（PG 编号） |
